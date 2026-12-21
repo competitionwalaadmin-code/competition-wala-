@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competition Wala Computer Classes - Online Examination</title>
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #8b5cf6;
+            --neutral: #e5e7eb;
+            --bg-color: #f8fafc;
+            --text-color: #1f2937;
+            --card-bg: #ffffff;
+            --border-color: #d1d5db;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 1100px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            max-height: 92vh;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        header h1 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .header-info {
+            font-size: 0.9rem;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .timer-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .screen {
+            padding: 25px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .login-card {
+            max-width: 450px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .login-card h2 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .btn {
+            background: var(--primary-light);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background 0.2s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+        }
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+
+        .instructions-box {
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        .instructions-box ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        .instructions-box li {
+            margin-bottom: 8px;
+        }
+
+        .exam-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+            height: 100%;
+            min-height: 450px;
+        }
+
+        @media (max-width: 768px) {
+            .exam-layout {
+                grid-template-columns: 1fr;
+            }
+            .palette-sidebar {
+                order: -1;
+            }
+        }
+
+        .question-area {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .q-number {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .q-text-en {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .q-text-hi {
+            font-size: 1rem;
+            color: #4b5563;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-item:hover {
+            background: #f1f5f9;
+            border-color: var(--primary-light);
+        }
+
+        .option-item input {
+            margin-top: 3px;
+        }
+
+        .option-text div {
+            font-size: 0.95rem;
+        }
+        .option-text .hi-opt {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-top: 2px;
+        }
+
+        .exam-controls {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+
+        .exam-controls-left, .exam-controls-right {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .palette-sidebar {
+            background: #fdfdfd;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .palette-legend {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 0.8rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .dot-green { background: var(--success); }
+        .dot-red { background: var(--danger); }
+        .dot-purple { background: var(--warning); }
+        .dot-neutral { background: var(--border-color); }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            max-height: 220px;
+            overflow-y: auto;
+            padding: 4px;
+        }
+
+        .palette-btn {
+            aspect-ratio: 1;
+            border: 1px solid var(--border-color);
+            background: #fff;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .palette-btn.attempted { background: var(--success); color: white; border-color: var(--success); }
+        .palette-btn.unattempted { background: var(--danger); color: white; border-color: var(--danger); }
+        .palette-btn.review { background: var(--warning); color: white; border-color: var(--warning); }
+        .palette-btn.current { border: 2px solid var(--primary); box-shadow: 0 0 5px rgba(59, 130, 246, 0.5); }
+
+        .result-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .result-header h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .performance-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+            font-size: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .error-banner {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <h1 id="institute-title">Competition Wala Computer Classes</h1>
+        <div class="header-info hidden" id="header-info">
+            <span id="hdr-student"></span>
+            <span id="hdr-course"></span>
+            <div class="timer-badge" id="timer-display">40:00</div>
+        </div>
+    </header>
+
+    <!-- 1. STUDENT LOGIN SCREEN -->
+    <div id="login-screen" class="screen">
+        <div class="login-card">
+            <h2>Online Test Portal</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="student-name">Student Name *</label>
+                    <input type="text" id="student-name" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="student-course">Course *</label>
+                    <select id="student-course" required>
+                        <option value="">Select Course</option>
+                        <option value="DCA">DCA</option>
+                        <option value="ADCA">ADCA</option>
+                        <option value="DCTT">DCTT</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="student-email">Email Address *</label>
+                    <select id="student-email" required>
+                        <option value="">Select Demo Email</option>
+                        <option value="student1.adca@gmail.com">student1.adca@gmail.com</option>
+                        <option value="learner.competitionwala@gmail.com">learner.competitionwala@gmail.com</option>
+                        <option value="aspirant.shashisir@gmail.com">aspirant.shashisir@gmail.com</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Start Test</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. INSTRUCTIONS SCREEN -->
+    <div id="instruction-screen" class="screen hidden">
+        <div style="max-width: 700px; margin: 0 auto;">
+            <h2 style="color: var(--primary); margin-bottom: 15px;">Exam Instructions & Guidelines</h2>
+            <div class="instructions-box">
+                <ul>
+                    <li><strong>Total Questions:</strong> <span id="inst-total-q">40</span> MCQs from MS Word PPT (Slides 1–57: Intro, Interface, File Management & Home Tab).</li>
+                    <li><strong>Time Limit:</strong> <span id="inst-time-limit">40</span> minutes. Test auto-submits when time expires.</li>
+                    <li><strong>Marking Scheme:</strong> +1 mark for every correct answer. <strong>No Negative Marking</strong> for incorrect answers.</li>
+                    <li><strong>Navigation:</strong> Only one question is displayed at a time. Use Previous, Next, or the Question Palette to move around.</li>
+                    <li><strong>Question Palette States:</strong>
+                        <ul style="margin-top: 5px;">
+                            <li><span class="dot dot-green" style="display:inline-block;"></span> Green = Attempted</li>
+                            <li><span class="dot dot-red" style="display:inline-block;"></span> Red = Not Attempted</li>
+                            <li><span class="dot dot-purple" style="display:inline-block;"></span> Purple = Marked for Review</li>
+                            <li><span class="dot dot-neutral" style="display:inline-block;"></span> Neutral = Not Visited</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <button id="begin-test-btn" class="btn">Proceed to Test</button>
+        </div>
+    </div>
+
+    <!-- 3. EXAMINATION SCREEN -->
+    <div id="exam-screen" class="screen hidden">
+        <div class="exam-layout">
+            <div class="question-area">
+                <div>
+                    <div class="q-number" id="q-counter">Question 1 of 40</div>
+                    <div class="q-text-en" id="q-en">Loading question...</div>
+                    <div class="q-text-hi" id="q-hi">प्रश्न लोड हो रहा है...</div>
+
+                    <div class="options-list" id="options-container">
+                        <!-- Options injected dynamically -->
+                    </div>
+                </div>
+
+                <div class="exam-controls">
+                    <div class="exam-controls-left">
+                        <button class="btn btn-secondary" id="prev-btn">Previous</button>
+                        <button class="btn btn-secondary" id="next-btn">Next</button>
+                    </div>
+                    <div class="exam-controls-right">
+                        <button class="btn btn-secondary" id="clear-btn" style="background: #eab308;">Clear Response</button>
+                        <button class="btn btn-secondary" id="review-btn" style="background: var(--warning);">Mark for Review</button>
+                        <button class="btn" id="submit-test-btn" style="background: var(--success);">Submit Test</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="palette-sidebar">
+                <h3>Question Palette</h3>
+                <div class="palette-legend">
+                    <div class="legend-item"><span class="dot dot-green"></span> Attempted</div>
+                    <div class="legend-item"><span class="dot dot-red"></span> Not Attempted</div>
+                    <div class="legend-item"><span class="dot dot-purple"></span> Review</div>
+                    <div class="legend-item"><span class="dot dot-neutral"></span> Not Visited</div>
+                </div>
+                <div class="palette-grid" id="palette-grid">
+                    <!-- Palette buttons injected dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. RESULT SCREEN -->
+    <div id="result-screen" class="screen hidden">
+        <div class="result-card">
+            <div class="result-header">
+                <h2>ONLINE TEST RESULT</h2>
+                <p id="res-student-info" style="color: #4b5563; margin-top: 4px;"></p>
+                <div id="performance-badge" class="performance-badge">Good Performance!</div>
+            </div>
+
+            <div id="email-status-banner"></div>
+
+            <div class="stats-grid">
+                <div class="stat-item"><span>Total Questions:</span> <strong id="res-total">0</strong></div>
+                <div class="stat-item"><span>Attempted:</span> <strong id="res-attempted">0</strong></div>
+                <div class="stat-item"><span>Unattempted:</span> <strong id="res-unattempted">0</strong></div>
+                <div class="stat-item"><span>Correct Answers:</span> <strong id="res-correct" style="color:var(--success)">0</strong></div>
+                <div class="stat-item"><span>Incorrect Answers:</span> <strong id="res-incorrect" style="color:var(--danger)">0</strong></div>
+                <div class="stat-item"><span>Marks Obtained:</span> <strong id="res-marks">0</strong></div>
+                <div class="stat-item"><span>Percentage:</span> <strong id="res-percentage">0%</strong></div>
+                <div class="stat-item"><span>Time Taken:</span> <strong id="res-time">00:00</strong></div>
+            </div>
+
+            <button class="btn" onclick="location.reload()">Finish & Exit</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    /* ========================================================
+       ADMIN & SYSTEM CONFIGURATION
+       ======================================================== */
+    const CONFIG = {
+        instituteName: "Competition Wala Computer Classes",
+        numberOfQuestions: 40,
+        timeLimitMinutes: 40,
+        adminEmail: "competitionwalaadmin@gmail.com",
+        emailjsServiceId: "service_d15114h",
+        emailjsTemplateId: "template_2yx0cwh",
+        emailjsPublicKey: "-7EDKicno-1aJnWPA"
+    };
+
+    try {
+        emailjs.init(CONFIG.emailjsPublicKey);
+    } catch (e) {
+        console.warn("EmailJS initialization skipped or failed.", e);
+    }
+
+    /* ========================================================
+       QUESTION BANK (40 MCQs strictly from Slides 1-57 with
+       plausible, lookalike confusing distractors)
+       ======================================================== */
+    const masterQuestionBank = [
+        {
+            question: { en: "What is the default file extension of MS Word files?", hi: "MS Word फ़ाइलों का डिफ़ॉल्ट एक्सटेंशन क्या है?" },
+            options: [
+                { en: ".docx", hi: ".docx" }, { en: ".dotx", hi: ".dotx" }, { en: ".doc", hi: ".doc" }, { en: ".rtf", hi: ".rtf" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What is the Document Lifecycle Flow shown in the MS Word presentation?", hi: "MS Word प्रेजेंटेशन में दिखाया गया Document Lifecycle Flow क्या है?" },
+            options: [
+                { en: "Input -> Edit -> Format -> Save", hi: "Input -> Edit -> Format -> Save" },
+                { en: "Input -> Format -> Edit -> Save", hi: "Input -> Format -> Edit -> Save" },
+                { en: "Open -> Edit -> Format -> Export", hi: "Open -> Edit -> Format -> Export" },
+                { en: "Draft -> Edit -> Review -> Save", hi: "Draft -> Edit -> Review -> Save" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Which cloud service is mentioned in the Classroom Tip for real-time collaboration and saving?", hi: "रियल-टाइम सहयोग और सेविंग के लिए Classroom Tip में किस क्लाउड सेवा का उल्लेख है?" },
+            options: [
+                { en: "OneDrive", hi: "OneDrive" }, { en: "SharePoint", hi: "SharePoint" }, { en: "Google Drive", hi: "Google Drive" }, { en: "Office Cloud", hi: "Office Cloud" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What is the keyboard shortcut for Quick Save?", hi: "Quick Save के लिए कीबोर्ड शॉर्टकट क्या है?" },
+            options: [
+                { en: "Ctrl + S", hi: "Ctrl + S" }, { en: "F12", hi: "F12" }, { en: "Ctrl + Shift + S", hi: "Ctrl + Shift + S" }, { en: "Alt + S", hi: "Alt + S" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What is the keyboard shortcut for Undo?", hi: "Undo के लिए कीबोर्ड शॉर्टकट क्या है?" },
+            options: [
+                { en: "Ctrl + Z", hi: "Ctrl + Z" }, { en: "Ctrl + Y", hi: "Ctrl + Y" }, { en: "Ctrl + U", hi: "Ctrl + U" }, { en: "Alt + Backspace", hi: "Alt + Backspace" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What is the keyboard shortcut for Redo?", hi: "Redo के लिए कीबोर्ड शॉर्टकट क्या है?" },
+            options: [
+                { en: "Ctrl + Y", hi: "Ctrl + Y" }, { en: "Ctrl + Z", hi: "Ctrl + Z" }, { en: "Ctrl + Shift + Z", hi: "Ctrl + Shift + Z" }, { en: "F4", hi: "F4" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Where is the Quick Access Toolbar (QAT) located?", hi: "Quick Access Toolbar (QAT) कहाँ स्थित होता है?" },
+            options: [
+                { en: "Top-left corner (above or below Ribbon)", hi: "ऊपर-बाएँ कोने में (Ribbon के ऊपर या नीचे)" },
+                { en: "Top-center of the Title Bar", hi: "Title Bar के बिल्कुल बीच में" },
+                { en: "Bottom-left of the Status Bar", hi: "Status Bar के नीचे-बाएँ में" },
+                { en: "Top-right beside Window Controls", hi: "Window Controls के ठीक बाएँ" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Which screen opens when you click the File tab?", hi: "File टैब पर क्लिक करने पर कौन-सी स्क्रीन खुलती है?" },
+            options: [
+                { en: "Backstage View", hi: "Backstage View" }, { en: "Draft View", hi: "Draft View" }, { en: "Print Preview Pane", hi: "Print Preview Pane" }, { en: "Options Stage", hi: "Options Stage" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Which shortcut collapses or expands the Ribbon for more workspace on a smartboard?", hi: "स्मार्टबोर्ड पर अधिक जगह के लिए Ribbon को छोटा या बड़ा करने का शॉर्टकट क्या है?" },
+            options: [
+                { en: "Ctrl + F1", hi: "Ctrl + F1" }, { en: "Alt + F1", hi: "Alt + F1" }, { en: "Ctrl + Shift + F1", hi: "Ctrl + Shift + F1" }, { en: "F10", hi: "F10" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What is the small arrow at the bottom-right corner of some Ribbon groups called?", hi: "कुछ Ribbon ग्रुप के नीचे-दाएँ कोने में बने छोटे तीर को क्या कहते हैं?" },
+            options: [
+                { en: "Dialog Box Launcher", hi: "Dialog Box Launcher" }, { en: "Group Expander", hi: "Group Expander" }, { en: "Ribbon Drop-Down", hi: "Ribbon Drop-Down" }, { en: "Format Launcher", hi: "Format Launcher" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What is the blinking vertical line indicating where typed text will appear?", hi: "टाइप किया गया टेक्स्ट कहाँ दिखेगा, यह बताने वाली चमकती खड़ी रेखा क्या है?" },
+            options: [
+                { en: "Insertion Point (Cursor)", hi: "Insertion Point (Cursor)" }, { en: "I-Beam Pointer", hi: "I-Beam Pointer" }, { en: "Selection Marker", hi: "Selection Marker" }, { en: "Line Anchor", hi: "Line Anchor" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Where is the Status Bar located, and what does it display?", hi: "Status Bar कहाँ होती है और क्या दिखाती है?" },
+            options: [
+                { en: "Bottom-left; page count, word count, language, and proofing errors", hi: "नीचे-बाएँ; पेज संख्या, शब्द गणना, भाषा और त्रुटियाँ" },
+                { en: "Bottom-right; page count, word count, and zoom slider", hi: "नीचे-दाएँ; पेज संख्या, शब्द गणना और ज़ूम स्लाइडर" },
+                { en: "Top-left; document name, word count, and proofing errors", hi: "ऊपर-बाएँ; डॉक्यूमेंट नाम, शब्द गणना और त्रुटियाँ" },
+                { en: "Bottom-left; only active zoom percentage and view buttons", hi: "नीचे-बाएँ; केवल ज़ूम प्रतिशत और व्यू बटन" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What are the minimum and maximum Zoom Control percentages shown in the PPT?", hi: "PPT में दिखाई गई Zoom Control की न्यूनतम और अधिकतम सीमा क्या है?" },
+            options: [
+                { en: "10% to 500%", hi: "10% से 500%" }, { en: "20% to 400%", hi: "20% से 400%" }, { en: "10% to 400%", hi: "10% से 400%" }, { en: "25% to 500%", hi: "25% से 500%" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What is the shortcut to create a new blank document?", hi: "नया खाली डॉक्यूमेंट बनाने का शॉर्टकट क्या है?" },
+            options: [
+                { en: "Ctrl + N", hi: "Ctrl + N" }, { en: "Ctrl + Shift + N", hi: "Ctrl + Shift + N" }, { en: "Alt + N", hi: "Alt + N" }, { en: "Ctrl + O", hi: "Ctrl + O" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What is the shortcut to open the Open dialog box?", hi: "Open डायलॉग बॉक्स खोलने का शॉर्टकट क्या है?" },
+            options: [
+                { en: "Ctrl + O", hi: "Ctrl + O" }, { en: "Ctrl + Shift + O", hi: "Ctrl + Shift + O" }, { en: "Ctrl + L", hi: "Ctrl + L" }, { en: "Ctrl + N", hi: "Ctrl + N" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What is the shortcut to open the Save As dialog box directly?", hi: "Save As डायलॉग बॉक्स सीधे खोलने का शॉर्टकट क्या है?" },
+            options: [
+                { en: "F12", hi: "F12" }, { en: "Ctrl + S", hi: "Ctrl + S" }, { en: "Ctrl + Shift + S", hi: "Ctrl + Shift + S" }, { en: "Shift + F12", hi: "Shift + F12" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Which legacy Word format was used in Word 2003 and earlier?", hi: "Word 2003 और उससे पहले कौन-सा लिगेसी Word फ़ॉर्मेट उपयोग होता था?" },
+            options: [
+                { en: ".DOC", hi: ".DOC" }, { en: ".DOT", hi: ".DOT" }, { en: ".RTF", hi: ".RTF" }, { en: ".DOCX", hi: ".DOCX" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What is the shortcut to close the active document while keeping Word running?", hi: "Word को खुला रखते हुए सक्रिय डॉक्यूमेंट बंद करने का शॉर्टकट क्या है?" },
+            options: [
+                { en: "Ctrl + W", hi: "Ctrl + W" }, { en: "Alt + F4", hi: "Alt + F4" }, { en: "Ctrl + Q", hi: "Ctrl + Q" }, { en: "Ctrl + F4", hi: "Ctrl + F4" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What should you click at the top when a downloaded file opens in Protected View?", hi: "डाउनलोड की गई फ़ाइल Protected View में खुलने पर ऊपर किस पर क्लिक करना चाहिए?" },
+            options: [
+                { en: "Enable Editing", hi: "Enable Editing" }, { en: "Enable Content", hi: "Enable Content" }, { en: "Unlock Document", hi: "Unlock Document" }, { en: "Save As Copy", hi: "Save As Copy" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What are the three prompts Word shows if you close with unsaved changes?", hi: "बिना सेव किए बंद करने पर Word कौन-से तीन विकल्प दिखाता है?" },
+            options: [
+                { en: "Save, Don't Save, or Cancel", hi: "Save, Don't Save या Cancel" },
+                { en: "Save, Discard, or Abort", hi: "Save, Discard या Abort" },
+                { en: "Save As, Ignore, or Cancel", hi: "Save As, Ignore या Cancel" },
+                { en: "Update, Don't Save, or Back", hi: "Update, Don't Save या Back" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "How many separate copied items can the Office Clipboard store at once?", hi: "Office Clipboard एक साथ कितने अलग-अलग कॉपी किए गए आइटम स्टोर कर सकता है?" },
+            options: [
+                { en: "24", hi: "24" }, { en: "12", hi: "12" }, { en: "20", hi: "20" }, { en: "32", hi: "32" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What are the shortcuts for Cut, Copy, and Paste?", hi: "Cut, Copy और Paste के शॉर्टकट क्या हैं?" },
+            options: [
+                { en: "Ctrl + X, Ctrl + C, Ctrl + V", hi: "Ctrl + X, Ctrl + C, Ctrl + V" },
+                { en: "Ctrl + C, Ctrl + X, Ctrl + V", hi: "Ctrl + C, Ctrl + X, Ctrl + V" },
+                { en: "Ctrl + X, Ctrl + V, Ctrl + C", hi: "Ctrl + X, Ctrl + V, Ctrl + C" },
+                { en: "Ctrl + Z, Ctrl + C, Ctrl + V", hi: "Ctrl + Z, Ctrl + C, Ctrl + V" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Which Paste Option strips away images, tables, colors, and formatting, leaving raw text?", hi: "कौन-सा Paste विकल्प इमेज, टेबल, रंग और फ़ॉर्मेटिंग हटाकर केवल सादा टेक्स्ट रखता है?" },
+            options: [
+                { en: "Keep Text Only (T)", hi: "Keep Text Only (T)" },
+                { en: "Merge Formatting (M)", hi: "Merge Formatting (M)" },
+                { en: "Keep Source Formatting (K)", hi: "Keep Source Formatting (K)" },
+                { en: "Clear All Formatting", hi: "Clear All Formatting" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "How do you lock Format Painter to apply formatting to multiple paragraphs?", hi: "कई पैराग्राफ पर फ़ॉर्मेटिंग लगाने के लिए Format Painter को कैसे लॉक करते हैं?" },
+            options: [
+                { en: "Double-click Format Painter (press Esc to exit)", hi: "Format Painter पर डबल-क्लिक करें (बाहर निकलने के लिए Esc दबाएँ)" },
+                { en: "Click Format Painter + Ctrl (press Esc to exit)", hi: "Format Painter + Ctrl दबाएँ (बाहर निकलने के लिए Esc)" },
+                { en: "Double-click Format Painter (press Ctrl + Z to exit)", hi: "Format Painter पर डबल-क्लिक करें (Ctrl + Z से बाहर)" },
+                { en: "Right-click Format Painter -> Lock (press Tab to exit)", hi: "Format Painter पर राइट-क्लिक -> Lock" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "How many points equal 1 inch according to the Font Group slide?", hi: "Font Group स्लाइड के अनुसार 1 इंच में कितने पॉइंट होते हैं?" },
+            options: [
+                { en: "72 points", hi: "72 पॉइंट" }, { en: "96 points", hi: "96 पॉइंट" }, { en: "70 points", hi: "70 पॉइंट" }, { en: "60 points", hi: "60 पॉइंट" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What are the default font sizes/types mentioned for modern MS Word in the PPT?", hi: "PPT में आधुनिक MS Word के लिए कौन-से डिफ़ॉल्ट फ़ॉन्ट बताए गए हैं?" },
+            options: [
+                { en: "11 pt Aptos or 11 pt Calibri", hi: "11 pt Aptos या 11 pt Calibri" },
+                { en: "12 pt Calibri or 11 pt Arial", hi: "12 pt Calibri या 11 pt Arial" },
+                { en: "11 pt Segoe UI or 11 pt Aptos", hi: "11 pt Segoe UI या 11 pt Aptos" },
+                { en: "10.5 pt Aptos or 11 pt Cambria", hi: "10.5 pt Aptos या 11 pt Cambria" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What is the shortcut to focus the Font box?", hi: "Font बॉक्स पर जाने का शॉर्टकट क्या है?" },
+            options: [
+                { en: "Ctrl + Shift + F", hi: "Ctrl + Shift + F" }, { en: "Ctrl + D", hi: "Ctrl + D" }, { en: "Alt + Shift + F", hi: "Alt + Shift + F" }, { en: "Ctrl + F", hi: "Ctrl + F" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What are the shortcuts for Grow Font and Shrink Font?", hi: "Grow Font और Shrink Font के शॉर्टकट क्या हैं?" },
+            options: [
+                { en: "Ctrl + Shift + > and Ctrl + Shift + <", hi: "Ctrl + Shift + > और Ctrl + Shift + <" },
+                { en: "Ctrl + > and Ctrl + <", hi: "Ctrl + > और Ctrl + <" },
+                { en: "Ctrl + ] and Ctrl + [", hi: "Ctrl + ] और Ctrl + [" },
+                { en: "Alt + Shift + > and Alt + Shift + <", hi: "Alt + Shift + > और Alt + Shift + <" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What are the shortcuts for Bold, Italic, and Underline?", hi: "Bold, Italic और Underline के शॉर्टकट क्या हैं?" },
+            options: [
+                { en: "Ctrl + B, Ctrl + I, Ctrl + U", hi: "Ctrl + B, Ctrl + I, Ctrl + U" },
+                { en: "Ctrl + B, Ctrl + U, Ctrl + I", hi: "Ctrl + B, Ctrl + U, Ctrl + I" },
+                { en: "Ctrl + Shift + B, Ctrl + I, Ctrl + U", hi: "Ctrl + Shift + B, Ctrl + I, Ctrl + U" },
+                { en: "Alt + B, Alt + I, Alt + U", hi: "Alt + B, Alt + I, Alt + U" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What are the shortcuts for Subscript and Superscript shown in the PPT?", hi: "PPT में दिखाए गए Subscript और Superscript के शॉर्टकट क्या हैं?" },
+            options: [
+                { en: "Ctrl + Shift + _ and Ctrl + Shift + +", hi: "Ctrl + Shift + _ और Ctrl + Shift + +" },
+                { en: "Ctrl + = and Ctrl + Shift + =", hi: "Ctrl + = और Ctrl + Shift + =" },
+                { en: "Ctrl + Shift + - and Ctrl + Shift + =", hi: "Ctrl + Shift + - और Ctrl + Shift + =" },
+                { en: "Ctrl + _ and Ctrl + +", hi: "Ctrl + _ और Ctrl + +" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Which shortcut cycles text case (Sentence case, UPPERCASE, lowercase)?", hi: "टेक्स्ट केस बदलने के लिए कौन-सा शॉर्टकट है?" },
+            options: [
+                { en: "Shift + F3", hi: "Shift + F3" }, { en: "Ctrl + F3", hi: "Ctrl + F3" }, { en: "Alt + F3", hi: "Alt + F3" }, { en: "Ctrl + Shift + A", hi: "Ctrl + Shift + A" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What is the keyboard shortcut alternative for Clear All Formatting?", hi: "Clear All Formatting का कीबोर्ड शॉर्टकट विकल्प क्या है?" },
+            options: [
+                { en: "Ctrl + Spacebar", hi: "Ctrl + Spacebar" }, { en: "Ctrl + Shift + N", hi: "Ctrl + Shift + N" }, { en: "Alt + Spacebar", hi: "Alt + Spacebar" }, { en: "Ctrl + Backspace", hi: "Ctrl + Backspace" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Which shortcut opens the Font Dialog Box?", hi: "Font Dialog Box खोलने का शॉर्टकट क्या है?" },
+            options: [
+                { en: "Ctrl + D", hi: "Ctrl + D" }, { en: "Ctrl + Shift + D", hi: "Ctrl + Shift + D" }, { en: "Ctrl + F", hi: "Ctrl + F" }, { en: "Alt + D", hi: "Alt + D" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "In a Multilevel List, which keys demote and promote list levels?", hi: "Multilevel List में स्तर घटाने और बढ़ाने के लिए कौन-सी कुंजियाँ हैं?" },
+            options: [
+                { en: "Tab (demote) and Shift + Tab (promote)", hi: "Tab (घटाना) और Shift + Tab (बढ़ाना)" },
+                { en: "Shift + Tab (demote) and Tab (promote)", hi: "Shift + Tab (घटाना) और Tab (बढ़ाना)" },
+                { en: "Ctrl + M (demote) and Ctrl + Shift + M (promote)", hi: "Ctrl + M (घटाना) और Ctrl + Shift + M (बढ़ाना)" },
+                { en: "Alt + Right (demote) and Alt + Left (promote)", hi: "Alt + Right (घटाना) और Alt + Left (बढ़ाना)" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What are the shortcuts for Align Left, Center, Right, and Justify?", hi: "Align Left, Center, Right और Justify के शॉर्टकट क्या हैं?" },
+            options: [
+                { en: "Ctrl + L, Ctrl + E, Ctrl + R, Ctrl + J", hi: "Ctrl + L, Ctrl + E, Ctrl + R, Ctrl + J" },
+                { en: "Ctrl + L, Ctrl + C, Ctrl + R, Ctrl + J", hi: "Ctrl + L, Ctrl + C, Ctrl + R, Ctrl + J" },
+                { en: "Ctrl + L, Ctrl + E, Ctrl + J, Ctrl + R", hi: "Ctrl + L, Ctrl + E, Ctrl + J, Ctrl + R" },
+                { en: "Ctrl + E, Ctrl + L, Ctrl + R, Ctrl + J", hi: "Ctrl + E, Ctrl + L, Ctrl + R, Ctrl + J" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What are the standard line spacing presets mentioned in the PPT?", hi: "PPT में बताई गई मानक लाइन स्पेसिंग क्या हैं?" },
+            options: [
+                { en: "1.0, 1.15, 1.5, and 2.0", hi: "1.0, 1.15, 1.5 और 2.0" },
+                { en: "1.0, 1.25, 1.5, and 2.0", hi: "1.0, 1.25, 1.5 और 2.0" },
+                { en: "0.5, 1.15, 1.5, and 2.0", hi: "0.5, 1.15, 1.5 और 2.0" },
+                { en: "1.0, 1.15, 1.75, and 2.5", hi: "1.0, 1.15, 1.75 और 2.5" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Which shortcut toggles Show/Hide Formatting Marks (¶)?", hi: "Show/Hide Formatting Marks (¶) चालू/बंद करने का शॉर्टकट क्या है?" },
+            options: [
+                { en: "Ctrl + Shift + 8 (or Ctrl + *)", hi: "Ctrl + Shift + 8 (या Ctrl + *)" },
+                { en: "Ctrl + Shift + 9 (or Ctrl + ()", hi: "Ctrl + Shift + 9 (या Ctrl + ()" },
+                { en: "Ctrl + Alt + 8 (or Ctrl + *)", hi: "Ctrl + Alt + 8 (या Ctrl + *)" },
+                { en: "Alt + Shift + 8", hi: "Alt + Shift + 8" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What does the Sort command do in the Paragraph group?", hi: "Paragraph ग्रुप में Sort कमांड क्या करता है?" },
+            options: [
+                { en: "Organizes text/lists/rows in Ascending or Descending order", hi: "टेक्स्ट/सूची/पंक्तियों को आरोही या अवरोही क्रम में व्यवस्थित करता है" },
+                { en: "Filters rows based on numeric formulas", hi: "संख्यात्मक फ़ॉर्मूलों के आधार पर पंक्तियाँ फ़िल्टर करता है" },
+                { en: "Groups paragraphs by Heading style level", hi: "Heading स्टाइल स्तर के अनुसार पैराग्राफ समूह बनाता है" },
+                { en: "Removes duplicate paragraphs automatically", hi: "डुप्लिकेट पैराग्राफ स्वचालित रूप से हटाता है" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What are the shortcuts for Find, Replace, and Select All?", hi: "Find, Replace और Select All के शॉर्टकट क्या हैं?" },
+            options: [
+                { en: "Ctrl + F, Ctrl + H, Ctrl + A", hi: "Ctrl + F, Ctrl + H, Ctrl + A" },
+                { en: "Ctrl + F, Ctrl + R, Ctrl + A", hi: "Ctrl + F, Ctrl + R, Ctrl + A" },
+                { en: "Ctrl + H, Ctrl + F, Ctrl + A", hi: "Ctrl + H, Ctrl + F, Ctrl + A" },
+                { en: "Ctrl + G, Ctrl + H, Ctrl + A", hi: "Ctrl + G, Ctrl + H, Ctrl + A" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Which Styles help Word generate a Table of Contents and populate the Navigation Pane?", hi: "कौन-सी Styles से Word में Table of Contents और Navigation Pane बनता है?" },
+            options: [
+                { en: "Heading 1 and Heading 2", hi: "Heading 1 और Heading 2" },
+                { en: "Title and Subtitle", hi: "Title और Subtitle" },
+                { en: "Normal and No Spacing", hi: "Normal और No Spacing" },
+                { en: "Subtle Emphasis and Emphasis", hi: "Subtle Emphasis और Emphasis" }
+            ],
+            answer: 0
+        }
+    ];
+
+    /* ========================================================
+       APPLICATION STATE & DOM REFERENCES
+       ======================================================== */
+    let currentStudent = null;
+    let examQuestions = [];
+    let currentIndex = 0;
+    let userResponses = [];
+    let timerInterval = null;
+    let timeRemainingSeconds = CONFIG.timeLimitMinutes * 60;
+    let examStartTime = null;
+
+    const loginScreen = document.getElementById('login-screen');
+    const instructionScreen = document.getElementById('instruction-screen');
+    const examScreen = document.getElementById('exam-screen');
+    const resultScreen = document.getElementById('result-screen');
+    const headerInfo = document.getElementById('header-info');
+
+    document.getElementById('institute-title').textContent = CONFIG.instituteName;
+    document.getElementById('inst-total-q').textContent = CONFIG.numberOfQuestions;
+    document.getElementById('inst-time-limit').textContent = CONFIG.timeLimitMinutes;
+    document.getElementById('timer-display').textContent = `${String(CONFIG.timeLimitMinutes).padStart(2, '0')}:00`;
+
+    function shuffleArray(array) {
+        const arr = array.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function showScreen(screen) {
+        [loginScreen, instructionScreen, examScreen, resultScreen].forEach(s => s.classList.add('hidden'));
+        screen.classList.remove('hidden');
+    }
+
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('student-name').value.trim();
+        const course = document.getElementById('student-course').value;
+        const email = document.getElementById('student-email').value;
+
+        if (!name || !course || !email) return;
+
+        currentStudent = { name, course, email };
+        document.getElementById('hdr-student').textContent = `Student: ${name}`;
+        document.getElementById('hdr-course').textContent = `Course: ${course}`;
+        headerInfo.classList.remove('hidden');
+
+        showScreen(instructionScreen);
+    });
+
+    document.getElementById('begin-test-btn').addEventListener('click', () => {
+        startExam();
+    });
+
+    function startExam() {
+        const pool = shuffleArray(masterQuestionBank).slice(0, CONFIG.numberOfQuestions);
+        examQuestions = pool.map(q => {
+            const indexedOptions = q.options.map((opt, idx) => ({
+                ...opt,
+                isCorrect: idx === q.answer
+            }));
+            const shuffledOpts = shuffleArray(indexedOptions);
+            const newAnswerIdx = shuffledOpts.findIndex(o => o.isCorrect);
+            return {
+                question: q.question,
+                options: shuffledOpts.map(({ en, hi }) => ({ en, hi })),
+                answer: newAnswerIdx
+            };
+        });
+
+        userResponses = examQuestions.map(() => ({
+            selectedOption: null,
+            status: 'not-visited'
+        }));
+
+        currentIndex = 0;
+        timeRemainingSeconds = CONFIG.timeLimitMinutes * 60;
+        examStartTime = Date.now();
+
+        showScreen(examScreen);
+        renderPalette();
+        renderQuestion(0);
+        startTimer();
+    }
+
+    function startTimer() {
+        clearInterval(timerInterval);
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+            timeRemainingSeconds--;
+            updateTimerDisplay();
+            if (timeRemainingSeconds <= 0) {
+                clearInterval(timerInterval);
+                submitExam(true);
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        const mins = Math.floor(timeRemainingSeconds / 60);
+        const secs = timeRemainingSeconds % 60;
+        document.getElementById('timer-display').textContent =
+            `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function renderQuestion(index) {
+        currentIndex = index;
+        const q = examQuestions[index];
+        const resp = userResponses[index];
+
+        if (resp.status === 'not-visited') {
+            resp.status = 'unattempted';
+        }
+
+        document.getElementById('q-counter').textContent = `Question ${index + 1} of ${examQuestions.length}`;
+        document.getElementById('q-en').textContent = q.question.en;
+        document.getElementById('q-hi').textContent = q.question.hi;
+
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+
+        q.options.forEach((opt, optIdx) => {
+            const label = document.createElement('label');
+            label.className = 'option-item';
+
+            const radio = document.createElement('input');
+            radio.type = 'radio';
+            radio.name = 'current-question';
+            radio.value = optIdx;
+            radio.checked = resp.selectedOption === optIdx;
+
+            radio.addEventListener('change', () => {
+                userResponses[currentIndex].selectedOption = optIdx;
+                if (userResponses[currentIndex].status !== 'review') {
+                    userResponses[currentIndex].status = 'attempted';
+                }
+                updatePaletteStyles();
+            });
+
+            const textDiv = document.createElement('div');
+            textDiv.className = 'option-text';
+            textDiv.innerHTML = `<div>${String.fromCharCode(65 + optIdx)}. ${opt.en}</div><div class="hi-opt">${opt.hi}</div>`;
+
+            label.appendChild(radio);
+            label.appendChild(textDiv);
+            container.appendChild(label);
+        });
+
+        document.getElementById('prev-btn').disabled = index === 0;
+        document.getElementById('next-btn').disabled = index === examQuestions.length - 1;
+
+        updatePaletteStyles();
+    }
+
+    function renderPalette() {
+        const grid = document.getElementById('palette-grid');
+        grid.innerHTML = '';
+        examQuestions.forEach((_, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'palette-btn';
+            btn.textContent = idx + 1;
+            btn.addEventListener('click', () => renderQuestion(idx));
+            grid.appendChild(btn);
+        });
+        updatePaletteStyles();
+    }
+
+    function updatePaletteStyles() {
+        const buttons = document.querySelectorAll('.palette-btn');
+        buttons.forEach((btn, idx) => {
+            btn.classList.remove('attempted', 'unattempted', 'review', 'current');
+            const resp = userResponses[idx];
+            if (resp.status === 'review') {
+                btn.classList.add('review');
+            } else if (resp.selectedOption !== null) {
+                btn.classList.add('attempted');
+            } else if (resp.status === 'unattempted') {
+                btn.classList.add('unattempted');
+            }
+            if (idx === currentIndex) {
+                btn.classList.add('current');
+            }
+        });
+    }
+
+    document.getElementById('prev-btn').addEventListener('click', () => {
+        if (currentIndex > 0) renderQuestion(currentIndex - 1);
+    });
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+        if (currentIndex < examQuestions.length - 1) renderQuestion(currentIndex + 1);
+    });
+
+    document.getElementById('clear-btn').addEventListener('click', () => {
+        userResponses[currentIndex].selectedOption = null;
+        userResponses[currentIndex].status = 'unattempted';
+        renderQuestion(currentIndex);
+    });
+
+    document.getElementById('review-btn').addEventListener('click', () => {
+        const resp = userResponses[currentIndex];
+        resp.status = resp.status === 'review'
+            ? (resp.selectedOption !== null ? 'attempted' : 'unattempted')
+            : 'review';
+        updatePaletteStyles();
+    });
+
+    document.getElementById('submit-test-btn').addEventListener('click', () => {
+        if (confirm("Are you sure you want to submit the test?")) {
+            submitExam(false);
+        }
+    });
+
+    function submitExam(autoSubmitted) {
+        clearInterval(timerInterval);
+
+        const total = examQuestions.length;
+        let attempted = 0;
+        let correct = 0;
+        let incorrect = 0;
+
+        userResponses.forEach((resp, idx) => {
+            if (resp.selectedOption !== null) {
+                attempted++;
+                if (resp.selectedOption === examQuestions[idx].answer) {
+                    correct++;
+                } else {
+                    incorrect++;
+                }
+            }
+        });
+
+        const unattempted = total - attempted;
+        const marks = correct;
+        const percentage = ((correct / total) * 100).toFixed(2);
+
+        const elapsedSec = Math.min(
+            CONFIG.timeLimitMinutes * 60,
+            Math.floor((Date.now() - examStartTime) / 1000)
+        );
+        const timeTakenStr = `${String(Math.floor(elapsedSec / 60)).padStart(2, '0')}:${String(elapsedSec % 60).padStart(2, '0')}`;
+
+        let perfText = "Needs Improvement";
+        let perfBg = "#fee2e2";
+        let perfColor = "#991b1b";
+        if (percentage >= 80) {
+            perfText = "Excellent Performance!";
+            perfBg = "#dcfce7";
+            perfColor = "#166534";
+        } else if (percentage >= 60) {
+            perfText = "Good Performance!";
+            perfBg = "#dbeafe";
+            perfColor = "#1e40af";
+        } else if (percentage >= 40) {
+            perfText = "Average Performance";
+            perfBg = "#fef9c3";
+            perfColor = "#854d0e";
+        }
+
+        document.getElementById('res-student-info').textContent =
+            `${currentStudent.name} | ${currentStudent.course} | ${currentStudent.email}${autoSubmitted ? " (Auto-Submitted)" : ""}`;
+        const badge = document.getElementById('performance-badge');
+        badge.textContent = perfText;
+        badge.style.background = perfBg;
+        badge.style.color = perfColor;
+
+        document.getElementById('res-total').textContent = total;
+        document.getElementById('res-attempted').textContent = attempted;
+        document.getElementById('res-unattempted').textContent = unattempted;
+        document.getElementById('res-correct').textContent = correct;
+        document.getElementById('res-incorrect').textContent = incorrect;
+        document.getElementById('res-marks').textContent = marks;
+        document.getElementById('res-percentage').textContent = `${percentage}%`;
+        document.getElementById('res-time').textContent = timeTakenStr;
+
+        showScreen(resultScreen);
+        sendResultEmail({ total, attempted, unattempted, correct, incorrect, marks, percentage, timeTakenStr });
+    }
+
+    function sendResultEmail(stats) {
+        const banner = document.getElementById('email-status-banner');
+        const templateParams = {
+            institute_name: CONFIG.instituteName,
+            admin_email: CONFIG.adminEmail,
+            student_name: currentStudent.name,
+            student_course: currentStudent.course,
+            student_email: currentStudent.email,
+            total_questions: stats.total,
+            attempted: stats.attempted,
+            unattempted: stats.unattempted,
+            correct: stats.correct,
+            incorrect: stats.incorrect,
+            marks: stats.marks,
+            percentage: `${stats.percentage}%`,
+            time_taken: stats.timeTakenStr
+        };
+
+        emailjs.send(CONFIG.emailjsServiceId, CONFIG.emailjsTemplateId, templateParams)
+            .then(() => {
+                banner.innerHTML = `<div class="error-banner" style="background:#dcfce7;color:#166534;">Result dispatched to ${CONFIG.adminEmail}.</div>`;
+            })
+            .catch(() => {
+                banner.innerHTML = `<div class="error-banner">Could not send email automatically. Result is displayed above.</div>`;
+            });
+    }
+</script>
+</body>
+</html>
