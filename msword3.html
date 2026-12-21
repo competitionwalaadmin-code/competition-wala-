@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competition Wala Computer Classes - Online Examination</title>
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #8b5cf6;
+            --neutral: #e5e7eb;
+            --bg-color: #f8fafc;
+            --text-color: #1f2937;
+            --card-bg: #ffffff;
+            --border-color: #d1d5db;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 1100px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            max-height: 92vh;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        header h1 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .header-info {
+            font-size: 0.9rem;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .timer-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .screen {
+            padding: 25px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .login-card {
+            max-width: 450px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .login-card h2 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .btn {
+            background: var(--primary-light);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background 0.2s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+        }
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+
+        .instructions-box {
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        .instructions-box ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        .instructions-box li {
+            margin-bottom: 8px;
+        }
+
+        .exam-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+            height: 100%;
+            min-height: 450px;
+        }
+
+        @media (max-width: 768px) {
+            .exam-layout {
+                grid-template-columns: 1fr;
+            }
+            .palette-sidebar {
+                order: -1;
+            }
+        }
+
+        .question-area {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .q-number {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .q-text-en {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .q-text-hi {
+            font-size: 1rem;
+            color: #4b5563;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-item:hover {
+            background: #f1f5f9;
+            border-color: var(--primary-light);
+        }
+
+        .option-item input {
+            margin-top: 3px;
+        }
+
+        .option-text div {
+            font-size: 0.95rem;
+        }
+        .option-text .hi-opt {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-top: 2px;
+        }
+
+        .exam-controls {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+
+        .exam-controls-left, .exam-controls-right {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .palette-sidebar {
+            background: #fdfdfd;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .palette-legend {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 0.8rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .dot-green { background: var(--success); }
+        .dot-red { background: var(--danger); }
+        .dot-purple { background: var(--warning); }
+        .dot-neutral { background: var(--border-color); }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            max-height: 220px;
+            overflow-y: auto;
+            padding: 4px;
+        }
+
+        .palette-btn {
+            aspect-ratio: 1;
+            border: 1px solid var(--border-color);
+            background: #fff;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .palette-btn.attempted { background: var(--success); color: white; border-color: var(--success); }
+        .palette-btn.unattempted { background: var(--danger); color: white; border-color: var(--danger); }
+        .palette-btn.review { background: var(--warning); color: white; border-color: var(--warning); }
+        .palette-btn.current { border: 2px solid var(--primary); box-shadow: 0 0 5px rgba(59, 130, 246, 0.5); }
+
+        .result-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .result-header h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .performance-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+            font-size: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .error-banner {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <h1 id="institute-title">Competition Wala Computer Classes</h1>
+        <div class="header-info hidden" id="header-info">
+            <span id="hdr-student"></span>
+            <span id="hdr-course"></span>
+            <div class="timer-badge" id="timer-display">40:00</div>
+        </div>
+    </header>
+
+    <!-- 1. STUDENT LOGIN SCREEN -->
+    <div id="login-screen" class="screen">
+        <div class="login-card">
+            <h2>Online Test Portal</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="student-name">Student Name *</label>
+                    <input type="text" id="student-name" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="student-course">Course *</label>
+                    <select id="student-course" required>
+                        <option value="">Select Course</option>
+                        <option value="DCA">DCA</option>
+                        <option value="ADCA">ADCA</option>
+                        <option value="DCTT">DCTT</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="student-email">Email Address *</label>
+                    <select id="student-email" required>
+                        <option value="">Select Demo Email</option>
+                        <option value="student1.adca@gmail.com">student1.adca@gmail.com</option>
+                        <option value="learner.competitionwala@gmail.com">learner.competitionwala@gmail.com</option>
+                        <option value="aspirant.shashisir@gmail.com">aspirant.shashisir@gmail.com</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Start Test</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. INSTRUCTIONS SCREEN -->
+    <div id="instruction-screen" class="screen hidden">
+        <div style="max-width: 700px; margin: 0 auto;">
+            <h2 style="color: var(--primary); margin-bottom: 15px;">Exam Instructions & Guidelines</h2>
+            <div class="instructions-box">
+                <ul>
+                    <li><strong>Total Questions:</strong> <span id="inst-total-q">40</span> bilingual MCQs from the MS Word PPT (primarily Draw Tab &amp; Design Tab, with supporting Introduction, Interface, Home &amp; Insert basics).</li>
+                    <li><strong>Time Limit:</strong> <span id="inst-time-limit">40</span> minutes. Test auto-submits when time expires.</li>
+                    <li><strong>Marking Scheme:</strong> +1 mark for every correct answer. <strong>No Negative Marking</strong> for incorrect answers.</li>
+                    <li><strong>Navigation:</strong> Only one question is displayed at a time. Use Previous, Next, or the Question Palette to move around.</li>
+                    <li><strong>Question Palette States:</strong>
+                        <ul style="margin-top: 5px;">
+                            <li><span class="dot dot-green" style="display:inline-block;"></span> Green = Attempted</li>
+                            <li><span class="dot dot-red" style="display:inline-block;"></span> Red = Not Attempted</li>
+                            <li><span class="dot dot-purple" style="display:inline-block;"></span> Purple = Marked for Review</li>
+                            <li><span class="dot dot-neutral" style="display:inline-block;"></span> Neutral = Not Visited</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <button id="begin-test-btn" class="btn">Proceed to Test</button>
+        </div>
+    </div>
+
+    <!-- 3. EXAMINATION SCREEN -->
+    <div id="exam-screen" class="screen hidden">
+        <div class="exam-layout">
+            <div class="question-area">
+                <div>
+                    <div class="q-number" id="q-counter">Question 1 of 40</div>
+                    <div class="q-text-en" id="q-en">Loading question...</div>
+                    <div class="q-text-hi" id="q-hi">प्रश्न लोड हो रहा है...</div>
+
+                    <div class="options-list" id="options-container">
+                        <!-- Options injected dynamically -->
+                    </div>
+                </div>
+
+                <div class="exam-controls">
+                    <div class="exam-controls-left">
+                        <button class="btn btn-secondary" id="prev-btn">Previous</button>
+                        <button class="btn btn-secondary" id="next-btn">Next</button>
+                    </div>
+                    <div class="exam-controls-right">
+                        <button class="btn btn-secondary" id="clear-btn" style="background: #eab308;">Clear Response</button>
+                        <button class="btn btn-secondary" id="review-btn" style="background: var(--warning);">Mark for Review</button>
+                        <button class="btn" id="submit-test-btn" style="background: var(--success);">Submit Test</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="palette-sidebar">
+                <h3>Question Palette</h3>
+                <div class="palette-legend">
+                    <div class="legend-item"><span class="dot dot-green"></span> Attempted</div>
+                    <div class="legend-item"><span class="dot dot-red"></span> Not Attempted</div>
+                    <div class="legend-item"><span class="dot dot-purple"></span> Review</div>
+                    <div class="legend-item"><span class="dot dot-neutral"></span> Not Visited</div>
+                </div>
+                <div class="palette-grid" id="palette-grid">
+                    <!-- Palette buttons injected dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. RESULT SCREEN -->
+    <div id="result-screen" class="screen hidden">
+        <div class="result-card">
+            <div class="result-header">
+                <h2>ONLINE TEST RESULT</h2>
+                <p id="res-student-info" style="color: #4b5563; margin-top: 4px;"></p>
+                <div id="performance-badge" class="performance-badge">Good Performance!</div>
+            </div>
+
+            <div id="email-status-banner"></div>
+
+            <div class="stats-grid">
+                <div class="stat-item"><span>Total Questions:</span> <strong id="res-total">0</strong></div>
+                <div class="stat-item"><span>Attempted:</span> <strong id="res-attempted">0</strong></div>
+                <div class="stat-item"><span>Unattempted:</span> <strong id="res-unattempted">0</strong></div>
+                <div class="stat-item"><span>Correct Answers:</span> <strong id="res-correct" style="color:var(--success)">0</strong></div>
+                <div class="stat-item"><span>Incorrect Answers:</span> <strong id="res-incorrect" style="color:var(--danger)">0</strong></div>
+                <div class="stat-item"><span>Marks Obtained:</span> <strong id="res-marks">0</strong></div>
+                <div class="stat-item"><span>Percentage:</span> <strong id="res-percentage">0%</strong></div>
+                <div class="stat-item"><span>Time Taken:</span> <strong id="res-time">00:00</strong></div>
+            </div>
+
+            <button class="btn" onclick="location.reload()">Finish & Exit</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    /* ========================================================
+       ADMIN & SYSTEM CONFIGURATION
+       ======================================================== */
+    const CONFIG = {
+        instituteName: "Competition Wala Computer Classes",
+        numberOfQuestions: 40,
+        timeLimitMinutes: 40,
+        adminEmail: "competitionwalaadmin@gmail.com",
+        emailjsServiceId: "service_d15114h",
+        emailjsTemplateId: "template_2yx0cwh",
+        emailjsPublicKey: "-7EDKicno-1aJnWPA"
+    };
+
+    try {
+        emailjs.init(CONFIG.emailjsPublicKey);
+    } catch (e) {
+        console.warn("EmailJS initialization skipped or failed.", e);
+    }
+
+    /* ========================================================
+       QUESTION BANK (40 bilingual MCQs grounded in MS Word PPT:
+       primary focus on Draw Tab & Design Tab + supporting scope)
+       ======================================================== */
+    const masterQuestionBank = [
+        {
+            question: { en: "What is the primary purpose of the Draw Tab in MS Word?", hi: "MS Word में Draw Tab का मुख्य उद्देश्य क्या है?" },
+            options: [
+                { en: "Freehand inking, annotations, and smartboard teaching", hi: "Freehand inking, annotations और smartboard teaching" },
+                { en: "Global document themes, watermarks, and page borders", hi: "Global document themes, watermarks और page borders" },
+                { en: "Batch mail merge, labels, and recipient filtering", hi: "Batch mail merge, labels और recipient filtering" },
+                { en: "Automatic Table of Contents and legal citations", hi: "Automatic Table of Contents और legal citations" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "How can the Draw Tab be customized if it does not appear automatically on touch devices?", hi: "यदि touch devices पर Draw Tab अपने आप न दिखे, तो इसे कहाँ से customize किया जा सकता है?" },
+            options: [
+                { en: "File > Options > Customize Ribbon", hi: "File > Options > Customize Ribbon" },
+                { en: "Design > Options > Customize Ribbon", hi: "Design > Options > Customize Ribbon" },
+                { en: "View > Options > Customize Tabs", hi: "View > Options > Customize Tabs" },
+                { en: "Home > Options > Ribbon Layout", hi: "Home > Options > Ribbon Layout" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What is the adjustable thickness range of the Pen Tool in the Draw Tab?", hi: "Draw Tab में Pen Tool की adjustable thickness रेंज क्या है?" },
+            options: [
+                { en: "0.5mm to 12mm", hi: "0.5mm से 12mm" },
+                { en: "1mm to 10mm", hi: "1mm से 10mm" },
+                { en: "0.25mm to 8mm", hi: "0.25mm से 8mm" },
+                { en: "0.5mm to 24mm", hi: "0.5mm से 24mm" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Which ink effects are included in the Pen Gallery in Microsoft 365?", hi: "Microsoft 365 के Pen Gallery में कौन-से ink effects शामिल हैं?" },
+            options: [
+                { en: "Galaxy, Rainbow, and Neon", hi: "Galaxy, Rainbow और Neon" },
+                { en: "Galaxy, Matte, and Chrome", hi: "Galaxy, Matte और Chrome" },
+                { en: "Neon, Pastel, and Emboss", hi: "Neon, Pastel और Emboss" },
+                { en: "Rainbow, Gloss, and Shadow", hi: "Rainbow, Gloss और Shadow" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What is the common mistake when using the Ink Eraser on a document?", hi: "डॉक्यूमेंट पर Ink Eraser का उपयोग करते समय सामान्य गलती क्या है?" },
+            options: [
+                { en: "Trying to erase typed Word text or inserted shapes instead of digital ink strokes", hi: "Digital ink strokes के बजाय typed Word text या inserted shapes मिटाने की कोशिश करना" },
+                { en: "Trying to erase watermarks in the header layer", hi: "Header layer के watermarks मिटाने की कोशिश करना" },
+                { en: "Trying to erase page borders from Design Tab", hi: "Design Tab से page borders मिटाने की कोशिश करना" },
+                { en: "Trying to erase table gridlines in Print View", hi: "Print View में table gridlines मिटाने की कोशिश करना" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What does Stroke Eraser do upon a single tap?", hi: "Single tap करने पर Stroke Eraser क्या करता है?" },
+            options: [
+                { en: "Deletes an entire continuous pen stroke instantly", hi: "एक entire continuous pen stroke को तुरंत हटाता है" },
+                { en: "Deletes only the last word typed on the canvas", hi: "कैनवास पर टाइप किए गए केवल आखिरी शब्द को हटाता है" },
+                { en: "Clears all formatting from the selected paragraph", hi: "चुने हुए पैराग्राफ की सभी formatting हटाता है" },
+                { en: "Removes the digital ruler from the screen", hi: "स्क्रीन से digital ruler हटाता है" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Which Draw Tab tool enables freehand circling to drag, resize, rotate, or delete grouped ink notes?", hi: "कौन-सा Draw Tab tool grouped ink notes को drag, resize, rotate या delete करने के लिए freehand circling देता है?" },
+            options: [
+                { en: "Lasso Select", hi: "Lasso Select" },
+                { en: "Stroke Eraser", hi: "Stroke Eraser" },
+                { en: "Selection Pane", hi: "Selection Pane" },
+                { en: "Ink to Shape", hi: "Ink to Shape" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "How can you rotate the Digital Ruler in the Draw Tab?", hi: "Draw Tab में Digital Ruler को कैसे rotate किया जा सकता है?" },
+            options: [
+                { en: "Using two fingers on touchscreens or mouse wheel", hi: "Touchscreens पर दो उंगलियों या mouse wheel से" },
+                { en: "Using Ctrl + R or dragging the corner handle", hi: "Ctrl + R दबाकर या corner handle खींचकर" },
+                { en: "Using Alt + Spacebar or Format Painter", hi: "Alt + Spacebar या Format Painter से" },
+                { en: "Using Shift + F3 on the ruler bar", hi: "Ruler bar पर Shift + F3 दबाकर" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What does Ink to Shape do in the Draw Tab?", hi: "Draw Tab में Ink to Shape क्या करता है?" },
+            options: [
+                { en: "Replaces rough hand-drawn circles or rectangles with clean snap-aligned geometric shapes", hi: "Rough hand-drawn circles या rectangles को clean snap-aligned geometric shapes से बदलता है" },
+                { en: "Converts handwritten algebraic formulas into typecast equations", hi: "Handwritten algebraic formulas को typecast equations में बदलता है" },
+                { en: "Converts bulleted lists into SmartArt cycles", hi: "Bulleted lists को SmartArt cycles में बदलता है" },
+                { en: "Applies a 3D page border around all shapes", hi: "सभी shapes के चारों ओर 3D page border लगाता है" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What does Ink to Math do when a character is misread?", hi: "यदि Ink to Math में कोई character गलत पढ़ा जाए, तो Correction Mode कैसे काम करता है?" },
+            options: [
+                { en: "Select it with the built-in lasso tool to view alternative suggestions", hi: "Alternative suggestions देखने के लिए built-in lasso tool से चुनें" },
+                { en: "Press Ctrl + Z to open the font dialog box", hi: "Font dialog box खोलने के लिए Ctrl + Z दबाएँ" },
+                { en: "Click Reset Theme in the Design Tab", hi: "Design Tab में Reset Theme पर क्लिक करें" },
+                { en: "Double-click the status bar word count box", hi: "Status bar के word count box पर double-click करें" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Which bright ink colors are recommended on smartboards for maximum contrast with Highlighter?", hi: "Smartboards पर Highlighter के साथ maximum contrast के लिए कौन-से bright ink colors सुझाए गए हैं?" },
+            options: [
+                { en: "Neon yellow or cyan", hi: "Neon yellow या cyan" },
+                { en: "Charcoal gray or navy", hi: "Charcoal gray या navy" },
+                { en: "Matte brown or slate", hi: "Matte brown या slate" },
+                { en: "Silver or beige", hi: "Silver या beige" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "How do you add a custom preset pen in the Draw Tab Pen Gallery?", hi: "Draw Tab के Pen Gallery में custom preset pen कैसे जोड़ते हैं?" },
+            options: [
+                { en: "Click the '+' dropdown in the pen gallery", hi: "Pen gallery में '+' dropdown पर क्लिक करें" },
+                { en: "Click the Dialog Box Launcher in Paragraph group", hi: "Paragraph group के Dialog Box Launcher पर क्लिक करें" },
+                { en: "Press F12 inside the ink canvas", hi: "Ink canvas के अंदर F12 दबाएँ" },
+                { en: "Select Add Preset from Design > Colors", hi: "Design > Colors से Add Preset चुनें" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What is the key difference between Draw Tab and Design Tab in MS Word?", hi: "MS Word में Draw Tab और Design Tab के बीच मुख्य अंतर क्या है?" },
+            options: [
+                { en: "Draw Tab is for freehand inking/annotations; Design Tab governs global themes and page backgrounds", hi: "Draw Tab freehand inking/annotations के लिए है; Design Tab global themes और page backgrounds नियंत्रित करता है" },
+                { en: "Design Tab is for freehand inking; Draw Tab governs watermarks and borders", hi: "Design Tab freehand inking के लिए है; Draw Tab watermarks और borders नियंत्रित करता है" },
+                { en: "Draw Tab controls mail merge; Design Tab controls citations", hi: "Draw Tab mail merge नियंत्रित करता है; Design Tab citations नियंत्रित करता है" },
+                { en: "Both tabs perform identical paragraph spacing resets", hi: "दोनों tabs एक ही तरह paragraph spacing reset करते हैं" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Which three groups make up Page Background under the Design Tab?", hi: "Design Tab के अंतर्गत Page Background में कौन-से तीन विकल्प आते हैं?" },
+            options: [
+                { en: "Watermark, Page Color, and Page Borders", hi: "Watermark, Page Color और Page Borders" },
+                { en: "Watermark, Margins, and Columns", hi: "Watermark, Margins और Columns" },
+                { en: "Page Color, Gridlines, and Rulers", hi: "Page Color, Gridlines और Rulers" },
+                { en: "Page Borders, Header, and Footnotes", hi: "Page Borders, Header और Footnotes" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What does a Theme include in the Design Tab?", hi: "Design Tab में Theme के अंदर क्या शामिल होता है?" },
+            options: [
+                { en: "Primary color palette, font pairing for headings/body, and graphic/effect styles", hi: "Primary color palette, headings/body के लिए font pairing और graphic/effect styles" },
+                { en: "Only page margins, paper size, and gutter width", hi: "केवल page margins, paper size और gutter width" },
+                { en: "Only ink thickness and stylus sensitivity", hi: "केवल ink thickness और stylus sensitivity" },
+                { en: "Only recipient lists and merge fields", hi: "केवल recipient lists और merge fields" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Which built-in themes are listed in the Design Tab slide?", hi: "Design Tab स्लाइड में कौन-से built-in themes बताए गए हैं?" },
+            options: [
+                { en: "Office, Integral, Ion, Culprit, and Metro", hi: "Office, Integral, Ion, Culprit और Metro" },
+                { en: "Office, Classic, Slate, Orbit, and Grid", hi: "Office, Classic, Slate, Orbit और Grid" },
+                { en: "Integral, Paper, Neon, Atlas, and Mono", hi: "Integral, Paper, Neon, Atlas और Mono" },
+                { en: "Metro, Vector, Draft, Folio, and Echo", hi: "Metro, Vector, Draft, Folio और Echo" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What happens when you modify Theme Fonts in the Design Tab?", hi: "Design Tab में Theme Fonts बदलने पर क्या होता है?" },
+            options: [
+                { en: "Changes heading tags (Heading 1, Heading 2) simultaneously while preserving hierarchy", hi: "Hierarchy बनाए रखते हुए Heading 1, Heading 2 जैसे tags एक साथ बदलते हैं" },
+                { en: "Deletes all custom paragraph spacing presets", hi: "सभी custom paragraph spacing presets हट जाते हैं" },
+                { en: "Converts the document into a read-only PDF", hi: "डॉक्यूमेंट read-only PDF में बदल जाता है" },
+                { en: "Removes all watermarks from the document", hi: "डॉक्यूमेंट से सभी watermarks हट जाते हैं" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Which Paragraph Spacing presets are listed in the Design Tab?", hi: "Design Tab में कौन-से Paragraph Spacing presets दिए गए हैं?" },
+            options: [
+                { en: "Default, No Paragraph Space, Compact, Tight, Open, Relaxed, and Double", hi: "Default, No Paragraph Space, Compact, Tight, Open, Relaxed और Double" },
+                { en: "Single, 1.15, 1.5, Double, Exact, and Multiple", hi: "Single, 1.15, 1.5, Double, Exact और Multiple" },
+                { en: "Compact, Wide, Narrow, Moderate, and Normal", hi: "Compact, Wide, Narrow, Moderate और Normal" },
+                { en: "Open, Closed, Framed, Boxed, and Shadow", hi: "Open, Closed, Framed, Boxed और Shadow" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What is the ADCA best practice noted for formal reports in the Design Tab?", hi: "Design Tab में formal reports के लिए कौन-सा ADCA best practice बताया गया है?" },
+            options: [
+                { en: "1.5-line spacing with 8pt after paragraph spacing", hi: "1.5-line spacing और paragraph के बाद 8pt spacing" },
+                { en: "Single-line spacing with 24pt before paragraph spacing", hi: "Single-line spacing और paragraph से पहले 24pt spacing" },
+                { en: "Double-line spacing with 0pt after spacing", hi: "Double-line spacing और 0pt after spacing" },
+                { en: "1.15-line spacing with 18pt before and after spacing", hi: "1.15-line spacing और 18pt before/after spacing" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Where are watermarks placed in a Word document?", hi: "Word document में watermarks कहाँ रखे जाते हैं?" },
+            options: [
+                { en: "Behind document text in the page header/footer layer", hi: "Page header/footer layer में document text के पीछे" },
+                { en: "In front of text on the first page only", hi: "केवल पहले पेज पर text के आगे" },
+                { en: "Inside the Status Bar zoom area", hi: "Status Bar के zoom area में" },
+                { en: "Inside the Quick Access Toolbar", hi: "Quick Access Toolbar के अंदर" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "How do you remove an existing watermark according to the Design Tab guide?", hi: "Design Tab गाइड के अनुसार मौजूदा watermark कैसे हटाया जाता है?" },
+            options: [
+                { en: "Select Remove Watermark from the Watermark dropdown menu", hi: "Watermark dropdown menu से Remove Watermark चुनें" },
+                { en: "Press Ctrl + Shift + W on the canvas", hi: "कैनवास पर Ctrl + Shift + W दबाएँ" },
+                { en: "Click Clear All Formatting on the Home Tab", hi: "Home Tab पर Clear All Formatting पर क्लिक करें" },
+                { en: "Set Page Color to No Color", hi: "Page Color को No Color करें" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Which preset watermark texts are listed in the Design Tab?", hi: "Design Tab में कौन-से preset watermark texts दिए गए हैं?" },
+            options: [
+                { en: "CONFIDENTIAL, DRAFT, DO NOT COPY, SAMPLE", hi: "CONFIDENTIAL, DRAFT, DO NOT COPY, SAMPLE" },
+                { en: "FINAL, APPROVED, ARCHIVED, PUBLIC", hi: "FINAL, APPROVED, ARCHIVED, PUBLIC" },
+                { en: "DRAFT, PRIVATE, VERIFIED, COPY", hi: "DRAFT, PRIVATE, VERIFIED, COPY" },
+                { en: "SAMPLE, OFFICIAL, INTERNAL, LOCKED", hi: "SAMPLE, OFFICIAL, INTERNAL, LOCKED" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Are Page Colors printed by default on standard desktop printers?", hi: "क्या standard desktop printers पर Page Colors डिफ़ॉल्ट रूप से प्रिंट होते हैं?" },
+            options: [
+                { en: "No, unless background printing is enabled in Word options", hi: "नहीं, जब तक Word options में background printing चालू न हो" },
+                { en: "Yes, all solid and gradient page colors print by default", hi: "हाँ, सभी solid और gradient page colors डिफ़ॉल्ट से प्रिंट होते हैं" },
+                { en: "Only Picture Watermarks print by default", hi: "केवल Picture Watermarks डिफ़ॉल्ट से प्रिंट होते हैं" },
+                { en: "Only Page Borders are skipped during printing", hi: "प्रिंटिंग के दौरान केवल Page Borders छोड़े जाते हैं" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "How should you distinguish Page Color from Text Highlighting or Shading?", hi: "Page Color को Text Highlighting या Shading से कैसे अलग समझाना चाहिए?" },
+            options: [
+                { en: "Page Color fills the entire page; Highlighting/Shading applies to selected text or paragraphs", hi: "Page Color पूरे पेज को भरता है; Highlighting/Shading चुने हुए text या paragraphs पर लगता है" },
+                { en: "Shading fills the entire page; Page Color applies only to headings", hi: "Shading पूरे पेज को भरता है; Page Color केवल headings पर लगता है" },
+                { en: "Text Highlighting prints by default; Page Color never prints", hi: "Text Highlighting डिफ़ॉल्ट से प्रिंट होता है; Page Color कभी नहीं" },
+                { en: "They are identical commands in different tabs", hi: "ये अलग-अलग tabs में एक ही command हैं" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Where do you access the Page Borders dialog box in the Design Tab?", hi: "Design Tab में Page Borders dialog box कहाँ से खुलता है?" },
+            options: [
+                { en: "Design > Page Borders", hi: "Design > Page Borders" },
+                { en: "Layout > Page Borders", hi: "Layout > Page Borders" },
+                { en: "Home > Borders & Shading > Page", hi: "Home > Borders & Shading > Page" },
+                { en: "Insert > Borders > Page Art", hi: "Insert > Borders > Page Art" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Which 'Apply To' scopes are listed for Page Borders in the Design Tab?", hi: "Design Tab में Page Borders के लिए कौन-से 'Apply To' विकल्प बताए गए हैं?" },
+            options: [
+                { en: "Whole document, First page only, or Section", hi: "Whole document, First page only या Section" },
+                { en: "Current paragraph, Odd pages, or Selection", hi: "Current paragraph, Odd pages या Selection" },
+                { en: "Header only, Footer only, or Body", hi: "Header only, Footer only या Body" },
+                { en: "All sections except last, or Cover page", hi: "All sections except last या Cover page" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "In the Design Project cover page steps, which Theme Colors option is paired with the Integral Theme?", hi: "Design Project cover page steps में Integral Theme के साथ कौन-सा Theme Colors विकल्प बताया गया है?" },
+            options: [
+                { en: "Blue Warm", hi: "Blue Warm" },
+                { en: "Slate Dark", hi: "Slate Dark" },
+                { en: "Royal Amber", hi: "Royal Amber" },
+                { en: "Office Classic", hi: "Office Classic" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What does Design > Colors modify across a document?", hi: "डॉक्यूमेंट में Design > Colors क्या बदलता है?" },
+            options: [
+                { en: "Active color palette used in headings, tables, borders, and charts", hi: "Headings, tables, borders और charts में इस्तेमाल होने वाला active color palette" },
+                { en: "Font family of body paragraphs only", hi: "केवल body paragraphs की font family" },
+                { en: "Page orientation from Portrait to Landscape", hi: "Page orientation को Portrait से Landscape" },
+                { en: "Ink stroke width of Pen Tool", hi: "Pen Tool की ink stroke width" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What does Design > Effects modify in a document?", hi: "डॉक्यूमेंट में Design > Effects क्या बदलता है?" },
+            options: [
+                { en: "Subtle shadow, border, and bevel styling on shapes, SmartArt, and tables", hi: "Shapes, SmartArt और tables पर subtle shadow, border और bevel styling" },
+                { en: "Document file extension from .docx to .rtf", hi: "Document file extension को .docx से .rtf" },
+                { en: "Spelling and grammar proofing rules", hi: "Spelling और grammar proofing rules" },
+                { en: "Zoom control minimum limit", hi: "Zoom control की minimum limit" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Which decorative art examples are mentioned for Page Borders in certificates and invitations?", hi: "Certificates और invitations के Page Borders में कौन-से decorative art उदाहरण बताए गए हैं?" },
+            options: [
+                { en: "Stars, trees, and cakes", hi: "Stars, trees और cakes" },
+                { en: "Arrows, gears, and grids", hi: "Arrows, gears और grids" },
+                { en: "Shields, pens, and rulers", hi: "Shields, pens और rulers" },
+                { en: "Lines, dots, and waves", hi: "Lines, dots और waves" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What is the default file extension of modern MS Word documents?", hi: "आधुनिक MS Word documents का default file extension क्या है?" },
+            options: [
+                { en: ".docx", hi: ".docx" },
+                { en: ".doc", hi: ".doc" },
+                { en: ".dotx", hi: ".dotx" },
+                { en: ".rtf", hi: ".rtf" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Which shortcut collapses or expands the Ribbon to maximize screen workspace on a smartboard?", hi: "Smartboard पर workspace बढ़ाने के लिए Ribbon को collapse या expand करने का shortcut क्या है?" },
+            options: [
+                { en: "Ctrl + F1", hi: "Ctrl + F1" },
+                { en: "Alt + F1", hi: "Alt + F1" },
+                { en: "Ctrl + Shift + F1", hi: "Ctrl + Shift + F1" },
+                { en: "F10", hi: "F10" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Which screen opens when you click the File tab?", hi: "File tab पर क्लिक करने पर कौन-सी screen खुलती है?" },
+            options: [
+                { en: "Backstage View", hi: "Backstage View" },
+                { en: "Draft View", hi: "Draft View" },
+                { en: "Print Preview Pane", hi: "Print Preview Pane" },
+                { en: "Options Stage", hi: "Options Stage" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What is the shortcut for Quick Save vs Save As?", hi: "Quick Save और Save As के shortcuts क्रमशः क्या हैं?" },
+            options: [
+                { en: "Ctrl + S and F12", hi: "Ctrl + S और F12" },
+                { en: "F12 and Ctrl + S", hi: "F12 और Ctrl + S" },
+                { en: "Ctrl + S and Ctrl + W", hi: "Ctrl + S और Ctrl + W" },
+                { en: "Alt + S and Shift + F12", hi: "Alt + S और Shift + F12" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Which shortcut cycles selected text between UPPERCASE, lowercase, and Title Case?", hi: "Selected text को UPPERCASE, lowercase और Title Case में बदलने का shortcut क्या है?" },
+            options: [
+                { en: "Shift + F3", hi: "Shift + F3" },
+                { en: "Ctrl + F3", hi: "Ctrl + F3" },
+                { en: "Alt + F3", hi: "Alt + F3" },
+                { en: "Ctrl + Shift + F3", hi: "Ctrl + Shift + F3" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Which shortcut resets custom character formatting on selected text?", hi: "Selected text की custom character formatting हटाने का shortcut क्या है?" },
+            options: [
+                { en: "Ctrl + Spacebar", hi: "Ctrl + Spacebar" },
+                { en: "Alt + Spacebar", hi: "Alt + Spacebar" },
+                { en: "Shift + Spacebar", hi: "Shift + Spacebar" },
+                { en: "Ctrl + Shift + Spacebar", hi: "Ctrl + Shift + Spacebar" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "Which Ribbon access shortcut jumps directly to the Insert Tab?", hi: "Insert Tab पर सीधे जाने का Ribbon access shortcut क्या है?" },
+            options: [
+                { en: "Alt + N", hi: "Alt + N" },
+                { en: "Ctrl + N", hi: "Ctrl + N" },
+                { en: "Alt + I", hi: "Alt + I" },
+                { en: "Ctrl + Shift + N", hi: "Ctrl + Shift + N" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What is the keyboard shortcut to insert a manual Page Break?", hi: "Manual Page Break डालने का keyboard shortcut क्या है?" },
+            options: [
+                { en: "Ctrl + Enter", hi: "Ctrl + Enter" },
+                { en: "Shift + Enter", hi: "Shift + Enter" },
+                { en: "Alt + Enter", hi: "Alt + Enter" },
+                { en: "Ctrl + Shift + Enter", hi: "Ctrl + Shift + Enter" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What is the keyboard shortcut to open the Insert Hyperlink dialog box?", hi: "Insert Hyperlink dialog box खोलने का keyboard shortcut क्या है?" },
+            options: [
+                { en: "Ctrl + K", hi: "Ctrl + K" },
+                { en: "Ctrl + H", hi: "Ctrl + H" },
+                { en: "Alt + K", hi: "Alt + K" },
+                { en: "Ctrl + Shift + K", hi: "Ctrl + Shift + K" }
+            ],
+            answer: 0
+        },
+        {
+            question: { en: "What smartboard tip opens Header & Footer editing mode instantly?", hi: "Header & Footer editing mode तुरंत खोलने वाला smartboard tip क्या है?" },
+            options: [
+                { en: "Double-clicking directly on the top or bottom margin of any page", hi: "किसी भी page के top या bottom margin पर double-click करना" },
+                { en: "Pressing Ctrl + H on the canvas", hi: "Canvas पर Ctrl + H दबाना" },
+                { en: "Clicking Design > Watermark", hi: "Design > Watermark पर क्लिक करना" },
+                { en: "Pressing Alt + F10", hi: "Alt + F10 दबाना" }
+            ],
+            answer: 0
+        }
+    ];
+
+    /* ========================================================
+       EXAM STATE & LOGIC
+       ======================================================== */
+    let studentData = {};
+    let examQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = [];
+    let questionStatus = []; // 'unvisited', 'attempted', 'unattempted', 'review'
+    let timerInterval = null;
+    let timeRemainingSeconds = CONFIG.timeLimitMinutes * 60;
+    let startTime = null;
+
+    // DOM Elements
+    const loginScreen = document.getElementById('login-screen');
+    const instructionScreen = document.getElementById('instruction-screen');
+    const examScreen = document.getElementById('exam-screen');
+    const resultScreen = document.getElementById('result-screen');
+    const headerInfo = document.getElementById('header-info');
+
+    document.getElementById('institute-title').textContent = CONFIG.instituteName;
+    document.getElementById('inst-total-q').textContent = CONFIG.numberOfQuestions;
+    document.getElementById('inst-time-limit').textContent = CONFIG.timeLimitMinutes;
+
+    // 1. Login Form Submit
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        studentData = {
+            name: document.getElementById('student-name').value.trim(),
+            course: document.getElementById('student-course').value,
+            email: document.getElementById('student-email').value
+        };
+
+        if (!studentData.name || !studentData.course || !studentData.email) return;
+
+        loginScreen.classList.add('hidden');
+        instructionScreen.classList.remove('hidden');
+    });
+
+    // 2. Proceed to Test
+    document.getElementById('begin-test-btn').addEventListener('click', function() {
+        setupExam();
+        instructionScreen.classList.add('hidden');
+        examScreen.classList.remove('hidden');
+        headerInfo.classList.remove('hidden');
+
+        document.getElementById('hdr-student').textContent = `Student: ${studentData.name}`;
+        document.getElementById('hdr-course').textContent = `Course: ${studentData.course}`;
+
+        startTime = Date.now();
+        startTimer();
+    });
+
+    function setupExam() {
+        const shuffled = [...masterQuestionBank].sort(() => Math.random() - 0.5);
+        examQuestions = shuffled.slice(0, CONFIG.numberOfQuestions).map(q => {
+            const indexedOpts = q.options.map((opt, idx) => ({
+                opt,
+                isCorrect: idx === q.answer
+            }));
+            for (let i = indexedOpts.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [indexedOpts[i], indexedOpts[j]] = [indexedOpts[j], indexedOpts[i]];
+            }
+            return {
+                question: q.question,
+                options: indexedOpts.map(item => item.opt),
+                answer: indexedOpts.findIndex(item => item.isCorrect)
+            };
+        });
+
+        userAnswers = new Array(examQuestions.length).fill(null);
+        questionStatus = new Array(examQuestions.length).fill('unvisited');
+        currentQuestionIndex = 0;
+
+        renderPalette();
+        loadQuestion(0);
+    }
+
+    function startTimer() {
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+            timeRemainingSeconds--;
+            updateTimerDisplay();
+
+            if (timeRemainingSeconds <= 0) {
+                clearInterval(timerInterval);
+                submitExam(true);
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        const mins = Math.floor(timeRemainingSeconds / 60);
+        const secs = timeRemainingSeconds % 60;
+        document.getElementById('timer-display').textContent =
+            `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function loadQuestion(index) {
+        if (questionStatus[currentQuestionIndex] === 'unvisited' && currentQuestionIndex !== index) {
+            questionStatus[currentQuestionIndex] = 'unattempted';
+        }
+
+        currentQuestionIndex = index;
+        if (questionStatus[currentQuestionIndex] === 'unvisited') {
+            questionStatus[currentQuestionIndex] = 'unattempted';
+        }
+
+        const q = examQuestions[index];
+        document.getElementById('q-counter').textContent = `Question ${index + 1} of ${examQuestions.length}`;
+        document.getElementById('q-en').textContent = q.question.en;
+        document.getElementById('q-hi').textContent = q.question.hi;
+
+        const optionsContainer = document.getElementById('options-container');
+        optionsContainer.innerHTML = '';
+
+        q.options.forEach((opt, idx) => {
+            const label = document.createElement('label');
+            label.className = 'option-item';
+
+            const radio = document.createElement('input');
+            radio.type = 'radio';
+            radio.name = 'current-q-option';
+            radio.value = idx;
+            radio.checked = (userAnswers[index] === idx);
+
+            radio.addEventListener('change', () => {
+                userAnswers[index] = idx;
+                if (questionStatus[index] !== 'review') {
+                    questionStatus[index] = 'attempted';
+                }
+                renderPalette();
+            });
+
+            const textDiv = document.createElement('div');
+            textDiv.className = 'option-text';
+            textDiv.innerHTML = `<div>${opt.en}</div><div class="hi-opt">${opt.hi}</div>`;
+
+            label.appendChild(radio);
+            label.appendChild(textDiv);
+            optionsContainer.appendChild(label);
+        });
+
+        renderPalette();
+    }
+
+    function renderPalette() {
+        const grid = document.getElementById('palette-grid');
+        grid.innerHTML = '';
+
+        examQuestions.forEach((_, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'palette-btn';
+            btn.textContent = idx + 1;
+
+            const status = questionStatus[idx];
+            if (status === 'attempted') btn.classList.add('attempted');
+            else if (status === 'unattempted') btn.classList.add('unattempted');
+            else if (status === 'review') btn.classList.add('review');
+
+            if (idx === currentQuestionIndex) btn.classList.add('current');
+
+            btn.addEventListener('click', () => loadQuestion(idx));
+            grid.appendChild(btn);
+        });
+    }
+
+    // Navigation Controls
+    document.getElementById('prev-btn').addEventListener('click', () => {
+        if (currentQuestionIndex > 0) loadQuestion(currentQuestionIndex - 1);
+    });
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+        if (currentQuestionIndex < examQuestions.length - 1) loadQuestion(currentQuestionIndex + 1);
+    });
+
+    document.getElementById('clear-btn').addEventListener('click', () => {
+        userAnswers[currentQuestionIndex] = null;
+        questionStatus[currentQuestionIndex] = 'unattempted';
+        loadQuestion(currentQuestionIndex);
+    });
+
+    document.getElementById('review-btn').addEventListener('click', () => {
+        questionStatus[currentQuestionIndex] = 'review';
+        renderPalette();
+        if (currentQuestionIndex < examQuestions.length - 1) {
+            loadQuestion(currentQuestionIndex + 1);
+        }
+    });
+
+    document.getElementById('submit-test-btn').addEventListener('click', () => {
+        if (confirm("Are you sure you want to submit the test?")) {
+            submitExam(false);
+        }
+    });
+
+    function submitExam(autoSubmitted) {
+        clearInterval(timerInterval);
+
+        const total = examQuestions.length;
+        let attempted = 0;
+        let correct = 0;
+        let incorrect = 0;
+
+        for (let i = 0; i < total; i++) {
+            if (userAnswers[i] !== null) {
+                attempted++;
+                if (userAnswers[i] === examQuestions[i].answer) {
+                    correct++;
+                } else {
+                    incorrect++;
+                }
+            }
+        }
+
+        const unattempted = total - attempted;
+        const marks = correct;
+        const percentage = ((correct / total) * 100).toFixed(2);
+
+        const elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+        const minsTaken = Math.floor(elapsedSeconds / 60);
+        const secsTaken = elapsedSeconds % 60;
+        const timeTakenStr = `${String(minsTaken).padStart(2, '0')}:${String(secsTaken).padStart(2, '0')}`;
+
+        examScreen.classList.add('hidden');
+        resultScreen.classList.remove('hidden');
+
+        document.getElementById('res-student-info').textContent =
+            `${studentData.name} | ${studentData.course} | ${studentData.email}`;
+        document.getElementById('res-total').textContent = total;
+        document.getElementById('res-attempted').textContent = attempted;
+        document.getElementById('res-unattempted').textContent = unattempted;
+        document.getElementById('res-correct').textContent = correct;
+        document.getElementById('res-incorrect').textContent = incorrect;
+        document.getElementById('res-marks').textContent = `${marks} / ${total}`;
+        document.getElementById('res-percentage').textContent = `${percentage}%`;
+        document.getElementById('res-time').textContent = timeTakenStr;
+
+        const badge = document.getElementById('performance-badge');
+        if (percentage >= 80) {
+            badge.textContent = "Excellent Performance!";
+            badge.style.background = "#d1fae5";
+            badge.style.color = "#065f46";
+        } else if (percentage >= 50) {
+            badge.textContent = "Good Performance!";
+            badge.style.background = "#dbeafe";
+            badge.style.color = "#1e40af";
+        } else {
+            badge.textContent = "Needs Improvement";
+            badge.style.background = "#fee2e2";
+            badge.style.color = "#991b1b";
+        }
+
+        sendResultEmail({
+            institute_name: CONFIG.instituteName,
+            admin_email: CONFIG.adminEmail,
+            student_name: studentData.name,
+            student_course: studentData.course,
+            student_email: studentData.email,
+            total_questions: total,
+            attempted: attempted,
+            unattempted: unattempted,
+            correct: correct,
+            incorrect: incorrect,
+            marks_obtained: marks,
+            percentage: `${percentage}%`,
+            time_taken: timeTakenStr,
+            submission_type: autoSubmitted ? "Auto-Submitted (Time Up)" : "Manual Submission"
+        });
+    }
+
+    function sendResultEmail(templateParams) {
+        const banner = document.getElementById('email-status-banner');
+        banner.innerHTML = `<div style="background:#e0f2fe;color:#0369a1;padding:10px;border-radius:6px;margin-bottom:15px;font-size:0.9rem;">Sending result copy to ${CONFIG.adminEmail}...</div>`;
+
+        emailjs.send(CONFIG.emailjsServiceId, CONFIG.emailjsTemplateId, templateParams)
+            .then(() => {
+                banner.innerHTML = `<div style="background:#d1fae5;color:#065f46;padding:10px;border-radius:6px;margin-bottom:15px;font-size:0.9rem;">Result successfully emailed to admin (${CONFIG.adminEmail}).</div>`;
+            })
+            .catch((err) => {
+                console.error("EmailJS Error:", err);
+                banner.innerHTML = `<div class="error-banner">Could not send automated email. Please note your score or inform admin (${CONFIG.adminEmail}).</div>`;
+            });
+    }
+</script>
+</body>
+</html>
