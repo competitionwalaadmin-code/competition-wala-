@@ -422,7 +422,7 @@
             <h2 style="color: var(--primary); margin-bottom: 15px;">Exam Instructions & Guidelines</h2>
             <div class="instructions-box">
                 <ul>
-                    <li><strong>Total Questions:</strong> <span id="inst-total-q">40</span> MCQs from MS Word PPT (30 from Mailings Tab &amp; Mail Merge + 10 from Introduction, Interface, File Management, Home, Insert, Draw, Design, References &amp; Layout Tabs).</li>
+                    <li><strong>Total Questions:</strong> <span id="inst-total-q">40</span> MCQs from MS Word PPT (30 from Review Tab shortcuts/concepts + 10 from Introduction, Interface, File Management, Home, Insert, Draw, Design, References &amp; Layout Tabs).</li>
                     <li><strong>Time Limit:</strong> <span id="inst-time-limit">40</span> minutes. Test auto-submits when time expires.</li>
                     <li><strong>Marking Scheme:</strong> +1 mark for every correct answer. <strong>No Negative Marking</strong> for incorrect answers.</li>
                     <li><strong>Navigation:</strong> Only one question is displayed at a time. Use Previous, Next, or the Question Palette to move around.</li>
@@ -531,308 +531,308 @@
 
     /* ========================================================
        QUESTION BANK (40 MCQs strictly from MS Word_2.pptx:
-       30 from Mailings Tab & Mail Merge + 10 from Intro,
-       Interface, File Management, Home, Insert, Draw,
-       Design, References & Layout Tabs)
+       30 from Review Tab & proofing/review shortcuts + 10 from
+       Intro, Interface, File, Home, Insert, Draw, Design,
+       References & Layout Tabs)
        ======================================================== */
-    const mailingsQuestions = [
+    const reviewQuestions = [
         {
-            question: { en: "What is the core purpose of the Mailings Tab in MS Word?", hi: "MS Word में Mailings Tab का मुख्य उद्देश्य क्या है?" },
+            question: { en: "Which function key opens the Spelling and Grammar checker in MS Word?", hi: "MS Word में Spelling और Grammar checker खोलने के लिए कौन-सी function key है?" },
             options: [
-                { en: "Mass communication combining standard documents with dynamic recipient data sources", hi: "मानक डॉक्यूमेंट और डायनामिक डेटा स्रोतों से मास कम्युनिकेशन करना" },
-                { en: "Global theme styling and background watermarks across pages", hi: "पेजों पर ग्लोबल थीम स्टाइलिंग और बैकग्राउंड वॉटरमार्क लगाना" },
-                { en: "Freehand digital inking and smartboard annotations", hi: "फ्रीहैंड डिजिटल इंकिंग और स्मार्टबोर्ड एनोटेशन करना" },
-                { en: "Automatic Table of Contents and legal case indexing", hi: "Automatic Table of Contents और लीगल केस इंडेक्सिंग करना" }
+                { en: "F7", hi: "F7" },
+                { en: "F5", hi: "F5" },
+                { en: "F1", hi: "F1" },
+                { en: "F12", hi: "F12" }
             ],
             answer: 0
         },
         {
-            question: { en: "Which Mailings Tab group provides fast templates for printing single envelopes and mailing label sheets?", hi: "एकल लिफाफे और मेलिंग लेबल शीट प्रिंट करने के लिए Mailings Tab का कौन-सा ग्रुप है?" },
+            question: { en: "Which shortcut opens the Thesaurus (Synonyms) tool in MS Word?", hi: "MS Word में Thesaurus (Synonyms) टूल खोलने का शॉर्टकट क्या है?" },
             options: [
-                { en: "Create group", hi: "Create ग्रुप" },
-                { en: "Start Mail Merge group", hi: "Start Mail Merge ग्रुप" },
-                { en: "Preview Results group", hi: "Preview Results ग्रुप" },
-                { en: "Finish group", hi: "Finish ग्रुप" }
+                { en: "Shift + F7", hi: "Shift + F7" },
+                { en: "Ctrl + F7", hi: "Ctrl + F7" },
+                { en: "Alt + F7", hi: "Alt + F7" },
+                { en: "F7", hi: "F7" }
             ],
             answer: 0
         },
         {
-            question: { en: "According to the Exam Point on Envelopes & Labels, how should you print a sheet of different addresses?", hi: "Envelopes & Labels के Exam Point के अनुसार अलग-अलग पतों की शीट कैसे प्रिंट करनी चाहिए?" },
+            question: { en: "Which shortcut key combination toggles Track Changes on or off?", hi: "Track Changes को चालू या बंद करने का शॉर्टकट क्या है?" },
             options: [
-                { en: "Use Labels in Mail Merge instead of the static single-label dialog box", hi: "स्टैटिक सिंगल-लेबल डायलॉग बॉक्स के बजाय Mail Merge में Labels का उपयोग करें" },
-                { en: "Use Envelopes -> Size 10 -> Feed options", hi: "Envelopes -> Size 10 -> Feed options का उपयोग करें" },
-                { en: "Use Finish & Merge -> Send E-mail Messages", hi: "Finish & Merge -> Send E-mail Messages का उपयोग करें" },
-                { en: "Use Edit Recipient List -> Sort only", hi: "Edit Recipient List -> केवल Sort का उपयोग करें" }
+                { en: "Ctrl + Shift + E", hi: "Ctrl + Shift + E" },
+                { en: "Ctrl + T", hi: "Ctrl + T" },
+                { en: "Alt + T", hi: "Alt + T" },
+                { en: "Alt + Shift + E", hi: "Alt + Shift + E" }
             ],
             answer: 0
         },
         {
-            question: { en: "What is the formula for Mail Merge shown in the PPT?", hi: "PPT में दिखाया गया Mail Merge का सूत्र क्या है?" },
+            question: { en: "Which Ribbon shortcut switches to the Review Tab?", hi: "Review Tab पर जाने का Ribbon शॉर्टकट क्या है?" },
             options: [
-                { en: "Main Document + Data Source = Merged Output", hi: "Main Document + Data Source = Merged Output" },
-                { en: "Data Source + Merge Fields = Main Document", hi: "Data Source + Merge Fields = Main Document" },
-                { en: "Main Document + Preview Results = Data Source", hi: "Main Document + Preview Results = Data Source" },
-                { en: "Merged Output + Rules = Data Source", hi: "Merged Output + Rules = Data Source" }
+                { en: "Alt + R", hi: "Alt + R" },
+                { en: "Ctrl + R", hi: "Ctrl + R" },
+                { en: "Shift + R", hi: "Shift + R" },
+                { en: "Alt + Shift + R", hi: "Alt + Shift + R" }
             ],
             answer: 0
         },
         {
-            question: { en: "In Mail Merge, what is the Data Source?", hi: "Mail Merge में Data Source क्या होता है?" },
+            question: { en: "In the PPT Review & Proofing table, what does F7 launch?", hi: "PPT की Review & Proofing तालिका के अनुसार F7 क्या खोलता है?" },
             options: [
-                { en: "External file (Excel workbook, Access DB, or Word table) with records and fields", hi: "बाहरी फ़ाइल (Excel, Access DB या Word टेबल) जिसमें रिकॉर्ड और फ़ील्ड होते हैं" },
-                { en: "Template containing fixed text and graphics that stay identical", hi: "ऐसा टेम्पलेट जिसमें स्थिर टेक्स्ट और ग्राफ़िक्स होते हैं" },
-                { en: "Compiled multi-page output document after printing", hi: "प्रिंटिंग के बाद बना संकलित मल्टी-पेज डॉक्यूमेंट" },
-                { en: "Gray highlight applied to inserted merge fields", hi: "डाले गए merge fields पर लगा ग्रे हाइलाइट" }
+                { en: "Spelling & grammar check", hi: "Spelling और grammar जाँच" },
+                { en: "Thesaurus synonyms pane", hi: "Thesaurus synonyms पैनल" },
+                { en: "Track Changes revision mode", hi: "Track Changes रिवीजन मोड" },
+                { en: "Save As dialog box", hi: "Save As डायलॉग बॉक्स" }
             ],
             answer: 0
         },
         {
-            question: { en: "What are Merge Fields in a Mail Merge document?", hi: "Mail Merge डॉक्यूमेंट में Merge Fields क्या होते हैं?" },
+            question: { en: "In the PPT Review & Proofing table, what does Shift + F7 open?", hi: "PPT की Review & Proofing तालिका के अनुसार Shift + F7 क्या खोलता है?" },
             options: [
-                { en: "Placeholders like «First_Name» that pull customized values from the data source", hi: "«First_Name» जैसे प्लेसहोल्डर जो डेटा स्रोत से मान लाते हैं" },
-                { en: "Static envelope sizes such as Size 10", hi: "Size 10 जैसे स्थिर लिफाफा आकार" },
-                { en: "Printer queue commands for batch emails", hi: "बैच ईमेल के लिए प्रिंटर क्यू कमांड" },
-                { en: "Spreadsheet column headers with spaces and symbols", hi: "स्पेस और चिह्नों वाले स्प्रेडशीट कॉलम हेडर" }
+                { en: "Thesaurus (Synonyms)", hi: "Thesaurus (Synonyms)" },
+                { en: "Spelling & Grammar checker", hi: "Spelling और Grammar checker" },
+                { en: "Track Changes toggle", hi: "Track Changes टॉगल" },
+                { en: "Go To dialog tab", hi: "Go To डायलॉग टैब" }
             ],
             answer: 0
         },
         {
-            question: { en: "What is the first step in any Mail Merge operation according to the PPT Exam Point?", hi: "PPT Exam Point के अनुसार Mail Merge का पहला चरण क्या है?" },
+            question: { en: "In the PPT Review & Proofing table, what does Ctrl + Shift + E do?", hi: "PPT की Review & Proofing तालिका के अनुसार Ctrl + Shift + E क्या करता है?" },
             options: [
-                { en: "Selecting the correct document type under Start Mail Merge", hi: "Start Mail Merge के अंतर्गत सही डॉक्यूमेंट प्रकार चुनना" },
-                { en: "Clicking Preview Results to toggle placeholders", hi: "प्लेसहोल्डर बदलने के लिए Preview Results पर क्लिक करना" },
-                { en: "Clicking Update Labels across all cells", hi: "सभी सेलों में Update Labels पर क्लिक करना" },
-                { en: "Running Finish & Merge -> Print Documents", hi: "Finish & Merge -> Print Documents चलाना" }
+                { en: "Toggles Track Changes", hi: "Track Changes को चालू/बंद करता है" },
+                { en: "Centers the selected paragraph", hi: "चयनित पैराग्राफ को केंद्रित करता है" },
+                { en: "Opens Thesaurus synonyms", hi: "Thesaurus synonyms खोलता है" },
+                { en: "Switches to Review Tab via Alt + R", hi: "Alt + R से Review Tab खोलता है" }
             ],
             answer: 0
         },
         {
-            question: { en: "Which output document types are listed under Start Mail Merge?", hi: "Start Mail Merge के अंतर्गत कौन-से आउटपुट डॉक्यूमेंट प्रकार सूचीबद्ध हैं?" },
+            question: { en: "What is the key difference between Shift + F7 and F7 in the PPT?", hi: "PPT में Shift + F7 और F7 के बीच मुख्य अंतर क्या है?" },
             options: [
-                { en: "Letters, E-mail Messages, Envelopes & Labels, Directory", hi: "Letters, E-mail Messages, Envelopes & Labels, Directory" },
-                { en: "Letters, Memos, Footnotes, Index", hi: "Letters, Memos, Footnotes, Index" },
-                { en: "Envelopes, Labels, Themes, Watermarks", hi: "Envelopes, Labels, Themes, Watermarks" },
-                { en: "Directory, Charts, SmartArt, Macros", hi: "Directory, Charts, SmartArt, Macros" }
+                { en: "Shift + F7 opens Thesaurus; F7 opens Spelling & Grammar checker", hi: "Shift + F7 से Thesaurus खुलता है; F7 से Spelling & Grammar checker" },
+                { en: "F7 opens Thesaurus; Shift + F7 opens Spelling & Grammar checker", hi: "F7 से Thesaurus खुलता है; Shift + F7 से Spelling & Grammar checker" },
+                { en: "Shift + F7 toggles Track Changes; F7 opens Thesaurus", hi: "Shift + F7 से Track Changes टॉगल होता है; F7 से Thesaurus" },
+                { en: "Both open the Review Tab Ribbon", hi: "दोनों Review Tab Ribbon खोलते हैं" }
             ],
             answer: 0
         },
         {
-            question: { en: "How many sequential task panes does the Step-by-Step Mail Merge Wizard walk beginners through?", hi: "Step-by-Step Mail Merge Wizard में शुरुआती लोगों के लिए कितने चरण होते हैं?" },
+            question: { en: "Which shortcut is a swapped-modifier distractor for toggling Track Changes (Ctrl + Shift + E)?", hi: "Track Changes (Ctrl + Shift + E) के संदर्भ में गलत मॉडिफ़ायर वाला विकल्प कौन-सा है?" },
             options: [
-                { en: "6 sequential task panes", hi: "6 क्रमिक टास्क पेन" },
-                { en: "4 sequential task panes", hi: "4 क्रमिक टास्क पेन" },
-                { en: "8 sequential task panes", hi: "8 क्रमिक टास्क पेन" },
-                { en: "5 sequential task panes", hi: "5 क्रमिक टास्क पेन" }
+                { en: "Alt + Shift + E", hi: "Alt + Shift + E" },
+                { en: "Ctrl + Shift + E", hi: "Ctrl + Shift + E" },
+                { en: "Ctrl + T", hi: "Ctrl + T" },
+                { en: "Alt + T", hi: "Alt + T" }
             ],
             answer: 0
         },
         {
-            question: { en: "Which three options are listed under Select Recipients on the Mailings Tab?", hi: "Mailings Tab पर Select Recipients के अंतर्गत कौन-से तीन विकल्प सूचीबद्ध हैं?" },
+            question: { en: "Which shortcut is a swapped-modifier distractor for switching to the Review Tab (Alt + R)?", hi: "Review Tab (Alt + R) के संदर्भ में गलत मॉडिफ़ायर वाला विकल्प कौन-सा है?" },
             options: [
-                { en: "Use an Existing List..., Select from Outlook Contacts, Type a New List...", hi: "Use an Existing List..., Select from Outlook Contacts, Type a New List..." },
-                { en: "Import Excel, Export CSV, Connect Access", hi: "Import Excel, Export CSV, Connect Access" },
-                { en: "Match Fields, Edit List, Filter Records", hi: "Match Fields, Edit List, Filter Records" },
-                { en: "Greeting Line, Address Block, Insert Merge Field", hi: "Greeting Line, Address Block, Insert Merge Field" }
+                { en: "Ctrl + R", hi: "Ctrl + R" },
+                { en: "Alt + R", hi: "Alt + R" },
+                { en: "Shift + R", hi: "Shift + R" },
+                { en: "Alt + Shift + R", hi: "Alt + Shift + R" }
             ],
             answer: 0
         },
         {
-            question: { en: "What rule does the PPT state for Row 1 of an Excel Mail Merge data source?", hi: "Excel Mail Merge डेटा स्रोत की Row 1 के लिए PPT में क्या नियम बताया गया है?" },
+            question: { en: "Which of the following is NOT listed as a Review & Proofing shortcut in the PPT?", hi: "PPT में निम्नलिखित में से कौन-सा Review & Proofing शॉर्टकट के रूप में सूचीबद्ध नहीं है?" },
             options: [
-                { en: "Clean field headers without spaces or special symbols", hi: "बिना स्पेस या विशेष चिह्नों के साफ़ फ़ील्ड हेडर" },
-                { en: "Merged greeting lines wrapped in chevrons", hi: "शेवरॉन में लिपटी मर्ज ग्रीटिंग लाइनें" },
-                { en: "Blank spacer row before recipient names", hi: "प्राप्तकर्ता नामों से पहले खाली स्पेसर पंक्ति" },
-                { en: "Total fee summary formula", hi: "कुल शुल्क सारांश सूत्र" }
+                { en: "Ctrl + Shift + M", hi: "Ctrl + Shift + M" },
+                { en: "F7", hi: "F7" },
+                { en: "Shift + F7", hi: "Shift + F7" },
+                { en: "Ctrl + Shift + E", hi: "Ctrl + Shift + E" }
             ],
             answer: 0
         },
         {
-            question: { en: "What do the checkboxes in the Edit Recipient List window do?", hi: "Edit Recipient List विंडो में checkboxes क्या करते हैं?" },
+            question: { en: "Which section of the PPT contains the Review & Proofing Shortcuts table?", hi: "PPT के किस सेक्शन में Review & Proofing Shortcuts तालिका दी गई है?" },
             options: [
-                { en: "Enable or disable individual recipients without altering the source file", hi: "स्रोत फ़ाइल बदले बिना व्यक्तिगत प्राप्तकर्ताओं को सक्षम या अक्षम करते हैं" },
-                { en: "Permanently delete unchecked rows from Excel", hi: "Excel से अनचेक पंक्तियाँ स्थायी रूप से हटाते हैं" },
-                { en: "Sort recipients chronologically by due date", hi: "देय तिथि के अनुसार प्राप्तकर्ताओं को क्रमबद्ध करते हैं" },
-                { en: "Match non-standard column headers automatically", hi: "गैर-मानक कॉलम हेडर अपने आप मिलाते हैं" }
+                { en: "Section 11 & 12 — Tables & Review Tools", hi: "Section 11 & 12 — Tables & Review Tools" },
+                { en: "Section 1 — Basic Document Shortcuts", hi: "Section 1 — Basic Document Shortcuts" },
+                { en: "Section 4 — Font Formatting Shortcuts", hi: "Section 4 — Font Formatting Shortcuts" },
+                { en: "Section 16 — Essential Full Forms", hi: "Section 16 — Essential Full Forms" }
             ],
             answer: 0
         },
         {
-            question: { en: "In the Practical ADCA Scenario, how do you send fee reminders only to ADCA students out of 100 records?", hi: "100 रिकॉर्ड में से केवल ADCA छात्रों को शुल्क रिमाइंडर भेजने के लिए क्या समाधान बताया गया है?" },
+            question: { en: "In the PPT Competitive Exam MCQs, which shortcut toggles Track Changes on or off?", hi: "PPT के Competitive Exam MCQs में Track Changes को चालू/बंद करने का सही उत्तर क्या है?" },
             options: [
-                { en: "Edit Recipient List -> Filter -> Set rule: Course EQUALS ADCA", hi: "Edit Recipient List -> Filter -> नियम: Course EQUALS ADCA" },
-                { en: "Edit Recipient List -> Sort -> Ascending by Course", hi: "Edit Recipient List -> Sort -> Course के अनुसार Ascending" },
-                { en: "Match Fields -> Course = ADCA", hi: "Match Fields -> Course = ADCA" },
-                { en: "Finish & Merge -> Print Documents -> Range ADCA", hi: "Finish & Merge -> Print Documents -> Range ADCA" }
+                { en: "A) Ctrl + Shift + E", hi: "A) Ctrl + Shift + E" },
+                { en: "B) Ctrl + T", hi: "B) Ctrl + T" },
+                { en: "C) Alt + T", hi: "C) Alt + T" },
+                { en: "D) F6", hi: "D) F6" }
             ],
             answer: 0
         },
         {
-            question: { en: "Which Write & Insert Fields command inserts a standardized multi-line postal address block?", hi: "मानक मल्टी-लाइन डाक पता ब्लॉक कौन-सा Write & Insert Fields कमांड डालता है?" },
+            question: { en: "In the PPT Competitive Exam MCQs, which function key opens Spelling and Grammar check?", hi: "PPT के Competitive Exam MCQs में Spelling और Grammar check के लिए कौन-सी कुंजी है?" },
             options: [
-                { en: "Address Block", hi: "Address Block" },
-                { en: "Greeting Line", hi: "Greeting Line" },
-                { en: "Highlight Merge Fields", hi: "Highlight Merge Fields" },
-                { en: "Match Fields", hi: "Match Fields" }
+                { en: "C) F7", hi: "C) F7" },
+                { en: "A) F1", hi: "A) F1" },
+                { en: "B) F5", hi: "B) F5" },
+                { en: "D) F12", hi: "D) F12" }
             ],
             answer: 0
         },
         {
-            question: { en: "Which Write & Insert Fields command inserts customized salutations such as 'Dear Rahul,'?", hi: "'Dear Rahul,' जैसे कस्टमाइज़्ड अभिवादन कौन-सा कमांड डालता है?" },
+            question: { en: "What is the role of proofing tools mentioned in the MS Word overview slides?", hi: "MS Word परिचय स्लाइड्स में बताए गए Proofing Tools की भूमिका क्या है?" },
             options: [
-                { en: "Greeting Line", hi: "Greeting Line" },
-                { en: "Address Block", hi: "Address Block" },
-                { en: "Insert Merge Field", hi: "Insert Merge Field" },
-                { en: "Skip Record If", hi: "Skip Record If" }
+                { en: "Built-in spell checker, grammar validator, thesaurus, and word count", hi: "Built-in spell checker, grammar validator, thesaurus और word count" },
+                { en: "Batch printing Avery mailing labels", hi: "Avery mailing labels की बैच प्रिंटिंग" },
+                { en: "Converting hand-drawn circles into shapes", hi: "हाथ से बने वृत्तों को शेप्स में बदलना" },
+                { en: "Setting gutter margins for binding", hi: "बाइंडिंग के लिए gutter margin सेट करना" }
             ],
             answer: 0
         },
         {
-            question: { en: "What does 'Highlight Merge Fields' do on the Mailings Tab?", hi: "Mailings Tab पर 'Highlight Merge Fields' क्या करता है?" },
+            question: { en: "Where are proofing errors displayed on the MS Word interface according to the PPT?", hi: "PPT के अनुसार MS Word इंटरफ़ेस में proofing errors कहाँ दिखते हैं?" },
             options: [
-                { en: "Highlights all inserted merge fields in gray for easy identification", hi: "सभी डाले गए merge fields को आसानी से पहचानने के लिए ग्रे रंग में हाइलाइट करता है" },
-                { en: "Highlights matching recipients in yellow during search", hi: "खोज के दौरान मेल खाने वाले प्राप्तकर्ताओं को पीले रंग में हाइलाइट करता है" },
-                { en: "Converts merge fields into plain text permanently", hi: "merge fields को स्थायी रूप से सादे टेक्स्ट में बदलता है" },
-                { en: "Displays Avery label vendor numbers in gray", hi: "Avery लेबल वेंडर नंबर ग्रे रंग में दिखाता है" }
+                { en: "On the Status Bar (bottom-left)", hi: "Status Bar पर (नीचे-बाएँ)" },
+                { en: "On the Quick Access Toolbar (top-left)", hi: "Quick Access Toolbar पर (ऊपर-बाएँ)" },
+                { en: "In the Backstage View sidebar", hi: "Backstage View साइडबार में" },
+                { en: "On the Horizontal Ruler", hi: "Horizontal Ruler पर" }
             ],
             answer: 0
         },
         {
-            question: { en: "When should you use 'Match Fields' in Mail Merge?", hi: "Mail Merge में 'Match Fields' का उपयोग कब करना चाहिए?" },
+            question: { en: "Which modifier key is paired with F7 to get Synonyms (Thesaurus) in the PPT?", hi: "PPT में Synonyms (Thesaurus) के लिए F7 के साथ कौन-सी modifier key है?" },
             options: [
-                { en: "When Excel columns have non-standard names (e.g., FName instead of First Name)", hi: "जब Excel कॉलम के नाम गैर-मानक हों (जैसे First Name के बजाय FName)" },
-                { en: "When printing a single static envelope", hi: "जब केवल एक स्थिर लिफाफा प्रिंट करना हो" },
-                { en: "When toggling between chevron placeholders and data", hi: "जब प्लेसहोल्डर और डेटा के बीच टॉगल करना हो" },
-                { en: "When exporting merged letters to PDF", hi: "जब मर्ज किए गए पत्रों को PDF में एक्सपोर्ट करना हो" }
+                { en: "Shift", hi: "Shift" },
+                { en: "Ctrl", hi: "Ctrl" },
+                { en: "Alt", hi: "Alt" },
+                { en: "Tab", hi: "Tab" }
             ],
             answer: 0
         },
         {
-            question: { en: "Which Conditional Rule inserts text conditionally based on field data?", hi: "फ़ील्ड डेटा के आधार पर शर्तों के अनुसार टेक्स्ट कौन-सा Conditional Rule डालता है?" },
+            question: { en: "Which modifier keys are paired with E to toggle Track Changes in the PPT?", hi: "PPT में Track Changes टॉगल करने के लिए E के साथ कौन-सी modifier keys हैं?" },
             options: [
-                { en: "If...Then...Else", hi: "If...Then...Else" },
-                { en: "Skip Record If", hi: "Skip Record If" },
-                { en: "Next Record", hi: "Next Record" },
-                { en: "Ask", hi: "Ask" }
+                { en: "Ctrl + Shift", hi: "Ctrl + Shift" },
+                { en: "Alt + Shift", hi: "Alt + Shift" },
+                { en: "Ctrl + Alt", hi: "Ctrl + Alt" },
+                { en: "Shift + Tab", hi: "Shift + Tab" }
             ],
             answer: 0
         },
         {
-            question: { en: "Which Conditional Rule bypasses specific records matching conditions?", hi: "शर्तों से मेल खाने वाले विशिष्ट रिकॉर्ड को कौन-सा Conditional Rule छोड़ देता है?" },
+            question: { en: "Which modifier key is paired with R to switch to the Review Tab in the PPT?", hi: "PPT में Review Tab खोलने के लिए R के साथ कौन-सी modifier key है?" },
             options: [
-                { en: "Skip Record If", hi: "Skip Record If" },
-                { en: "If...Then...Else", hi: "If...Then...Else" },
-                { en: "Ask", hi: "Ask" },
-                { en: "Next Record", hi: "Next Record" }
+                { en: "Alt", hi: "Alt" },
+                { en: "Ctrl", hi: "Ctrl" },
+                { en: "Shift", hi: "Shift" },
+                { en: "Fn", hi: "Fn" }
             ],
             answer: 0
         },
         {
-            question: { en: "Which Conditional Rule pulls the next database row into the same page?", hi: "उसी पेज पर अगली डेटाबेस पंक्ति कौन-सा Conditional Rule लाता है?" },
+            question: { en: "Which pair correctly matches Review Tab action to shortcut in the PPT?", hi: "PPT में Review Tab क्रिया और शॉर्टकट का सही जोड़ा कौन-सा है?" },
             options: [
-                { en: "Next Record", hi: "Next Record" },
-                { en: "Skip Record If", hi: "Skip Record If" },
-                { en: "Ask", hi: "Ask" },
-                { en: "If...Then...Else", hi: "If...Then...Else" }
+                { en: "Track Changes -> Ctrl + Shift + E; Review Tab -> Alt + R", hi: "Track Changes -> Ctrl + Shift + E; Review Tab -> Alt + R" },
+                { en: "Track Changes -> Alt + R; Review Tab -> Ctrl + Shift + E", hi: "Track Changes -> Alt + R; Review Tab -> Ctrl + Shift + E" },
+                { en: "Thesaurus -> F7; Spell Check -> Shift + F7", hi: "Thesaurus -> F7; Spell Check -> Shift + F7" },
+                { en: "Review Tab -> Ctrl + R; Track Changes -> Shift + F7", hi: "Review Tab -> Ctrl + R; Track Changes -> Shift + F7" }
             ],
             answer: 0
         },
         {
-            question: { en: "Which Conditional Rule prompts the user for custom text during the merge?", hi: "मर्ज के दौरान कस्टम टेक्स्ट के लिए उपयोगकर्ता से कौन-सा Rule पूछता है?" },
+            question: { en: "Which pair correctly matches Proofing shortcut to tool in the PPT?", hi: "PPT में Proofing शॉर्टकट और टूल का सही जोड़ा कौन-सा है?" },
             options: [
-                { en: "Ask", hi: "Ask" },
-                { en: "Next Record", hi: "Next Record" },
-                { en: "Skip Record If", hi: "Skip Record If" },
-                { en: "Match Fields", hi: "Match Fields" }
+                { en: "F7 -> Spelling & Grammar; Shift + F7 -> Thesaurus", hi: "F7 -> Spelling & Grammar; Shift + F7 -> Thesaurus" },
+                { en: "F7 -> Thesaurus; Shift + F7 -> Spelling & Grammar", hi: "F7 -> Thesaurus; Shift + F7 -> Spelling & Grammar" },
+                { en: "F7 -> Track Changes; Shift + F7 -> Review Tab", hi: "F7 -> Track Changes; Shift + F7 -> Review Tab" },
+                { en: "F7 -> Go To; Shift + F7 -> Help", hi: "F7 -> Go To; Shift + F7 -> Help" }
             ],
             answer: 0
         },
         {
-            question: { en: "What is the Best Practice for Label Mail Merge shown in the PPT?", hi: "PPT में बताई गई Label Mail Merge की Best Practice क्या है?" },
+            question: { en: "What is the PPT's explanation highlight for Q7 (Track Changes)?", hi: "PPT में Q7 (Track Changes) की व्याख्या क्या दी गई है?" },
             options: [
-                { en: "Design only the first label, insert fields, and click Update Labels", hi: "केवल पहला लेबल डिज़ाइन करें, फ़ील्ड डालें और Update Labels पर क्लिक करें" },
-                { en: "Type merge fields manually into every cell of the label table", hi: "लेबल टेबल के हर सेल में मैन्युअल रूप से merge fields टाइप करें" },
-                { en: "Use the static Envelopes dialog instead of Labels", hi: "Labels के बजाय स्टैटिक Envelopes डायलॉग का उपयोग करें" },
-                { en: "Copy and paste merged output into Excel first", hi: "पहले मर्ज आउटपुट को Excel में कॉपी-पेस्ट करें" }
+                { en: "Ctrl + Shift + E toggles revision tracking mode", hi: "Ctrl + Shift + E revision tracking mode को चालू/बंद करता है" },
+                { en: "Ctrl + Shift + E opens the Save As dialog box", hi: "Ctrl + Shift + E Save As डायलॉग बॉक्स खोलता है" },
+                { en: "Ctrl + Shift + E centers paragraph text", hi: "Ctrl + Shift + E पैराग्राफ टेक्स्ट को केंद्रित करता है" },
+                { en: "Ctrl + Shift + E launches Spelling checking", hi: "Ctrl + Shift + E Spelling जाँच शुरू करता है" }
             ],
             answer: 0
         },
         {
-            question: { en: "What is the Common Mistake warned about in Label Mail Merge?", hi: "Label Mail Merge में किस Common Mistake की चेतावनी दी गई है?" },
+            question: { en: "What is the PPT's explanation highlight for Q4 (Spelling & Grammar)?", hi: "PPT में Q4 (Spelling & Grammar) की व्याख्या क्या दी गई है?" },
             options: [
-                { en: "Typing merge fields into every single cell manually, causing unmatched sequences", hi: "हर सेल में मैन्युअल रूप से merge fields टाइप करना, जिससे क्रम बिगड़ता है" },
-                { en: "Clicking Update Labels after designing the first label", hi: "पहले लेबल के बाद Update Labels पर क्लिक करना" },
-                { en: "Selecting Avery vendor sizes under Labels", hi: "Labels के अंतर्गत Avery वेंडर आकार चुनना" },
-                { en: "Using Preview Results before printing", hi: "प्रिंट करने से पहले Preview Results का उपयोग करना" }
+                { en: "F7 launches Spelling and Grammar checking", hi: "F7 Spelling और Grammar checking शुरू करता है" },
+                { en: "F7 opens the Navigation pane", hi: "F7 Navigation pane खोलता है" },
+                { en: "F7 inserts a hard page break", hi: "F7 हार्ड पेज ब्रेक डालता है" },
+                { en: "F7 toggles revision tracking mode", hi: "F7 revision tracking mode टॉगल करता है" }
             ],
             answer: 0
         },
         {
-            question: { en: "What does the Preview Results button toggle between?", hi: "Preview Results बटन किन दो चीजों के बीच टॉगल करता है?" },
+            question: { en: "Which of the following is a Review/Proofing function key in the PPT Function Keys (F1–F12) list?", hi: "PPT के Function Keys (F1–F12) सूची में Review/Proofing की कौन-सी कुंजी है?" },
             options: [
-                { en: "Code placeholders («FirstName») and actual data values", hi: "कोड प्लेसहोल्डर («FirstName») और वास्तविक डेटा मान" },
-                { en: "Main Document and Excel Data Source", hi: "Main Document और Excel Data Source" },
-                { en: "Letters and E-mail Messages", hi: "Letters और E-mail Messages" },
-                { en: "Sort Ascending and Filter", hi: "Sort Ascending और Filter" }
+                { en: "F7", hi: "F7" },
+                { en: "F1", hi: "F1" },
+                { en: "F5", hi: "F5" },
+                { en: "F10", hi: "F10" }
             ],
             answer: 0
         },
         {
-            question: { en: "Which Preview Results tool lets you quickly search for a specific name in your dataset?", hi: "डेटासेट में किसी विशिष्ट नाम को तेज़ी से खोजने के लिए कौन-सा टूल है?" },
+            question: { en: "Which key activates Ribbon KeyTips as an alternative to Alt navigation?", hi: "Alt नेविगेशन के विकल्प के रूप में Ribbon KeyTips कौन-सी कुंजी सक्रिय करती है?" },
             options: [
-                { en: "Find Recipient", hi: "Find Recipient" },
-                { en: "Match Fields", hi: "Match Fields" },
-                { en: "Highlight Merge Fields", hi: "Highlight Merge Fields" },
-                { en: "Edit Recipient List", hi: "Edit Recipient List" }
+                { en: "F10", hi: "F10" },
+                { en: "F7", hi: "F7" },
+                { en: "F8", hi: "F8" },
+                { en: "F9", hi: "F9" }
             ],
             answer: 0
         },
         {
-            question: { en: "According to the Finish & Merge Exam Point, what does 'Edit Individual Documents' create?", hi: "Finish & Merge Exam Point के अनुसार 'Edit Individual Documents' क्या बनाता है?" },
+            question: { en: "In the PPT, which tool is noted as essential for collaborative editing and review feedback on the Insert Tab?", hi: "PPT के Insert Tab में collaborative editing और review feedback के लिए कौन-सा टूल बताया गया है?" },
             options: [
-                { en: "A brand-new multi-page Word document containing all personalized letters", hi: "सभी व्यक्तिगत पत्रों वाला एक नया मल्टी-पेज Word डॉक्यूमेंट" },
-                { en: "A live-linked Excel workbook connected to Outlook", hi: "Outlook से जुड़ा लाइव-लिंक्ड Excel वर्कबुक" },
-                { en: "A single-sheet Avery label template", hi: "एक-शीट Avery लेबल टेम्पलेट" },
-                { en: "A read-only PDF in the printer queue", hi: "प्रिंटर क्यू में केवल पढ़ने योग्य PDF" }
+                { en: "Comments", hi: "Comments" },
+                { en: "Drop Cap", hi: "Drop Cap" },
+                { en: "Watermark", hi: "Watermark" },
+                { en: "Hyphenation", hi: "Hyphenation" }
             ],
             answer: 0
         },
         {
-            question: { en: "Which Finish & Merge option sends all merged records directly to the connected printer queue?", hi: "सभी मर्ज रिकॉर्ड सीधे जुड़े प्रिंटर क्यू में कौन-सा विकल्प भेजता है?" },
+            question: { en: "Which shortcut in the PPT opens the Find & Replace dialog rather than Review proofing?", hi: "PPT में Review proofing के बजाय Find & Replace डायलॉग कौन-सा शॉर्टकट खोलता है?" },
             options: [
-                { en: "Print Documents", hi: "Print Documents" },
-                { en: "Edit Individual Documents", hi: "Edit Individual Documents" },
-                { en: "Send E-mail Messages", hi: "Send E-mail Messages" },
-                { en: "Update Labels", hi: "Update Labels" }
+                { en: "Ctrl + H", hi: "Ctrl + H" },
+                { en: "F7", hi: "F7" },
+                { en: "Shift + F7", hi: "Shift + F7" },
+                { en: "Ctrl + Shift + E", hi: "Ctrl + Shift + E" }
             ],
             answer: 0
         },
         {
-            question: { en: "How does 'Send E-mail Messages' dispatch personalized emails according to the PPT?", hi: "PPT के अनुसार 'Send E-mail Messages' व्यक्तिगत ईमेल कैसे भेजता है?" },
+            question: { en: "Which shortcut in the PPT opens the Navigation / Find Pane rather than Thesaurus?", hi: "PPT में Thesaurus के बजाय Navigation / Find Pane कौन-सा शॉर्टकट खोलता है?" },
             options: [
-                { en: "Using Outlook based on an email address column in the data source", hi: "डेटा स्रोत के ईमेल एड्रेस कॉलम के आधार पर Outlook का उपयोग करके" },
-                { en: "Using Gmail web API without a data source column", hi: "बिना डेटा स्रोत कॉलम के Gmail वेब API से" },
-                { en: "By exporting a single PDF attachment to OneDrive", hi: "OneDrive में एकल PDF अटैचमेंट एक्सपोर्ट करके" },
-                { en: "By opening the Step-by-Step Wizard pane 6", hi: "Step-by-Step Wizard पेन 6 खोलकर" }
+                { en: "Ctrl + F", hi: "Ctrl + F" },
+                { en: "Shift + F7", hi: "Shift + F7" },
+                { en: "Alt + R", hi: "Alt + R" },
+                { en: "Ctrl + Shift + E", hi: "Ctrl + Shift + E" }
             ],
             answer: 0
         },
         {
-            question: { en: "What is the 6-stage Mailings Tab workflow shown on the Command Roadmap?", hi: "Command Roadmap पर दिखाया गया Mailings Tab का 6-चरणीय क्रम क्या है?" },
+            question: { en: "What is the primary distinction between F7 and Ctrl + Shift + E in the PPT?", hi: "PPT में F7 और Ctrl + Shift + E के बीच मुख्य अंतर क्या है?" },
             options: [
-                { en: "Create -> Start Merge -> Recipients -> Write & Insert -> Preview -> Finish", hi: "Create -> Start Merge -> Recipients -> Write & Insert -> Preview -> Finish" },
-                { en: "Start Merge -> Create -> Preview -> Recipients -> Write & Insert -> Finish", hi: "Start Merge -> Create -> Preview -> Recipients -> Write & Insert -> Finish" },
-                { en: "Recipients -> Create -> Start Merge -> Finish -> Preview -> Write & Insert", hi: "Recipients -> Create -> Start Merge -> Finish -> Preview -> Write & Insert" },
-                { en: "Create -> Recipients -> Start Merge -> Write & Insert -> Finish -> Preview", hi: "Create -> Recipients -> Start Merge -> Write & Insert -> Finish -> Preview" }
+                { en: "F7 checks spelling/grammar; Ctrl + Shift + E toggles Track Changes", hi: "F7 spelling/grammar जाँचता है; Ctrl + Shift + E Track Changes टॉगल करता है" },
+                { en: "F7 toggles Track Changes; Ctrl + Shift + E checks spelling/grammar", hi: "F7 Track Changes टॉगल करता है; Ctrl + Shift + E spelling/grammar जाँचता है" },
+                { en: "F7 opens Thesaurus; Ctrl + Shift + E saves as PDF", hi: "F7 Thesaurus खोलता है; Ctrl + Shift + E PDF में सेव करता है" },
+                { en: "Both open the Go To dialog box", hi: "दोनों Go To डायलॉग बॉक्स खोलते हैं" }
             ],
             answer: 0
         },
         {
-            question: { en: "Which label vendor example is explicitly named in the Mailings Tab Envelopes & Labels slide?", hi: "Mailings Tab के Envelopes & Labels स्लाइड में किस लेबल वेंडर का नाम दिया गया है?" },
+            question: { en: "Which shortcut in the PPT is explicitly listed under Review & Proofing for synonyms?", hi: "PPT में Review & Proofing के अंतर्गत synonyms के लिए कौन-सा शॉर्टकट स्पष्ट रूप से दिया गया है?" },
             options: [
-                { en: "Avery US Letter", hi: "Avery US Letter" },
-                { en: "Canon Pro Label", hi: "Canon Pro Label" },
-                { en: "HP Sheet Master", hi: "HP Sheet Master" },
-                { en: "Brother Roll Pro", hi: "Brother Roll Pro" }
+                { en: "Shift + F7", hi: "Shift + F7" },
+                { en: "Ctrl + F7", hi: "Ctrl + F7" },
+                { en: "F7", hi: "F7" },
+                { en: "Ctrl + Shift + S", hi: "Ctrl + Shift + S" }
             ],
             answer: 0
         }
@@ -941,7 +941,7 @@
         }
     ];
 
-    const masterQuestionBank = [...mailingsQuestions, ...otherTabsQuestions];
+    const masterQuestionBank = [...reviewQuestions, ...otherTabsQuestions];
 
     /* ========================================================
        APPLICATION STATE & OPTION SHUFFLING
@@ -966,9 +966,9 @@
     }
 
     function prepareExamQuestions() {
-        const selectedMailings = shuffleArray(mailingsQuestions).slice(0, 30);
+        const selectedReview = shuffleArray(reviewQuestions).slice(0, 30);
         const selectedOthers = shuffleArray(otherTabsQuestions).slice(0, 10);
-        const selected = shuffleArray([...selectedMailings, ...selectedOthers]).slice(0, CONFIG.numberOfQuestions);
+        const selected = shuffleArray([...selectedReview, ...selectedOthers]).slice(0, CONFIG.numberOfQuestions);
 
         examQuestions = selected.map(q => {
             const indexedOptions = q.options.map((opt, idx) => ({
