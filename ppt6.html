@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competition Wala Computer Classes - Online Examination (Animations Tab)</title>
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #8b5cf6;
+            --neutral: #e5e7eb;
+            --bg-color: #f8fafc;
+            --text-color: #1f2937;
+            --card-bg: #ffffff;
+            --border-color: #d1d5db;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 1100px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            max-height: 92vh;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        header h1 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .header-info {
+            font-size: 0.9rem;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .timer-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .screen {
+            padding: 25px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .login-card {
+            max-width: 450px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .login-card h2 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .btn {
+            background: var(--primary-light);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background 0.2s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+        }
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+
+        .instructions-box {
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        .instructions-box ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        .instructions-box li {
+            margin-bottom: 8px;
+        }
+
+        .exam-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+            height: 100%;
+            min-height: 450px;
+        }
+
+        @media (max-width: 768px) {
+            .exam-layout {
+                grid-template-columns: 1fr;
+            }
+            .palette-sidebar {
+                order: -1;
+            }
+        }
+
+        .question-area {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .q-number {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .q-text-en {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .q-text-hi {
+            font-size: 1rem;
+            color: #4b5563;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-item:hover {
+            background: #f1f5f9;
+            border-color: var(--primary-light);
+        }
+
+        .option-item input {
+            margin-top: 3px;
+        }
+
+        .option-text div {
+            font-size: 0.95rem;
+        }
+        .option-text .hi-opt {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-top: 2px;
+        }
+
+        .exam-controls {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+
+        .exam-controls-left, .exam-controls-right {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .palette-sidebar {
+            background: #fdfdfd;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .palette-legend {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 0.8rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .dot-green { background: var(--success); }
+        .dot-red { background: var(--danger); }
+        .dot-purple { background: var(--warning); }
+        .dot-neutral { background: var(--border-color); }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            max-height: 220px;
+            overflow-y: auto;
+            padding: 4px;
+        }
+
+        .palette-btn {
+            aspect-ratio: 1;
+            border: 1px solid var(--border-color);
+            background: #fff;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .palette-btn.attempted { background: var(--success); color: white; border-color: var(--success); }
+        .palette-btn.unattempted { background: var(--danger); color: white; border-color: var(--danger); }
+        .palette-btn.review { background: var(--warning); color: white; border-color: var(--warning); }
+        .palette-btn.current { border: 2px solid var(--primary); box-shadow: 0 0 5px rgba(59, 130, 246, 0.5); }
+
+        .result-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .result-header h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .performance-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+            font-size: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .error-banner {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <h1 id="institute-title">Competition Wala Computer Classes</h1>
+        <div class="header-info hidden" id="header-info">
+            <span id="hdr-student"></span>
+            <span id="hdr-course"></span>
+            <div class="timer-badge" id="timer-display">40:00</div>
+        </div>
+    </header>
+
+    <!-- 1. STUDENT LOGIN SCREEN -->
+    <div id="login-screen" class="screen">
+        <div class="login-card">
+            <h2>Online Test Portal</h2>
+            <p style="text-align:center; color:#4b5563; margin-bottom:16px; font-size:0.95rem;"><strong>Series 06:</strong> Animations Tab</p>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="student-name">Student Name *</label>
+                    <input type="text" id="student-name" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="student-course">Course *</label>
+                    <select id="student-course" required>
+                        <option value="">Select Course</option>
+                        <option value="DCA">DCA</option>
+                        <option value="ADCA">ADCA</option>
+                        <option value="DCTT">DCTT</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="student-email">Email Address *</label>
+                    <select id="student-email" required>
+                        <option value="">Select Demo Email</option>
+                        <option value="student1.adca@gmail.com">student1.adca@gmail.com</option>
+                        <option value="learner.competitionwala@gmail.com">learner.competitionwala@gmail.com</option>
+                        <option value="aspirant.shashisir@gmail.com">aspirant.shashisir@gmail.com</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Start Test</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. INSTRUCTIONS SCREEN -->
+    <div id="instruction-screen" class="screen hidden">
+        <div style="max-width: 700px; margin: 0 auto;">
+            <h2 style="color: var(--primary); margin-bottom: 15px;">Exam Instructions & Guidelines</h2>
+            <div class="instructions-box">
+                <ul>
+                    <li><strong>Total Questions:</strong> <span id="inst-total-q">40</span> MCQs strictly from <strong>Animations Tab</strong> (POWERPOINT ABHI+SAURAV.pptx).</li>
+                    <li><strong>Time Limit:</strong> <span id="inst-time-limit">40</span> Minutes. Test auto-submits when time expires.</li>
+                    <li><strong>Correct Answer:</strong> +1 Mark for every correct answer.</li>
+                    <li><strong>Negative Marking:</strong> No</li>
+                    <li><strong>Navigation:</strong> Only one question is displayed at a time. Use Previous, Next, or the Question Palette to move around.</li>
+                    <li><strong>Question Palette States:</strong>
+                        <ul style="margin-top: 5px;">
+                            <li><span class="dot dot-green" style="display:inline-block;"></span> Green = Attempted</li>
+                            <li><span class="dot dot-red" style="display:inline-block;"></span> Red = Not Attempted</li>
+                            <li><span class="dot dot-purple" style="display:inline-block;"></span> Purple = Marked for Review</li>
+                            <li><span class="dot dot-neutral" style="display:inline-block;"></span> Neutral = Not Visited</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <button id="begin-test-btn" class="btn">Proceed to Test</button>
+        </div>
+    </div>
+
+    <!-- 3. EXAMINATION SCREEN -->
+    <div id="exam-screen" class="screen hidden">
+        <div class="exam-layout">
+            <div class="question-area">
+                <div>
+                    <div class="q-number" id="q-counter">Question 1 of 40</div>
+                    <div class="q-text-en" id="q-en">Loading question...</div>
+                    <div class="q-text-hi" id="q-hi">प्रश्न लोड हो रहा है...</div>
+
+                    <div class="options-list" id="options-container">
+                        <!-- Options injected dynamically -->
+                    </div>
+                </div>
+
+                <div class="exam-controls">
+                    <div class="exam-controls-left">
+                        <button class="btn btn-secondary" id="prev-btn">Previous</button>
+                        <button class="btn btn-secondary" id="next-btn">Next</button>
+                    </div>
+                    <div class="exam-controls-right">
+                        <button class="btn btn-secondary" id="clear-btn" style="background: #eab308;">Clear Response</button>
+                        <button class="btn btn-secondary" id="review-btn" style="background: var(--warning);">Mark for Review</button>
+                        <button class="btn" id="submit-test-btn" style="background: var(--success);">Submit Test</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="palette-sidebar">
+                <h3>Question Palette</h3>
+                <div class="palette-legend">
+                    <div class="legend-item"><span class="dot dot-green"></span> Attempted</div>
+                    <div class="legend-item"><span class="dot dot-red"></span> Not Attempted</div>
+                    <div class="legend-item"><span class="dot dot-purple"></span> Review</div>
+                    <div class="legend-item"><span class="dot dot-neutral"></span> Not Visited</div>
+                </div>
+                <div class="palette-grid" id="palette-grid">
+                    <!-- Palette buttons injected dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. RESULT SCREEN -->
+    <div id="result-screen" class="screen hidden">
+        <div class="result-card">
+            <div class="result-header">
+                <h2>ONLINE TEST RESULT</h2>
+                <p id="res-student-info" style="color: #4b5563; margin-top: 4px;"></p>
+                <div id="performance-badge" class="performance-badge">Good Performance!</div>
+            </div>
+
+            <div id="email-status-banner"></div>
+
+            <div class="stats-grid">
+                <div class="stat-item"><span>Total Questions:</span> <strong id="res-total">0</strong></div>
+                <div class="stat-item"><span>Attempted:</span> <strong id="res-attempted">0</strong></div>
+                <div class="stat-item"><span>Unattempted:</span> <strong id="res-unattempted">0</strong></div>
+                <div class="stat-item"><span>Correct Answers:</span> <strong id="res-correct" style="color:var(--success)">0</strong></div>
+                <div class="stat-item"><span>Incorrect Answers:</span> <strong id="res-incorrect" style="color:var(--danger)">0</strong></div>
+                <div class="stat-item"><span>Marks Obtained:</span> <strong id="res-marks">0</strong></div>
+                <div class="stat-item"><span>Percentage:</span> <strong id="res-percentage">0%</strong></div>
+                <div class="stat-item"><span>Time Taken:</span> <strong id="res-time">00:00</strong></div>
+            </div>
+
+            <button class="btn" onclick="location.reload()">Finish & Exit</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    /* ========================================================
+       ADMIN & SYSTEM CONFIGURATION
+       ======================================================== */
+    const CONFIG = {
+        instituteName: "Competition Wala Computer Classes",
+        examTitle: "Animations Tab",
+        numberOfQuestions: 40,
+        timeLimitMinutes: 40,
+        adminEmail: "competitionwalaadmin@gmail.com",
+        emailjsServiceId: "service_d15114h",
+        emailjsTemplateId: "template_2yx0cwh",
+        emailjsPublicKey: "-7EDKicno-1aJnWPA"
+    };
+
+    try {
+        emailjs.init(CONFIG.emailjsPublicKey);
+    } catch (e) {
+        console.warn("EmailJS initialization skipped or failed.", e);
+    }
+
+    /* ========================================================
+       QUESTION BANK: 40 MCQs strictly from
+       Animations Tab (POWERPOINT ABHI+SAURAV.pptx)
+       ======================================================== */
+    const masterQuestionBank = [
+        {
+                "question": {
+                        "en": "What is Animation in MS PowerPoint?",
+                        "hi": "MS PowerPoint में Animation क्या होता है?"
+                },
+                "options": [
+                        {
+                                "en": "Giving movement to Text, Photo, Shape, or Chart inside a slide",
+                                "hi": "स्लाइड के अंदर मौजूद Text, Photo, Shape या Chart में मूवमेंट देना"
+                        },
+                        {
+                                "en": "Changing the slide background color",
+                                "hi": "स्लाइड बैकग्राउंड का रंग बदलना"
+                        },
+                        {
+                                "en": "Moving between two different slides",
+                                "hi": "दो अलग-अलग स्लाइड्स के बीच जाना"
+                        },
+                        {
+                                "en": "Checking spelling errors in a deck",
+                                "hi": "डेक में स्पेलिंग त्रुटियाँ जाँचना"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "Why do we use animations on slides?",
+                        "hi": "हम स्लाइड्स पर एनीमेशन का उपयोग क्यों करते हैं?"
+                },
+                "options": [
+                        {
+                                "en": "To lock the file with a password",
+                                "hi": "फ़ाइल को पासवर्ड से लॉक करने के लिए"
+                        },
+                        {
+                                "en": "To show important information one by one and attract attention",
+                                "hi": "महत्वपूर्ण जानकारी को एक-एक करके दिखाने और ध्यान आकर्षित करने के लिए"
+                        },
+                        {
+                                "en": "To change the slide size to 4:3",
+                                "hi": "स्लाइड साइज़ को 4:3 करने के लिए"
+                        },
+                        {
+                                "en": "To print handouts faster",
+                                "hi": "हैंडआउट तेजी से प्रिंट करने के लिए"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "What are the four main groups on the Animations Tab Ribbon Structure?",
+                        "hi": "Animations Tab रिबन संरचना में चार मुख्य ग्रुप कौन-से हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Preview, Transition to This Slide, Timing, Slides",
+                                "hi": "Preview, Transition to This Slide, Timing, Slides"
+                        },
+                        {
+                                "en": "Themes, Variants, Customize, Designer",
+                                "hi": "Themes, Variants, Customize, Designer"
+                        },
+                        {
+                                "en": "Preview, Animation, Advanced Animation, Timing",
+                                "hi": "Preview, Animation, Advanced Animation, Timing"
+                        },
+                        {
+                                "en": "Clipboard, Font, Paragraph, Drawing",
+                                "hi": "Clipboard, Font, Paragraph, Drawing"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "Which button in the Preview group tests the applied animation effects?",
+                        "hi": "Preview ग्रुप में कौन-सा बटन लागू किए गए एनीमेशन इफेक्ट्स का टेस्ट करता है?"
+                },
+                "options": [
+                        {
+                                "en": "Trigger",
+                                "hi": "Trigger"
+                        },
+                        {
+                                "en": "Delay",
+                                "hi": "Delay"
+                        },
+                        {
+                                "en": "Add Animation",
+                                "hi": "Add Animation"
+                        },
+                        {
+                                "en": "Preview",
+                                "hi": "Preview"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "Which command opens the panel to view the numbered list of all animations on a slide?",
+                        "hi": "स्लाइड पर सभी एनीमेशन की नंबर वाली लिस्ट देखने के लिए कौन-सा पैनल खोला जाता है?"
+                },
+                "options": [
+                        {
+                                "en": "Animation Pane",
+                                "hi": "Animation Pane"
+                        },
+                        {
+                                "en": "Selection Pane",
+                                "hi": "Selection Pane"
+                        },
+                        {
+                                "en": "Notes Pane",
+                                "hi": "Notes Pane"
+                        },
+                        {
+                                "en": "Format Background",
+                                "hi": "Format Background"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "Which command copies all animations from one object and applies them to another object?",
+                        "hi": "एक ऑब्जेक्ट के सभी एनीमेशन को कॉपी करके दूसरे ऑब्जेक्ट पर लगाने के लिए किस कमांड का उपयोग होता है?"
+                },
+                "options": [
+                        {
+                                "en": "Format Painter",
+                                "hi": "Format Painter"
+                        },
+                        {
+                                "en": "Animation Painter",
+                                "hi": "Animation Painter"
+                        },
+                        {
+                                "en": "Effect Options",
+                                "hi": "Effect Options"
+                        },
+                        {
+                                "en": "Trigger",
+                                "hi": "Trigger"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "Which command allows you to apply multiple effects (Entrance, Emphasis, and Exit) to the same object?",
+                        "hi": "एक ही ऑब्जेक्ट पर Entrance, Emphasis और Exit तीनों एक साथ लगाने के लिए किस कमांड का उपयोग होता है?"
+                },
+                "options": [
+                        {
+                                "en": "Preview",
+                                "hi": "Preview"
+                        },
+                        {
+                                "en": "Start",
+                                "hi": "Start"
+                        },
+                        {
+                                "en": "Add Animation",
+                                "hi": "Add Animation"
+                        },
+                        {
+                                "en": "Duration",
+                                "hi": "Duration"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "Which Timing setting determines the time an animation takes to run (in seconds)?",
+                        "hi": "कौन-सी Timing सेटिंग एनीमेशन चलने में लगने वाले समय (Seconds में) को नियंत्रित करती है?"
+                },
+                "options": [
+                        {
+                                "en": "Delay",
+                                "hi": "Delay"
+                        },
+                        {
+                                "en": "Trigger",
+                                "hi": "Trigger"
+                        },
+                        {
+                                "en": "Start",
+                                "hi": "Start"
+                        },
+                        {
+                                "en": "Duration",
+                                "hi": "Duration"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "Which Timing setting specifies the waiting/pause time before an animation begins?",
+                        "hi": "कौन-सी Timing सेटिंग एनीमेशन शुरू होने से पहले का इंतज़ार समय (Pause Time) निर्धारित करती है?"
+                },
+                "options": [
+                        {
+                                "en": "Delay",
+                                "hi": "Delay"
+                        },
+                        {
+                                "en": "Duration",
+                                "hi": "Duration"
+                        },
+                        {
+                                "en": "Reorder",
+                                "hi": "Reorder"
+                        },
+                        {
+                                "en": "Effect Options",
+                                "hi": "Effect Options"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "Which 'Start' option plays an animation only when you click the mouse?",
+                        "hi": "कौन-सा 'Start' विकल्प क्लिक करने पर ही एनीमेशन चलाता है?"
+                },
+                "options": [
+                        {
+                                "en": "With Previous",
+                                "hi": "With Previous"
+                        },
+                        {
+                                "en": "On Click",
+                                "hi": "On Click"
+                        },
+                        {
+                                "en": "After Previous",
+                                "hi": "After Previous"
+                        },
+                        {
+                                "en": "Auto Start",
+                                "hi": "Auto Start"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "What happens if you choose a new animation directly from the Gallery instead of using 'Add Animation'?",
+                        "hi": "'Add Animation' के बजाय गैलरी से सीधे नया एनीमेशन चुनने पर क्या होता है?"
+                },
+                "options": [
+                        {
+                                "en": "It adds a second effect safely",
+                                "hi": "यह सुरक्षित रूप से दूसरा इफेक्ट जोड़ देता है"
+                        },
+                        {
+                                "en": "It opens the Animation Pane",
+                                "hi": "यह Animation Pane खोलता है"
+                        },
+                        {
+                                "en": "It replaces the old effect on that object",
+                                "hi": "पुराना इफेक्ट बदल (replace) जाता है"
+                        },
+                        {
+                                "en": "It deletes the object from the slide",
+                                "hi": "यह स्लाइड से ऑब्जेक्ट हटा देता है"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "Which four commands are located in the 'Advanced Animation' group?",
+                        "hi": "'Advanced Animation' ग्रुप में कौन-से चार कमांड स्थित होते हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Sound, Duration, Apply to All, Advance Slide",
+                                "hi": "Sound, Duration, Apply to All, Advance Slide"
+                        },
+                        {
+                                "en": "Gallery, Effect Options, Start, Delay",
+                                "hi": "Gallery, Effect Options, Start, Delay"
+                        },
+                        {
+                                "en": "Preview, Play From, Reorder, Remove",
+                                "hi": "Preview, Play From, Reorder, Remove"
+                        },
+                        {
+                                "en": "Add Animation, Animation Pane, Trigger, Animation Painter",
+                                "hi": "Add Animation, Animation Pane, Trigger, Animation Painter"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "Which three options are listed under 'Start' in the Timing group?",
+                        "hi": "Timing ग्रुप में 'Start' के अंतर्गत कौन-से तीन विकल्प सूचीबद्ध हैं?"
+                },
+                "options": [
+                        {
+                                "en": "On Click, With Previous, After Previous",
+                                "hi": "On Click, With Previous, After Previous"
+                        },
+                        {
+                                "en": "Entrance, Emphasis, Exit",
+                                "hi": "Entrance, Emphasis, Exit"
+                        },
+                        {
+                                "en": "From Bottom, Left, Right",
+                                "hi": "From Bottom, Left, Right"
+                        },
+                        {
+                                "en": "Move Earlier, Move Later, Play From",
+                                "hi": "Move Earlier, Move Later, Play From"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "What does the 'Trigger (On Click Of)' feature do?",
+                        "hi": "'Trigger (On Click Of)' फ़ीचर क्या करता है?"
+                },
+                "options": [
+                        {
+                                "en": "Copies animations to another slide",
+                                "hi": "दूसरी स्लाइड पर एनीमेशन कॉपी करता है"
+                        },
+                        {
+                                "en": "Starts an animation only when a specific button or shape is clicked",
+                                "hi": "किसी खास बटन या शेप पर क्लिक करने पर ही एनीमेशन चालू करता है"
+                        },
+                        {
+                                "en": "Removes all animations at once",
+                                "hi": "सभी एनीमेशन एक साथ हटाता है"
+                        },
+                        {
+                                "en": "Changes the text direction",
+                                "hi": "टेक्स्ट की दिशा बदलता है"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "For what type of slides is 'Trigger' specifically noted as best in the PPT?",
+                        "hi": "PPT में 'Trigger' को विशेष रूप से किस प्रकार की स्लाइड्स के लिए बेस्ट बताया गया है?"
+                },
+                "options": [
+                        {
+                                "en": "Marksheet slides",
+                                "hi": "मार्कशीट स्लाइड्स"
+                        },
+                        {
+                                "en": "Title slides",
+                                "hi": "टाइटल स्लाइड्स"
+                        },
+                        {
+                                "en": "Quiz slides",
+                                "hi": "Quiz स्लाइड्स"
+                        },
+                        {
+                                "en": "Blank slides",
+                                "hi": "ब्लैंक स्लाइड्स"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "Which two commands are used to reorder animations inside the Animation Pane?",
+                        "hi": "Animation Pane के अंदर एनीमेशन का क्रम बदलने (Reorder) के लिए किन दो कमांड का उपयोग होता है?"
+                },
+                "options": [
+                        {
+                                "en": "Up Arrow / Down Arrow",
+                                "hi": "Up Arrow / Down Arrow"
+                        },
+                        {
+                                "en": "Start / Stop",
+                                "hi": "Start / Stop"
+                        },
+                        {
+                                "en": "Undo / Redo",
+                                "hi": "Undo / Redo"
+                        },
+                        {
+                                "en": "Move Earlier / Move Later",
+                                "hi": "Move Earlier / Move Later"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "In the Duration setting, what does a SMALLER duration value mean?",
+                        "hi": "Duration सेटिंग में कम (Smaller) समय मान का क्या अर्थ है?"
+                },
+                "options": [
+                        {
+                                "en": "Faster animation",
+                                "hi": "तेज़ (Fast) एनीमेशन"
+                        },
+                        {
+                                "en": "Slower animation",
+                                "hi": "धीमा (Slow) एनीमेशन"
+                        },
+                        {
+                                "en": "Longer pause before starting",
+                                "hi": "शुरू होने से पहले लंबा इंतज़ार"
+                        },
+                        {
+                                "en": "Animation is disabled",
+                                "hi": "एनीमेशन बंद है"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "In the Duration setting, what does a LARGER duration value mean?",
+                        "hi": "Duration सेटिंग में ज़्यादा (Larger) समय मान का क्या अर्थ है?"
+                },
+                "options": [
+                        {
+                                "en": "Faster animation",
+                                "hi": "तेज़ एनीमेशन"
+                        },
+                        {
+                                "en": "Slower animation",
+                                "hi": "धीमा (Slow) एनीमेशन"
+                        },
+                        {
+                                "en": "Higher delay",
+                                "hi": "अधिक डिले"
+                        },
+                        {
+                                "en": "Multiple loops",
+                                "hi": "कई बार दोहराना"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "Which button inside the Animation Pane lets you preview starting from a selected effect?",
+                        "hi": "Animation Pane के अंदर कौन-सा बटन चुने हुए इफेक्ट से प्रीव्यू देखने की सुविधा देता है?"
+                },
+                "options": [
+                        {
+                                "en": "Remove",
+                                "hi": "Remove"
+                        },
+                        {
+                                "en": "Trigger",
+                                "hi": "Trigger"
+                        },
+                        {
+                                "en": "Play From",
+                                "hi": "Play From"
+                        },
+                        {
+                                "en": "Add Animation",
+                                "hi": "Add Animation"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "Which Sequence options are listed under 'Effect Options' on the Animations Tab?",
+                        "hi": "Animations Tab पर 'Effect Options' के अंतर्गत कौन-से Sequence विकल्प सूचीबद्ध हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Fast or Slow",
+                                "hi": "Fast या Slow"
+                        },
+                        {
+                                "en": "On Click or With Previous",
+                                "hi": "On Click या With Previous"
+                        },
+                        {
+                                "en": "Entrance or Exit",
+                                "hi": "Entrance या Exit"
+                        },
+                        {
+                                "en": "As One Object or By Paragraph",
+                                "hi": "As One Object या By Paragraph"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "Which three categories of animation effects are mentioned in 'Add Animation'?",
+                        "hi": "'Add Animation' में एनीमेशन इफेक्ट्स की कौन-सी तीन श्रेणियों का उल्लेख है?"
+                },
+                "options": [
+                        {
+                                "en": "Entrance, Emphasis, and Exit",
+                                "hi": "Entrance, Emphasis और Exit"
+                        },
+                        {
+                                "en": "Fade, Wipe, and Split",
+                                "hi": "Fade, Wipe और Split"
+                        },
+                        {
+                                "en": "Start, Duration, and Delay",
+                                "hi": "Start, Duration और Delay"
+                        },
+                        {
+                                "en": "Solid, Gradient, and Pattern",
+                                "hi": "Solid, Gradient और Pattern"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "Which 'Start' option plays an animation simultaneously with the previous animation?",
+                        "hi": "कौन-सा 'Start' विकल्प पिछले एनीमेशन के साथ एक ही समय में चलता है?"
+                },
+                "options": [
+                        {
+                                "en": "On Click",
+                                "hi": "On Click"
+                        },
+                        {
+                                "en": "With Previous",
+                                "hi": "With Previous"
+                        },
+                        {
+                                "en": "After Previous",
+                                "hi": "After Previous"
+                        },
+                        {
+                                "en": "Trigger",
+                                "hi": "Trigger"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "Which 'Start' option plays an animation automatically after the previous animation finishes?",
+                        "hi": "कौन-सा 'Start' विकल्प पिछले एनीमेशन के खत्म होने के बाद अपने आप चलता है?"
+                },
+                "options": [
+                        {
+                                "en": "On Click",
+                                "hi": "On Click"
+                        },
+                        {
+                                "en": "With Previous",
+                                "hi": "With Previous"
+                        },
+                        {
+                                "en": "After Previous",
+                                "hi": "After Previous"
+                        },
+                        {
+                                "en": "Manual",
+                                "hi": "Manual"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "Which Path option is listed under 'Effect Options' on the Animations Tab?",
+                        "hi": "Animations Tab पर 'Effect Options' के अंतर्गत कौन-सा Path विकल्प सूचीबद्ध है?"
+                },
+                "options": [
+                        {
+                                "en": "Through Black",
+                                "hi": "Through Black"
+                        },
+                        {
+                                "en": "Horizontal In",
+                                "hi": "Horizontal In"
+                        },
+                        {
+                                "en": "Vertical Out",
+                                "hi": "Vertical Out"
+                        },
+                        {
+                                "en": "Reverse Path Direction",
+                                "hi": "Reverse Path Direction"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "Which four directions are listed under Direction in 'Effect Options' for Animations?",
+                        "hi": "Animations के लिए 'Effect Options' में Direction के अंतर्गत कौन-सी चार दिशाएँ सूचीबद्ध हैं?"
+                },
+                "options": [
+                        {
+                                "en": "From Bottom, Left, Right, Top",
+                                "hi": "From Bottom, Left, Right, Top"
+                        },
+                        {
+                                "en": "Smoothly, Black, Out, In",
+                                "hi": "Smoothly, Black, Out, In"
+                        },
+                        {
+                                "en": "Rotate 90°, Rotate 270°, Flip, Mirror",
+                                "hi": "Rotate 90°, Rotate 270°, Flip, Mirror"
+                        },
+                        {
+                                "en": "Portrait, Landscape, Wide, Standard",
+                                "hi": "Portrait, Landscape, Wide, Standard"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "In the Animation Pane example shown in the PPT, what is the exact order of the 3 animated items?",
+                        "hi": "PPT में दिखाए गए Animation Pane उदाहरण में 3 एनीमेटेड आइटम का सही क्रम क्या है?"
+                },
+                "options": [
+                        {
+                                "en": "1. Logo Image (Pulse), 2. Title Heading (Fade), 3. Button Shape (Fly Out)",
+                                "hi": "1. Logo Image (Pulse), 2. Title Heading (Fade), 3. Button Shape (Fly Out)"
+                        },
+                        {
+                                "en": "1. Title Heading (Fade), 2. Logo Image (Pulse), 3. Button Shape (Fly Out)",
+                                "hi": "1. Title Heading (Fade), 2. Logo Image (Pulse), 3. Button Shape (Fly Out)"
+                        },
+                        {
+                                "en": "1. Button Shape (Fly Out), 2. Logo Image (Pulse), 3. Title Heading (Fade)",
+                                "hi": "1. Button Shape (Fly Out), 2. Logo Image (Pulse), 3. Title Heading (Fade)"
+                        },
+                        {
+                                "en": "1. Title Heading (Pulse), 2. Logo Image (Fly Out), 3. Button Shape (Fade)",
+                                "hi": "1. Title Heading (Pulse), 2. Logo Image (Fly Out), 3. Button Shape (Fade)"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "What are the FOUR tasks you can perform in the Animation Pane according to the PPT?",
+                        "hi": "PPT के अनुसार आप Animation Pane में कौन-से चार कार्य कर सकते हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Cut, Copy, Paste, Delete",
+                                "hi": "Cut, Copy, Paste, Delete"
+                        },
+                        {
+                                "en": "Font, Size, Color, Highlight",
+                                "hi": "Font, Size, Color, Highlight"
+                        },
+                        {
+                                "en": "View Order, Reorder, Play From, Remove",
+                                "hi": "View Order, Reorder, Play From, Remove"
+                        },
+                        {
+                                "en": "Sound, Duration, Trigger, Painter",
+                                "hi": "Sound, Duration, Trigger, Painter"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "Which command in the Animation group holds 'Gallery' and 'Effect Options'?",
+                        "hi": "रिबन के किस ग्रुप में 'Gallery' और 'Effect Options' होते हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Preview",
+                                "hi": "Preview"
+                        },
+                        {
+                                "en": "Advanced Animation",
+                                "hi": "Advanced Animation"
+                        },
+                        {
+                                "en": "Timing",
+                                "hi": "Timing"
+                        },
+                        {
+                                "en": "Animation",
+                                "hi": "Animation"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "How do 'Delay' and 'Duration' differ in the Animations Timing group?",
+                        "hi": "Animations Timing ग्रुप में 'Delay' और 'Duration' में क्या अंतर है?"
+                },
+                "options": [
+                        {
+                                "en": "Delay is the pause time before starting; Duration is how long the animation takes to run",
+                                "hi": "Delay शुरू होने से पहले का इंतज़ार समय है; Duration एनीमेशन चलने में लगने वाला समय है"
+                        },
+                        {
+                                "en": "Duration is the pause time before starting; Delay is the speed",
+                                "hi": "Duration शुरू होने से पहले का इंतज़ार समय है; Delay स्पीड है"
+                        },
+                        {
+                                "en": "Both control slide transitions",
+                                "hi": "दोनों स्लाइड ट्रांज़िशन नियंत्रित करते हैं"
+                        },
+                        {
+                                "en": "Both are only available in Trigger mode",
+                                "hi": "दोनों केवल Trigger मोड में उपलब्ध हैं"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "Which tab is located immediately to the LEFT of the Animations Tab on the PowerPoint Ribbon?",
+                        "hi": "PowerPoint रिबन पर Animations Tab के ठीक बाईं (LEFT) ओर कौन-सा टैब है?"
+                },
+                "options": [
+                        {
+                                "en": "Design Tab",
+                                "hi": "Design Tab"
+                        },
+                        {
+                                "en": "Transitions Tab",
+                                "hi": "Transitions Tab"
+                        },
+                        {
+                                "en": "Slide Show Tab",
+                                "hi": "Slide Show Tab"
+                        },
+                        {
+                                "en": "Insert Tab",
+                                "hi": "Insert Tab"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "Which tab is located immediately to the RIGHT of the Animations Tab on the PowerPoint Ribbon?",
+                        "hi": "PowerPoint रिबन पर Animations Tab के ठीक दाईं (RIGHT) ओर कौन-सा टैब है?"
+                },
+                "options": [
+                        {
+                                "en": "Transitions Tab",
+                                "hi": "Transitions Tab"
+                        },
+                        {
+                                "en": "Design Tab",
+                                "hi": "Design Tab"
+                        },
+                        {
+                                "en": "Slide Show Tab",
+                                "hi": "Slide Show Tab"
+                        },
+                        {
+                                "en": "Record Tab",
+                                "hi": "Record Tab"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "In the Animation Pane example, which animation effect is applied to 'Logo Image'?",
+                        "hi": "Animation Pane उदाहरण में 'Logo Image' पर कौन-सा एनीमेशन इफेक्ट लगाया गया है?"
+                },
+                "options": [
+                        {
+                                "en": "Fade",
+                                "hi": "Fade"
+                        },
+                        {
+                                "en": "Fly Out",
+                                "hi": "Fly Out"
+                        },
+                        {
+                                "en": "Split",
+                                "hi": "Split"
+                        },
+                        {
+                                "en": "Pulse",
+                                "hi": "Pulse"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "In the Animation Pane example, which animation effect is applied to 'Button Shape'?",
+                        "hi": "Animation Pane उदाहरण में 'Button Shape' पर कौन-सा एनीमेशन इफेक्ट लगाया गया है?"
+                },
+                "options": [
+                        {
+                                "en": "Fly Out",
+                                "hi": "Fly Out"
+                        },
+                        {
+                                "en": "Fade",
+                                "hi": "Fade"
+                        },
+                        {
+                                "en": "Pulse",
+                                "hi": "Pulse"
+                        },
+                        {
+                                "en": "Wipe",
+                                "hi": "Wipe"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "In the Animation Pane example, which animation effect is applied to 'Title Heading'?",
+                        "hi": "Animation Pane उदाहरण में 'Title Heading' पर कौन-सा एनीमेशन इफेक्ट लगाया गया है?"
+                },
+                "options": [
+                        {
+                                "en": "Pulse",
+                                "hi": "Pulse"
+                        },
+                        {
+                                "en": "Fade",
+                                "hi": "Fade"
+                        },
+                        {
+                                "en": "Fly Out",
+                                "hi": "Fly Out"
+                        },
+                        {
+                                "en": "Split",
+                                "hi": "Split"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "Which option in the Animations Tab is the equivalent of Format Painter for copying animations between objects?",
+                        "hi": "ऑब्जेक्ट्स के बीच एनीमेशन कॉपी करने के लिए Animations Tab में Format Painter जैसा कौन-सा विकल्प है?"
+                },
+                "options": [
+                        {
+                                "en": "Add Animation",
+                                "hi": "Add Animation"
+                        },
+                        {
+                                "en": "Trigger",
+                                "hi": "Trigger"
+                        },
+                        {
+                                "en": "Animation Painter",
+                                "hi": "Animation Painter"
+                        },
+                        {
+                                "en": "Preview",
+                                "hi": "Preview"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "To remove an unwanted animation from an object using the Animation Pane, which action is listed in the PPT?",
+                        "hi": "Animation Pane का उपयोग करके किसी ऑब्जेक्ट से अवांछित एनीमेशन हटाने के लिए PPT में कौन-सा विकल्प सूचीबद्ध है?"
+                },
+                "options": [
+                        {
+                                "en": "Move Later",
+                                "hi": "Move Later"
+                        },
+                        {
+                                "en": "Play From",
+                                "hi": "Play From"
+                        },
+                        {
+                                "en": "Reverse Path",
+                                "hi": "Reverse Path"
+                        },
+                        {
+                                "en": "Remove",
+                                "hi": "Remove"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "Which of the following is NOT one of the three Timing parameters listed under the Timing group in the Ribbon Structure slide?",
+                        "hi": "निम्नलिखित में से कौन-सा रिबन स्ट्रक्चर स्लाइड में Timing ग्रुप के अंतर्गत सूचीबद्ध तीन पैरामीटरों में से नहीं है?"
+                },
+                "options": [
+                        {
+                                "en": "Trigger",
+                                "hi": "Trigger"
+                        },
+                        {
+                                "en": "Start",
+                                "hi": "Start"
+                        },
+                        {
+                                "en": "Duration",
+                                "hi": "Duration"
+                        },
+                        {
+                                "en": "Delay",
+                                "hi": "Delay"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "What is the purpose of 'View Order' inside the Animation Pane?",
+                        "hi": "Animation Pane के अंदर 'View Order' का उद्देश्य क्या है?"
+                },
+                "options": [
+                        {
+                                "en": "To export the slide as PDF",
+                                "hi": "स्लाइड को PDF के रूप में एक्सपोर्ट करना"
+                        },
+                        {
+                                "en": "To see the numbered list of all animations on the slide",
+                                "hi": "सभी एनीमेशन की नंबर वाली लिस्ट देखना"
+                        },
+                        {
+                                "en": "To change the slide orientation",
+                                "hi": "स्लाइड का ओरिएंटेशन बदलना"
+                        },
+                        {
+                                "en": "To apply a design theme",
+                                "hi": "डिज़ाइन थीम लागू करना"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "When configuring 'Sequence' in Effect Options, what is the alternative to 'As One Object'?",
+                        "hi": "Effect Options में 'Sequence' सेट करते समय 'As One Object' का दूसरा विकल्प क्या है?"
+                },
+                "options": [
+                        {
+                                "en": "By Slide",
+                                "hi": "By Slide"
+                        },
+                        {
+                                "en": "By Letter",
+                                "hi": "By Letter"
+                        },
+                        {
+                                "en": "By Paragraph",
+                                "hi": "By Paragraph"
+                        },
+                        {
+                                "en": "By Line",
+                                "hi": "By Line"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "What is the difference between selecting an effect from the Animation Gallery vs clicking 'Add Animation'?",
+                        "hi": "Animation Gallery से इफेक्ट चुनने और 'Add Animation' पर क्लिक करने में क्या अंतर है?"
+                },
+                "options": [
+                        {
+                                "en": "Both always replace the existing animation",
+                                "hi": "दोनों हमेशा मौजूदा एनीमेशन को बदल देते हैं"
+                        },
+                        {
+                                "en": "Add Animation is only for slides, not objects",
+                                "hi": "Add Animation केवल स्लाइड्स के लिए है, ऑब्जेक्ट्स के लिए नहीं"
+                        },
+                        {
+                                "en": "Gallery supports multiple effects; Add Animation supports only one",
+                                "hi": "Gallery मल्टीपल इफेक्ट सपोर्ट करती है; Add Animation केवल एक"
+                        },
+                        {
+                                "en": "Gallery replaces the existing effect; Add Animation stacks additional effects (Entrance, Emphasis, Exit) on the same object",
+                                "hi": "Gallery पुराने इफेक्ट को बदल देती है; Add Animation एक ही ऑब्जेक्ट पर अतिरिक्त इफेक्ट (Entrance, Emphasis, Exit) जोड़ता है"
+                        }
+                ],
+                "answer": 3
+        }
+];
+
+    /* ========================================================
+       APPLICATION STATE & OPTION SHUFFLING
+       ======================================================== */
+    let examQuestions = [];
+    let currentQuestionIndex = 0;
+    let studentData = {};
+    let userAnswers = [];
+    let reviewFlags = [];
+    let visitedFlags = [];
+    let timeRemainingSeconds = CONFIG.timeLimitMinutes * 60;
+    let timerInterval = null;
+    let startTime = null;
+
+    function shuffleArray(array) {
+        const arr = array.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function prepareExamQuestions() {
+        const selected = shuffleArray(masterQuestionBank).slice(0, CONFIG.numberOfQuestions);
+
+        examQuestions = selected.map(q => {
+            const indexedOptions = q.options.map((opt, idx) => ({
+                en: opt.en,
+                hi: opt.hi,
+                isCorrect: idx === q.answer
+            }));
+            const shuffledOptions = shuffleArray(indexedOptions);
+            const newAnswerIndex = shuffledOptions.findIndex(o => o.isCorrect);
+            return {
+                question: q.question,
+                options: shuffledOptions.map(o => ({ en: o.en, hi: o.hi })),
+                answer: newAnswerIndex
+            };
+        });
+
+        userAnswers = new Array(examQuestions.length).fill(null);
+        reviewFlags = new Array(examQuestions.length).fill(false);
+        visitedFlags = new Array(examQuestions.length).fill(false);
+    }
+
+    /* ========================================================
+       DOM REFERENCES & EVENT LISTENERS
+       ======================================================== */
+    const loginScreen = document.getElementById('login-screen');
+    const instructionScreen = document.getElementById('instruction-screen');
+    const examScreen = document.getElementById('exam-screen');
+    const resultScreen = document.getElementById('result-screen');
+    const headerInfo = document.getElementById('header-info');
+
+    document.getElementById('inst-total-q').textContent = CONFIG.numberOfQuestions;
+    document.getElementById('inst-time-limit').textContent = CONFIG.timeLimitMinutes;
+    document.getElementById('timer-display').textContent = `${String(CONFIG.timeLimitMinutes).padStart(2, '0')}:00`;
+
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        studentData = {
+            name: document.getElementById('student-name').value.trim(),
+            course: document.getElementById('student-course').value,
+            email: document.getElementById('student-email').value
+        };
+        loginScreen.classList.add('hidden');
+        instructionScreen.classList.remove('hidden');
+    });
+
+    document.getElementById('begin-test-btn').addEventListener('click', function() {
+        prepareExamQuestions();
+        currentQuestionIndex = 0;
+        visitedFlags[0] = true;
+
+        document.getElementById('hdr-student').textContent = `Student: ${studentData.name}`;
+        document.getElementById('hdr-course').textContent = `Course: ${studentData.course}`;
+        headerInfo.classList.remove('hidden');
+
+        instructionScreen.classList.add('hidden');
+        examScreen.classList.remove('hidden');
+
+        startTime = Date.now();
+        startTimer();
+        renderQuestion();
+        renderPalette();
+    });
+
+    function startTimer() {
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+            timeRemainingSeconds--;
+            updateTimerDisplay();
+            if (timeRemainingSeconds <= 0) {
+                clearInterval(timerInterval);
+                submitExam(true);
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        const mins = Math.floor(timeRemainingSeconds / 60);
+        const secs = timeRemainingSeconds % 60;
+        document.getElementById('timer-display').textContent =
+            `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function renderQuestion() {
+        const q = examQuestions[currentQuestionIndex];
+        document.getElementById('q-counter').textContent = `Question ${currentQuestionIndex + 1} of ${examQuestions.length}`;
+        document.getElementById('q-en').textContent = q.question.en;
+        document.getElementById('q-hi').textContent = q.question.hi;
+
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+
+        q.options.forEach((opt, idx) => {
+            const label = document.createElement('label');
+            label.className = 'option-item';
+            const checked = userAnswers[currentQuestionIndex] === idx ? 'checked' : '';
+            label.innerHTML = `
+                <input type="radio" name="q-option" value="${idx}" ${checked}>
+                <div class="option-text">
+                    <div>${String.fromCharCode(65 + idx)}. ${opt.en}</div>
+                    <div class="hi-opt">${opt.hi}</div>
+                </div>
+            `;
+            label.querySelector('input').addEventListener('change', () => {
+                userAnswers[currentQuestionIndex] = idx;
+                renderPalette();
+            });
+            container.appendChild(label);
+        });
+
+        document.getElementById('prev-btn').disabled = currentQuestionIndex === 0;
+        document.getElementById('next-btn').disabled = currentQuestionIndex === examQuestions.length - 1;
+    }
+
+    function renderPalette() {
+        const grid = document.getElementById('palette-grid');
+        grid.innerHTML = '';
+
+        examQuestions.forEach((_, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'palette-btn';
+            btn.textContent = idx + 1;
+
+            if (reviewFlags[idx]) {
+                btn.classList.add('review');
+            } else if (userAnswers[idx] !== null) {
+                btn.classList.add('attempted');
+            } else if (visitedFlags[idx]) {
+                btn.classList.add('unattempted');
+            }
+
+            if (idx === currentQuestionIndex) {
+                btn.classList.add('current');
+            }
+
+            btn.addEventListener('click', () => {
+                currentQuestionIndex = idx;
+                visitedFlags[idx] = true;
+                renderQuestion();
+                renderPalette();
+            });
+            grid.appendChild(btn);
+        });
+    }
+
+    document.getElementById('prev-btn').addEventListener('click', () => {
+        if (currentQuestionIndex > 0) {
+            currentQuestionIndex--;
+            visitedFlags[currentQuestionIndex] = true;
+            renderQuestion();
+            renderPalette();
+        }
+    });
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+        if (currentQuestionIndex < examQuestions.length - 1) {
+            currentQuestionIndex++;
+            visitedFlags[currentQuestionIndex] = true;
+            renderQuestion();
+            renderPalette();
+        }
+    });
+
+    document.getElementById('clear-btn').addEventListener('click', () => {
+        userAnswers[currentQuestionIndex] = null;
+        renderQuestion();
+        renderPalette();
+    });
+
+    document.getElementById('review-btn').addEventListener('click', () => {
+        reviewFlags[currentQuestionIndex] = !reviewFlags[currentQuestionIndex];
+        renderPalette();
+    });
+
+    document.getElementById('submit-test-btn').addEventListener('click', () => {
+        if (confirm("Are you sure you want to submit the test?")) {
+            clearInterval(timerInterval);
+            submitExam(false);
+        }
+    });
+
+    function submitExam(autoSubmitted) {
+        const total = examQuestions.length;
+        let attempted = 0;
+        let correct = 0;
+        let incorrect = 0;
+
+        examQuestions.forEach((q, idx) => {
+            if (userAnswers[idx] !== null) {
+                attempted++;
+                if (userAnswers[idx] === q.answer) {
+                    correct++;
+                } else {
+                    incorrect++;
+                }
+            }
+        });
+
+        const unattempted = total - attempted;
+        const marks = correct;
+        const percentage = ((marks / total) * 100).toFixed(2);
+
+        const elapsedSec = Math.max(0, Math.floor((Date.now() - startTime) / 1000));
+        const timeTakenStr = `${String(Math.floor(elapsedSec / 60)).padStart(2, '0')}:${String(elapsedSec % 60).padStart(2, '0')}`;
+
+        examScreen.classList.add('hidden');
+        resultScreen.classList.remove('hidden');
+
+        document.getElementById('res-student-info').textContent =
+            `${studentData.name} | ${studentData.course} | ${studentData.email}${autoSubmitted ? ' (Auto-Submitted)' : ''}`;
+        document.getElementById('res-total').textContent = total;
+        document.getElementById('res-attempted').textContent = attempted;
+        document.getElementById('res-unattempted').textContent = unattempted;
+        document.getElementById('res-correct').textContent = correct;
+        document.getElementById('res-incorrect').textContent = incorrect;
+        document.getElementById('res-marks').textContent = marks;
+        document.getElementById('res-percentage').textContent = `${percentage}%`;
+        document.getElementById('res-time').textContent = timeTakenStr;
+
+        const badge = document.getElementById('performance-badge');
+        if (percentage >= 80) {
+            badge.textContent = "Excellent Performance!";
+            badge.style.background = "#d1fae5";
+            badge.style.color = "#065f46";
+        } else if (percentage >= 50) {
+            badge.textContent = "Good Performance!";
+            badge.style.background = "#dbeafe";
+            badge.style.color = "#1e40af";
+        } else {
+            badge.textContent = "Needs Improvement";
+            badge.style.background = "#fee2e2";
+            badge.style.color = "#991b1b";
+        }
+
+        sendResultEmail({
+            student_name: studentData.name,
+            student_course: studentData.course,
+            student_email: studentData.email,
+            admin_email: CONFIG.adminEmail,
+            institute_name: CONFIG.instituteName,
+            total_questions: total,
+            attempted: attempted,
+            unattempted: unattempted,
+            correct: correct,
+            incorrect: incorrect,
+            marks_obtained: marks,
+            percentage: `${percentage}%`,
+            time_taken: timeTakenStr
+        });
+    }
+
+    function sendResultEmail(payload) {
+        const banner = document.getElementById('email-status-banner');
+        if (!CONFIG.emailjsPublicKey || CONFIG.emailjsPublicKey === "YOUR_PUBLIC_KEY") {
+            banner.innerHTML = `<div class="error-banner">EmailJS not configured. Result saved locally only.</div>`;
+            return;
+        }
+        emailjs.send(CONFIG.emailjsServiceId, CONFIG.emailjsTemplateId, payload)
+            .then(() => {
+                banner.innerHTML = `<div style="background:#d1fae5;color:#065f46;padding:10px;border-radius:6px;margin-bottom:15px;font-size:0.9rem;">Result sent via EmailJS to ${studentData.email} and ${CONFIG.adminEmail}.</div>`;
+            })
+            .catch(() => {
+                banner.innerHTML = `<div class="error-banner">Could not send result email automatically. Please note your score above.</div>`;
+            });
+    }
+</script>
+
+</body>
+</html>
