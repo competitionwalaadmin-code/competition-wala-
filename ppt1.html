@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competition Wala Computer Classes - Online Examination (Introduction to MS PowerPoint)</title>
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #8b5cf6;
+            --neutral: #e5e7eb;
+            --bg-color: #f8fafc;
+            --text-color: #1f2937;
+            --card-bg: #ffffff;
+            --border-color: #d1d5db;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 1100px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            max-height: 92vh;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        header h1 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .header-info {
+            font-size: 0.9rem;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .timer-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .screen {
+            padding: 25px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .login-card {
+            max-width: 450px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .login-card h2 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .btn {
+            background: var(--primary-light);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background 0.2s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+        }
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+
+        .instructions-box {
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        .instructions-box ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        .instructions-box li {
+            margin-bottom: 8px;
+        }
+
+        .exam-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+            height: 100%;
+            min-height: 450px;
+        }
+
+        @media (max-width: 768px) {
+            .exam-layout {
+                grid-template-columns: 1fr;
+            }
+            .palette-sidebar {
+                order: -1;
+            }
+        }
+
+        .question-area {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .q-number {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .q-text-en {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .q-text-hi {
+            font-size: 1rem;
+            color: #4b5563;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-item:hover {
+            background: #f1f5f9;
+            border-color: var(--primary-light);
+        }
+
+        .option-item input {
+            margin-top: 3px;
+        }
+
+        .option-text div {
+            font-size: 0.95rem;
+        }
+        .option-text .hi-opt {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-top: 2px;
+        }
+
+        .exam-controls {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+
+        .exam-controls-left, .exam-controls-right {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .palette-sidebar {
+            background: #fdfdfd;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .palette-legend {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 0.8rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .dot-green { background: var(--success); }
+        .dot-red { background: var(--danger); }
+        .dot-purple { background: var(--warning); }
+        .dot-neutral { background: var(--border-color); }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            max-height: 220px;
+            overflow-y: auto;
+            padding: 4px;
+        }
+
+        .palette-btn {
+            aspect-ratio: 1;
+            border: 1px solid var(--border-color);
+            background: #fff;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .palette-btn.attempted { background: var(--success); color: white; border-color: var(--success); }
+        .palette-btn.unattempted { background: var(--danger); color: white; border-color: var(--danger); }
+        .palette-btn.review { background: var(--warning); color: white; border-color: var(--warning); }
+        .palette-btn.current { border: 2px solid var(--primary); box-shadow: 0 0 5px rgba(59, 130, 246, 0.5); }
+
+        .result-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .result-header h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .performance-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+            font-size: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .error-banner {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <h1 id="institute-title">Competition Wala Computer Classes</h1>
+        <div class="header-info hidden" id="header-info">
+            <span id="hdr-student"></span>
+            <span id="hdr-course"></span>
+            <div class="timer-badge" id="timer-display">40:00</div>
+        </div>
+    </header>
+
+    <!-- 1. STUDENT LOGIN SCREEN -->
+    <div id="login-screen" class="screen">
+        <div class="login-card">
+            <h2>Online Test Portal</h2>
+            <p style="text-align:center; color:#4b5563; margin-bottom:16px; font-size:0.95rem;"><strong>Series 01:</strong> Introduction to MS PowerPoint</p>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="student-name">Student Name *</label>
+                    <input type="text" id="student-name" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="student-course">Course *</label>
+                    <select id="student-course" required>
+                        <option value="">Select Course</option>
+                        <option value="DCA">DCA</option>
+                        <option value="ADCA">ADCA</option>
+                        <option value="DCTT">DCTT</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="student-email">Email Address *</label>
+                    <select id="student-email" required>
+                        <option value="">Select Demo Email</option>
+                        <option value="student1.adca@gmail.com">student1.adca@gmail.com</option>
+                        <option value="learner.competitionwala@gmail.com">learner.competitionwala@gmail.com</option>
+                        <option value="aspirant.shashisir@gmail.com">aspirant.shashisir@gmail.com</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Start Test</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. INSTRUCTIONS SCREEN -->
+    <div id="instruction-screen" class="screen hidden">
+        <div style="max-width: 700px; margin: 0 auto;">
+            <h2 style="color: var(--primary); margin-bottom: 15px;">Exam Instructions & Guidelines</h2>
+            <div class="instructions-box">
+                <ul>
+                    <li><strong>Total Questions:</strong> <span id="inst-total-q">40</span> MCQs strictly from <strong>Introduction to MS PowerPoint</strong> (POWERPOINT ABHI+SAURAV.pptx).</li>
+                    <li><strong>Time Limit:</strong> <span id="inst-time-limit">40</span> Minutes. Test auto-submits when time expires.</li>
+                    <li><strong>Correct Answer:</strong> +1 Mark for every correct answer.</li>
+                    <li><strong>Negative Marking:</strong> No</li>
+                    <li><strong>Navigation:</strong> Only one question is displayed at a time. Use Previous, Next, or the Question Palette to move around.</li>
+                    <li><strong>Question Palette States:</strong>
+                        <ul style="margin-top: 5px;">
+                            <li><span class="dot dot-green" style="display:inline-block;"></span> Green = Attempted</li>
+                            <li><span class="dot dot-red" style="display:inline-block;"></span> Red = Not Attempted</li>
+                            <li><span class="dot dot-purple" style="display:inline-block;"></span> Purple = Marked for Review</li>
+                            <li><span class="dot dot-neutral" style="display:inline-block;"></span> Neutral = Not Visited</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <button id="begin-test-btn" class="btn">Proceed to Test</button>
+        </div>
+    </div>
+
+    <!-- 3. EXAMINATION SCREEN -->
+    <div id="exam-screen" class="screen hidden">
+        <div class="exam-layout">
+            <div class="question-area">
+                <div>
+                    <div class="q-number" id="q-counter">Question 1 of 40</div>
+                    <div class="q-text-en" id="q-en">Loading question...</div>
+                    <div class="q-text-hi" id="q-hi">प्रश्न लोड हो रहा है...</div>
+
+                    <div class="options-list" id="options-container">
+                        <!-- Options injected dynamically -->
+                    </div>
+                </div>
+
+                <div class="exam-controls">
+                    <div class="exam-controls-left">
+                        <button class="btn btn-secondary" id="prev-btn">Previous</button>
+                        <button class="btn btn-secondary" id="next-btn">Next</button>
+                    </div>
+                    <div class="exam-controls-right">
+                        <button class="btn btn-secondary" id="clear-btn" style="background: #eab308;">Clear Response</button>
+                        <button class="btn btn-secondary" id="review-btn" style="background: var(--warning);">Mark for Review</button>
+                        <button class="btn" id="submit-test-btn" style="background: var(--success);">Submit Test</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="palette-sidebar">
+                <h3>Question Palette</h3>
+                <div class="palette-legend">
+                    <div class="legend-item"><span class="dot dot-green"></span> Attempted</div>
+                    <div class="legend-item"><span class="dot dot-red"></span> Not Attempted</div>
+                    <div class="legend-item"><span class="dot dot-purple"></span> Review</div>
+                    <div class="legend-item"><span class="dot dot-neutral"></span> Not Visited</div>
+                </div>
+                <div class="palette-grid" id="palette-grid">
+                    <!-- Palette buttons injected dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. RESULT SCREEN -->
+    <div id="result-screen" class="screen hidden">
+        <div class="result-card">
+            <div class="result-header">
+                <h2>ONLINE TEST RESULT</h2>
+                <p id="res-student-info" style="color: #4b5563; margin-top: 4px;"></p>
+                <div id="performance-badge" class="performance-badge">Good Performance!</div>
+            </div>
+
+            <div id="email-status-banner"></div>
+
+            <div class="stats-grid">
+                <div class="stat-item"><span>Total Questions:</span> <strong id="res-total">0</strong></div>
+                <div class="stat-item"><span>Attempted:</span> <strong id="res-attempted">0</strong></div>
+                <div class="stat-item"><span>Unattempted:</span> <strong id="res-unattempted">0</strong></div>
+                <div class="stat-item"><span>Correct Answers:</span> <strong id="res-correct" style="color:var(--success)">0</strong></div>
+                <div class="stat-item"><span>Incorrect Answers:</span> <strong id="res-incorrect" style="color:var(--danger)">0</strong></div>
+                <div class="stat-item"><span>Marks Obtained:</span> <strong id="res-marks">0</strong></div>
+                <div class="stat-item"><span>Percentage:</span> <strong id="res-percentage">0%</strong></div>
+                <div class="stat-item"><span>Time Taken:</span> <strong id="res-time">00:00</strong></div>
+            </div>
+
+            <button class="btn" onclick="location.reload()">Finish & Exit</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    /* ========================================================
+       ADMIN & SYSTEM CONFIGURATION
+       ======================================================== */
+    const CONFIG = {
+        instituteName: "Competition Wala Computer Classes",
+        examTitle: "Introduction to MS PowerPoint",
+        numberOfQuestions: 40,
+        timeLimitMinutes: 40,
+        adminEmail: "competitionwalaadmin@gmail.com",
+        emailjsServiceId: "service_d15114h",
+        emailjsTemplateId: "template_2yx0cwh",
+        emailjsPublicKey: "-7EDKicno-1aJnWPA"
+    };
+
+    try {
+        emailjs.init(CONFIG.emailjsPublicKey);
+    } catch (e) {
+        console.warn("EmailJS initialization skipped or failed.", e);
+    }
+
+    /* ========================================================
+       QUESTION BANK: 40 MCQs strictly from
+       Introduction to MS PowerPoint (POWERPOINT ABHI+SAURAV.pptx)
+       ======================================================== */
+    const masterQuestionBank = [
+        {
+                "question": {
+                        "en": "What is Microsoft PowerPoint primarily used for?",
+                        "hi": "Microsoft PowerPoint का मुख्य उपयोग किसके लिए किया जाता है?"
+                },
+                "options": [
+                        {
+                                "en": "Creating visual slideshows and presentations",
+                                "hi": "विज़ुअल स्लाइडशो और प्रेजेंटेशन बनाना"
+                        },
+                        {
+                                "en": "Writing long text documents and letters",
+                                "hi": "लंबे टेक्स्ट डॉक्यूमेंट और पत्र लिखना"
+                        },
+                        {
+                                "en": "Performing calculations and data sheets",
+                                "hi": "गणना और डेटा शीट तैयार करना"
+                        },
+                        {
+                                "en": "Managing operating system drivers",
+                                "hi": "ऑपरेटिंग सिस्टम ड्राइवर प्रबंधित करना"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "Which suite includes Microsoft PowerPoint alongside Word and Excel?",
+                        "hi": "Word और Excel के साथ Microsoft PowerPoint किस सूट का हिस्सा है?"
+                },
+                "options": [
+                        {
+                                "en": "Microsoft Word",
+                                "hi": "Microsoft Word"
+                        },
+                        {
+                                "en": "Microsoft Office",
+                                "hi": "Microsoft Office"
+                        },
+                        {
+                                "en": "Google Workspace",
+                                "hi": "Google Workspace"
+                        },
+                        {
+                                "en": "Windows Accessories",
+                                "hi": "Windows Accessories"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "What is the default file extension of a PowerPoint presentation (2007 and newer)?",
+                        "hi": "PowerPoint प्रेजेंटेशन (2007 और उसके बाद) का डिफ़ॉल्ट फ़ाइल एक्सटेंशन क्या है?"
+                },
+                "options": [
+                        {
+                                "en": ".docx",
+                                "hi": ".docx"
+                        },
+                        {
+                                "en": ".xlsx",
+                                "hi": ".xlsx"
+                        },
+                        {
+                                "en": ".pptx",
+                                "hi": ".pptx"
+                        },
+                        {
+                                "en": ".ppsx",
+                                "hi": ".ppsx"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "What is the keyboard shortcut to create a new blank presentation?",
+                        "hi": "नई ब्लैंक प्रेजेंटेशन बनाने के लिए कीबोर्ड शॉर्टकट क्या है?"
+                },
+                "options": [
+                        {
+                                "en": "Ctrl + O",
+                                "hi": "Ctrl + O"
+                        },
+                        {
+                                "en": "Ctrl + S",
+                                "hi": "Ctrl + S"
+                        },
+                        {
+                                "en": "Ctrl + M",
+                                "hi": "Ctrl + M"
+                        },
+                        {
+                                "en": "Ctrl + N",
+                                "hi": "Ctrl + N"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "Which keyboard shortcut is used to save a presentation?",
+                        "hi": "प्रेजेंटेशन को सेव (Save) करने के लिए किस कीबोर्ड शॉर्टकट का उपयोग किया जाता है?"
+                },
+                "options": [
+                        {
+                                "en": "Ctrl + S",
+                                "hi": "Ctrl + S"
+                        },
+                        {
+                                "en": "Ctrl + O",
+                                "hi": "Ctrl + O"
+                        },
+                        {
+                                "en": "Ctrl + N",
+                                "hi": "Ctrl + N"
+                        },
+                        {
+                                "en": "F12",
+                                "hi": "F12"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "Which command in the Run Box (Win + R) opens Microsoft PowerPoint?",
+                        "hi": "Run Box (Win + R) में कौन-सा कमांड टाइप करने पर Microsoft PowerPoint खुलता है?"
+                },
+                "options": [
+                        {
+                                "en": "powerpoint",
+                                "hi": "powerpoint"
+                        },
+                        {
+                                "en": "powerpnt",
+                                "hi": "powerpnt"
+                        },
+                        {
+                                "en": "ppt.exe",
+                                "hi": "ppt.exe"
+                        },
+                        {
+                                "en": "ms-ppt",
+                                "hi": "ms-ppt"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "What is the keyboard shortcut to open an already saved presentation?",
+                        "hi": "पहले से सेव की गई प्रेजेंटेशन को खोलने के लिए कीबोर्ड शॉर्टकट क्या है?"
+                },
+                "options": [
+                        {
+                                "en": "Ctrl + N",
+                                "hi": "Ctrl + N"
+                        },
+                        {
+                                "en": "Ctrl + S",
+                                "hi": "Ctrl + S"
+                        },
+                        {
+                                "en": "Ctrl + O",
+                                "hi": "Ctrl + O"
+                        },
+                        {
+                                "en": "Ctrl + P",
+                                "hi": "Ctrl + P"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "Which function key opens the 'Save As' dialog box in PowerPoint?",
+                        "hi": "PowerPoint में 'Save As' डायलॉग बॉक्स खोलने के लिए किस फ़ंक्शन कुंजी का उपयोग होता है?"
+                },
+                "options": [
+                        {
+                                "en": "F5",
+                                "hi": "F5"
+                        },
+                        {
+                                "en": "F7",
+                                "hi": "F7"
+                        },
+                        {
+                                "en": "F1",
+                                "hi": "F1"
+                        },
+                        {
+                                "en": "F12",
+                                "hi": "F12"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "What is the page type called in MS PowerPoint?",
+                        "hi": "MS PowerPoint में पेज के प्रकार को क्या कहा जाता है?"
+                },
+                "options": [
+                        {
+                                "en": "Slide",
+                                "hi": "Slide (स्लाइड)"
+                        },
+                        {
+                                "en": "Document Page",
+                                "hi": "Document Page (डॉक्यूमेंट पेज)"
+                        },
+                        {
+                                "en": "Worksheet (Grid)",
+                                "hi": "Worksheet (वर्कशीट)"
+                        },
+                        {
+                                "en": "Workbook",
+                                "hi": "Workbook (वर्कबुक)"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "Which of the following is an example of what you can create in MS PowerPoint?",
+                        "hi": "निम्नलिखित में से कौन-सा MS PowerPoint में बनाए जाने वाले कार्य का उदाहरण है?"
+                },
+                "options": [
+                        {
+                                "en": "Resume and Application",
+                                "hi": "रिज़्यूमे और आवेदन पत्र"
+                        },
+                        {
+                                "en": "Project Slideshow",
+                                "hi": "प्रोजेक्ट स्लाइडशो"
+                        },
+                        {
+                                "en": "Marksheet and Bill",
+                                "hi": "मार्कशीट और बिल"
+                        },
+                        {
+                                "en": "Spreadsheet Formulas",
+                                "hi": "स्प्रेडशीट फ़ॉर्मूले"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "Which file extension is used for older versions of PowerPoint (97–2003)?",
+                        "hi": "PowerPoint के पुराने संस्करणों (97–2003) के लिए किस फ़ाइल एक्सटेंशन का उपयोग किया जाता है?"
+                },
+                "options": [
+                        {
+                                "en": ".pptx",
+                                "hi": ".pptx"
+                        },
+                        {
+                                "en": ".ppsx",
+                                "hi": ".ppsx"
+                        },
+                        {
+                                "en": ".ppt",
+                                "hi": ".ppt"
+                        },
+                        {
+                                "en": ".pdf",
+                                "hi": ".pdf"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "What does the .ppsx file extension represent in PowerPoint?",
+                        "hi": "PowerPoint में .ppsx फ़ाइल एक्सटेंशन क्या दर्शाता है?"
+                },
+                "options": [
+                        {
+                                "en": "Old Version Presentation",
+                                "hi": "पुराना संस्करण प्रेजेंटेशन"
+                        },
+                        {
+                                "en": "Portable Document Format",
+                                "hi": "पोर्टेबल डॉक्यूमेंट फ़ॉर्मेट"
+                        },
+                        {
+                                "en": "Default Presentation",
+                                "hi": "डिफ़ॉल्ट प्रेजेंटेशन"
+                        },
+                        {
+                                "en": "PowerPoint Show",
+                                "hi": "PowerPoint Show"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "Which of the following is NOT listed as a multimedia element supported directly by PowerPoint?",
+                        "hi": "निम्नलिखित में से किसे PowerPoint की मल्टीमीडिया सपोर्ट सूची में शामिल नहीं किया गया है?"
+                },
+                "options": [
+                        {
+                                "en": "Compiler Scripts",
+                                "hi": "कंपाइलर स्क्रिप्ट्स"
+                        },
+                        {
+                                "en": "Audio",
+                                "hi": "ऑडियो"
+                        },
+                        {
+                                "en": "Video",
+                                "hi": "वीडियो"
+                        },
+                        {
+                                "en": "Images",
+                                "hi": "इमेज"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "Which of the following is a valid export format explicitly mentioned in the Features of MS PowerPoint?",
+                        "hi": "MS PowerPoint की विशेषताओं में निम्न में से किस एक्सपोर्ट विकल्प का स्पष्ट उल्लेख है?"
+                },
+                "options": [
+                        {
+                                "en": "DOCX",
+                                "hi": "DOCX"
+                        },
+                        {
+                                "en": "PDF",
+                                "hi": "PDF"
+                        },
+                        {
+                                "en": "XLSX",
+                                "hi": "XLSX"
+                        },
+                        {
+                                "en": "TXT",
+                                "hi": "TXT"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "In the comparison table, what is the main use of MS Excel compared to MS PowerPoint?",
+                        "hi": "तुलना तालिका में, MS PowerPoint की तुलना में MS Excel का मुख्य उपयोग क्या है?"
+                },
+                "options": [
+                        {
+                                "en": "Text Documents & Letters",
+                                "hi": "टेक्स्ट डॉक्यूमेंट और पत्र"
+                        },
+                        {
+                                "en": "Visual Presentations",
+                                "hi": "विज़ुअल प्रेजेंटेशन"
+                        },
+                        {
+                                "en": "Calculations & Data",
+                                "hi": "गणना और डेटा"
+                        },
+                        {
+                                "en": "Photo Slideshows",
+                                "hi": "फोटो स्लाइडशो"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "What are the three sequential concepts introduced together as '1, 2, 3' in the PPT?",
+                        "hi": "PPT में एक साथ '1, 2, 3' के रूप में प्रस्तुत की गई तीन क्रमिक अवधारणाएँ कौन-सी हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Slide, Theme, Template",
+                                "hi": "स्लाइड, थीम, टेम्पलेट"
+                        },
+                        {
+                                "en": "Text, Images, Shapes",
+                                "hi": "टेक्स्ट, इमेज, शेप्स"
+                        },
+                        {
+                                "en": "Word, Excel, PowerPoint",
+                                "hi": "Word, Excel, PowerPoint"
+                        },
+                        {
+                                "en": "Presentation, Slide, Slide Show",
+                                "hi": "प्रेजेंटेशन, स्लाइड, स्लाइड शो"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "Which of the following is NOT one of the 9 built-in Office Theme slide layouts shown in the PPT?",
+                        "hi": "निम्नलिखित में से कौन-सा PPT में दिखाए गए 9 बिल्ट-इन Office Theme स्लाइड लेआउट में से नहीं है?"
+                },
+                "options": [
+                        {
+                                "en": "Three Content",
+                                "hi": "Three Content"
+                        },
+                        {
+                                "en": "Section Header",
+                                "hi": "Section Header"
+                        },
+                        {
+                                "en": "Comparison",
+                                "hi": "Comparison"
+                        },
+                        {
+                                "en": "Content with Caption",
+                                "hi": "Content with Caption"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "Which slide layout contains no placeholders at all?",
+                        "hi": "किस स्लाइड लेआउट में कोई भी प्लेसहोल्डर नहीं होता है?"
+                },
+                "options": [
+                        {
+                                "en": "Title Only",
+                                "hi": "Title Only"
+                        },
+                        {
+                                "en": "Blank",
+                                "hi": "Blank"
+                        },
+                        {
+                                "en": "Title Slide",
+                                "hi": "Title Slide"
+                        },
+                        {
+                                "en": "Section Header",
+                                "hi": "Section Header"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "Which slide layout is used for Slide 3 ('My Computer Course - ADCA Subjects') in the 5-slide practical example?",
+                        "hi": "5-स्लाइड के प्रैक्टिकल उदाहरण में स्लाइड 3 ('My Computer Course - ADCA Subjects') के लिए किस लेआउट का उपयोग किया गया है?"
+                },
+                "options": [
+                        {
+                                "en": "Title Slide",
+                                "hi": "Title Slide"
+                        },
+                        {
+                                "en": "Blank",
+                                "hi": "Blank"
+                        },
+                        {
+                                "en": "Two Content",
+                                "hi": "Two Content"
+                        },
+                        {
+                                "en": "Picture with Caption",
+                                "hi": "Picture with Caption"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "Which four presentation views are listed under 'Types of Presentation Views (View Tab)' in the Introduction?",
+                        "hi": "परिचय में 'Types of Presentation Views (View Tab)' के अंतर्गत कौन-से चार व्यू सूचीबद्ध हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Normal, Outline, Notes, Web",
+                                "hi": "Normal, Outline, Notes, Web"
+                        },
+                        {
+                                "en": "Draft, Print, Sorter, Show",
+                                "hi": "Draft, Print, Sorter, Show"
+                        },
+                        {
+                                "en": "Slide Master, Handout, Notes, Normal",
+                                "hi": "Slide Master, Handout, Notes, Normal"
+                        },
+                        {
+                                "en": "Normal View, Slide Sorter, Reading View, Slide Show",
+                                "hi": "Normal View, Slide Sorter, Reading View, Slide Show"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "Where is a 'Theme' located and what does it provide?",
+                        "hi": "'Theme' कहाँ स्थित होती है और यह क्या प्रदान करती है?"
+                },
+                "options": [
+                        {
+                                "en": "Design Tab — preset Colors, Fonts, and Effects",
+                                "hi": "Design Tab — प्रीसेट Colors, Fonts और Effects"
+                        },
+                        {
+                                "en": "File Tab — a complete pre-built presentation",
+                                "hi": "File Tab — पूरी बनी-बनाई प्रेजेंटेशन"
+                        },
+                        {
+                                "en": "Home Tab — slide layouts and placeholders",
+                                "hi": "Home Tab — स्लाइड लेआउट और प्लेसहोल्डर"
+                        },
+                        {
+                                "en": "View Tab — presentation viewing modes",
+                                "hi": "View Tab — प्रेजेंटेशन देखने के मोड"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "How do you create a new presentation via the Ribbon/menu according to the Introduction slides?",
+                        "hi": "परिचय स्लाइड्स के अनुसार Ribbon/मेनू के माध्यम से नई प्रेजेंटेशन कैसे बनाई जाती है?"
+                },
+                "options": [
+                        {
+                                "en": "Home Tab → New → Blank Slide",
+                                "hi": "Home Tab → New → Blank Slide"
+                        },
+                        {
+                                "en": "File Tab → New → Blank Presentation",
+                                "hi": "File Tab → New → Blank Presentation"
+                        },
+                        {
+                                "en": "Insert Tab → New → Presentation",
+                                "hi": "Insert Tab → New → Presentation"
+                        },
+                        {
+                                "en": "View Tab → New → Blank Presentation",
+                                "hi": "View Tab → New → Blank Presentation"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "In the 5-slide presentation example, which slide uses the 'Title Slide' layout for Name & Roll No.?",
+                        "hi": "5-स्लाइड प्रेजेंटेशन उदाहरण में, नाम और रोल नंबर के लिए 'Title Slide' लेआउट का उपयोग कौन-सी स्लाइड करती है?"
+                },
+                "options": [
+                        {
+                                "en": "Slide 2",
+                                "hi": "स्लाइड 2"
+                        },
+                        {
+                                "en": "Slide 3",
+                                "hi": "स्लाइड 3"
+                        },
+                        {
+                                "en": "Slide 1",
+                                "hi": "स्लाइड 1"
+                        },
+                        {
+                                "en": "Slide 4",
+                                "hi": "स्लाइड 4"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "What are the example items listed under 'Tables' on the content types slide?",
+                        "hi": "कंटेंट प्रकार की स्लाइड पर 'Tables' के नीचे कौन-सा उदाहरण दिया गया है?"
+                },
+                "options": [
+                        {
+                                "en": "Titles & Points",
+                                "hi": "Titles & Points"
+                        },
+                        {
+                                "en": "Arrows & Boxes",
+                                "hi": "Arrows & Boxes"
+                        },
+                        {
+                                "en": "Bar, Pie & Line",
+                                "hi": "Bar, Pie & Line"
+                        },
+                        {
+                                "en": "Rows & Columns",
+                                "hi": "Rows & Columns"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "Which chart types are specifically mentioned under 'Charts' in the Introduction?",
+                        "hi": "परिचय में 'Charts' के अंतर्गत विशेष रूप से किन चार्ट प्रकारों का उल्लेख किया गया है?"
+                },
+                "options": [
+                        {
+                                "en": "Bar, Pie & Line",
+                                "hi": "Bar, Pie और Line"
+                        },
+                        {
+                                "en": "Radar, Bubble & Stock",
+                                "hi": "Radar, Bubble और Stock"
+                        },
+                        {
+                                "en": "Area, Funnel & Map",
+                                "hi": "Area, Funnel और Map"
+                        },
+                        {
+                                "en": "Column, Surface & Treemap",
+                                "hi": "Column, Surface और Treemap"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "What is the key difference between a Theme and a Template as defined in the Introduction?",
+                        "hi": "परिचय में परिभाषित Theme और Template के बीच मुख्य अंतर क्या है?"
+                },
+                "options": [
+                        {
+                                "en": "A Theme is only for tables; a Template is only for charts",
+                                "hi": "Theme केवल टेबल के लिए है; Template केवल चार्ट के लिए है"
+                        },
+                        {
+                                "en": "A Theme is preset Colors, Fonts & Effects; a Template is a complete pre-built presentation with Theme, Layout, and Sample Text",
+                                "hi": "Theme प्रीसेट Colors, Fonts और Effects का सेट है; Template एक पूरी बनी-बनाई प्रेजेंटेशन है जिसमें Theme, Layout और Sample Text होते हैं"
+                        },
+                        {
+                                "en": "A Template is found in Design Tab; a Theme is found in File → New",
+                                "hi": "Template Design Tab में मिलता है; Theme File → New में मिलती है"
+                        },
+                        {
+                                "en": "Both are identical terms for the .ppsx file format",
+                                "hi": "दोनों .ppsx फ़ाइल फ़ॉर्मेट के लिए समान शब्द हैं"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "Which pair correctly matches the MS Office program to its file extension in the comparison table?",
+                        "hi": "तुलना तालिका में MS Office प्रोग्राम और उसके फ़ाइल एक्सटेंशन का कौन-सा जोड़ा सही है?"
+                },
+                "options": [
+                        {
+                                "en": "MS Word: .xlsx | MS Excel: .docx | MS PowerPoint: .pptx",
+                                "hi": "MS Word: .xlsx | MS Excel: .docx | MS PowerPoint: .pptx"
+                        },
+                        {
+                                "en": "MS Word: .pptx | MS Excel: .xlsx | MS PowerPoint: .docx",
+                                "hi": "MS Word: .pptx | MS Excel: .xlsx | MS PowerPoint: .docx"
+                        },
+                        {
+                                "en": "MS Word: .docx | MS Excel: .xlsx | MS PowerPoint: .pptx",
+                                "hi": "MS Word: .docx | MS Excel: .xlsx | MS PowerPoint: .pptx"
+                        },
+                        {
+                                "en": "MS Word: .doc | MS Excel: .xls | MS PowerPoint: .ppsx",
+                                "hi": "MS Word: .doc | MS Excel: .xls | MS PowerPoint: .ppsx"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "In the 9 built-in Office Theme layouts, which layout is specifically designed with a caption area next to a picture placeholder?",
+                        "hi": "9 बिल्ट-इन Office Theme लेआउट में से कौन-सा लेआउट विशेष रूप से चित्र प्लेसहोल्डर के पास कैप्शन क्षेत्र के लिए बनाया गया है?"
+                },
+                "options": [
+                        {
+                                "en": "Two Content",
+                                "hi": "Two Content"
+                        },
+                        {
+                                "en": "Title and Content",
+                                "hi": "Title and Content"
+                        },
+                        {
+                                "en": "Section Header",
+                                "hi": "Section Header"
+                        },
+                        {
+                                "en": "Picture with Caption",
+                                "hi": "Picture with Caption"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "What text appears by default inside the two placeholders of a new Title Slide in the interface screenshot?",
+                        "hi": "इंटरफ़ेस स्क्रीनशॉट में नई Title Slide के दो प्लेसहोल्डर के अंदर डिफ़ॉल्ट रूप से क्या टेक्स्ट दिखाई देता है?"
+                },
+                "options": [
+                        {
+                                "en": "'Click to add title' and 'Click to add subtitle'",
+                                "hi": "'Click to add title' और 'Click to add subtitle'"
+                        },
+                        {
+                                "en": "'Add Heading' and 'Add Body Text'",
+                                "hi": "'Add Heading' और 'Add Body Text'"
+                        },
+                        {
+                                "en": "'Enter Slide Title' and 'Enter Notes'",
+                                "hi": "'Enter Slide Title' और 'Enter Notes'"
+                        },
+                        {
+                                "en": "'Title Placeholder' and 'Content Placeholder'",
+                                "hi": "'Title Placeholder' और 'Content Placeholder'"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "Which option in the 'Export Options' list allows saving a presentation in a non-editable document format?",
+                        "hi": "'Export Options' सूची में कौन-सा विकल्प प्रेजेंटेशन को नॉन-एडिटेबल डॉक्यूमेंट फ़ॉर्मेट में सेव करने की अनुमति देता है?"
+                },
+                "options": [
+                        {
+                                "en": "PPTX",
+                                "hi": "PPTX"
+                        },
+                        {
+                                "en": "PDF",
+                                "hi": "PDF"
+                        },
+                        {
+                                "en": "PPSX",
+                                "hi": "PPSX"
+                        },
+                        {
+                                "en": "PPT",
+                                "hi": "PPT"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "Which step sequence correctly opens an existing saved presentation from the File menu?",
+                        "hi": "File मेनू से पहले से सेव की गई प्रेजेंटेशन खोलने का सही चरण क्रम कौन-सा है?"
+                },
+                "options": [
+                        {
+                                "en": "File Tab → Save As → Choose Folder → Select File",
+                                "hi": "File Tab → Save As → Choose Folder → Select File"
+                        },
+                        {
+                                "en": "File Tab → New → Blank Presentation → Select File",
+                                "hi": "File Tab → New → Blank Presentation → Select File"
+                        },
+                        {
+                                "en": "File Tab → Open → Browse → Select File",
+                                "hi": "File Tab → Open → Browse → Select File"
+                        },
+                        {
+                                "en": "Start Menu → Run Box → Open File",
+                                "hi": "Start Menu → Run Box → Open File"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "Which of the following statements about the 'MS PowerPoint Interface' screenshot is correct?",
+                        "hi": "'MS PowerPoint Interface' स्क्रीनशॉट के बारे में निम्नलिखित में से कौन-सा कथन सही है?"
+                },
+                "options": [
+                        {
+                                "en": "Slide thumbnails appear on the right side of the Slide area",
+                                "hi": "स्लाइड थंबनेल Slide area के दाईं ओर दिखाई देते हैं"
+                        },
+                        {
+                                "en": "Notes area appears above the Ribbon",
+                                "hi": "Notes क्षेत्र Ribbon के ऊपर दिखाई देता है"
+                        },
+                        {
+                                "en": "The default window title is 'Document1 - PowerPoint'",
+                                "hi": "डिफ़ॉल्ट विंडो टाइटल 'Document1 - PowerPoint' है"
+                        },
+                        {
+                                "en": "Slide thumbnails appear on the left, the Slide area is in the center, and 'Click to add notes' is below it",
+                                "hi": "स्लाइड थंबनेल बाईं ओर, Slide area बीच में और 'Click to add notes' उसके नीचे है"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "Which combination represents ALL SIX 'Real-Life Uses & What We Can Create' listed in the Introduction?",
+                        "hi": "निम्न में से कौन-सा संयोजन परिचय में सूचीबद्ध सभी छह 'Real-Life Uses & What We Can Create' को दर्शाता है?"
+                },
+                "options": [
+                        {
+                                "en": "Educational, Business, Project, Photo Slideshows, Charts & Reports, Training Presentations",
+                                "hi": "एजुकेशनल, बिज़नेस, प्रोजेक्ट, फोटो स्लाइडशो, चार्ट्स व रिपोर्ट्स, ट्रेनिंग प्रेजेंटेशन"
+                        },
+                        {
+                                "en": "Resumes, Marksheets, Invoices, Charts, Training, Letters",
+                                "hi": "रिज़्यूमे, मार्कशीट, इनवॉइस, चार्ट, ट्रेनिंग, पत्र"
+                        },
+                        {
+                                "en": "Educational, Business, Database, Photo Slideshows, Coding, Audio",
+                                "hi": "एजुकेशनल, बिज़नेस, डेटाबेस, फोटो स्लाइडशो, कोडिंग, ऑडियो"
+                        },
+                        {
+                                "en": "Accounting, Project, Inventory, Payroll, Charts, Training",
+                                "hi": "अकाउंटिंग, प्रोजेक्ट, इन्वेंटरी, पेरोल, चार्ट, ट्रेनिंग"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "How do you apply a pre-built Template containing Sample Text in MS PowerPoint?",
+                        "hi": "MS PowerPoint में Sample Text वाले बने-बनाए Template का उपयोग कहाँ से किया जाता है?"
+                },
+                "options": [
+                        {
+                                "en": "Design → Themes",
+                                "hi": "Design → Themes"
+                        },
+                        {
+                                "en": "File → New",
+                                "hi": "File → New"
+                        },
+                        {
+                                "en": "Home → Layout",
+                                "hi": "Home → Layout"
+                        },
+                        {
+                                "en": "View → Slide Sorter",
+                                "hi": "View → Slide Sorter"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "In the 5-slide presentation practical task, which two slides use the 'Title & Content' layout?",
+                        "hi": "5-स्लाइड प्रेजेंटेशन प्रैक्टिकल कार्य में, कौन-सी दो स्लाइडें 'Title & Content' लेआउट का उपयोग करती हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Slide 1 and Slide 5",
+                                "hi": "स्लाइड 1 और स्लाइड 5"
+                        },
+                        {
+                                "en": "Slide 2 and Slide 3",
+                                "hi": "स्लाइड 2 और स्लाइड 3"
+                        },
+                        {
+                                "en": "Slide 2 and Slide 4",
+                                "hi": "स्लाइड 2 और स्लाइड 4"
+                        },
+                        {
+                                "en": "Slide 3 and Slide 5",
+                                "hi": "स्लाइड 3 और स्लाइड 5"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "Which option distinguishes 'Title Only' from 'Blank' in the Office Theme layout gallery?",
+                        "hi": "Office Theme लेआउट गैलरी में 'Title Only' और 'Blank' में क्या अंतर है?"
+                },
+                "options": [
+                        {
+                                "en": "Title Only has two content boxes; Blank has one",
+                                "hi": "Title Only में दो कंटेंट बॉक्स होते हैं; Blank में एक"
+                        },
+                        {
+                                "en": "Title Only is only for photos; Blank is only for charts",
+                                "hi": "Title Only केवल फोटो के लिए है; Blank केवल चार्ट के लिए है"
+                        },
+                        {
+                                "en": "Both are identical with zero placeholders",
+                                "hi": "दोनों बिना किसी प्लेसहोल्डर के समान हैं"
+                        },
+                        {
+                                "en": "Title Only includes a single title placeholder at the top; Blank has no placeholders",
+                                "hi": "Title Only में ऊपर एक सिंगल टाइटल प्लेसहोल्डर होता है; Blank में कोई प्लेसहोल्डर नहीं होता"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "Which feature is described as 'Easy to Learn' and includes 'Drag & Drop' support on the Features slide?",
+                        "hi": "Features स्लाइड पर 'Easy to Learn' और 'Drag & Drop' किस एप्लिकेशन की विशेषता के रूप में दिए गए हैं?"
+                },
+                "options": [
+                        {
+                                "en": "MS PowerPoint",
+                                "hi": "MS PowerPoint"
+                        },
+                        {
+                                "en": "MS Word",
+                                "hi": "MS Word"
+                        },
+                        {
+                                "en": "MS Excel",
+                                "hi": "MS Excel"
+                        },
+                        {
+                                "en": "Run Box",
+                                "hi": "Run Box"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "In the content types slide, what are the examples given for 'Audio' and 'Video' respectively?",
+                        "hi": "कंटेंट प्रकार की स्लाइड में क्रमशः 'Audio' और 'Video' के लिए कौन-से उदाहरण दिए गए हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Photos & Icons | Arrows & Boxes",
+                                "hi": "Photos & Icons | Arrows & Boxes"
+                        },
+                        {
+                                "en": "Music & Voice | Clips & Demos",
+                                "hi": "Music & Voice | Clips & Demos"
+                        },
+                        {
+                                "en": "Titles & Points | Rows & Columns",
+                                "hi": "Titles & Points | Rows & Columns"
+                        },
+                        {
+                                "en": "Bar & Pie | Line & Area",
+                                "hi": "Bar & Pie | Line & Area"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "What is the exact shortcut difference between saving an existing presentation and opening 'Save As'?",
+                        "hi": "मौजूदा प्रेजेंटेशन को सेव करने और 'Save As' खोलने के शॉर्टकट में क्या अंतर है?"
+                },
+                "options": [
+                        {
+                                "en": "Save: F12 | Save As: Ctrl + S",
+                                "hi": "Save: F12 | Save As: Ctrl + S"
+                        },
+                        {
+                                "en": "Save: Ctrl + N | Save As: Ctrl + O",
+                                "hi": "Save: Ctrl + N | Save As: Ctrl + O"
+                        },
+                        {
+                                "en": "Save: Ctrl + S | Save As: F12",
+                                "hi": "Save: Ctrl + S | Save As: F12"
+                        },
+                        {
+                                "en": "Save: Ctrl + S | Save As: Ctrl + F12",
+                                "hi": "Save: Ctrl + S | Save As: Ctrl + F12"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "In the Introduction slide 'MS PowerPoint Interface', which default presentation name appears on the Title Bar?",
+                        "hi": "परिचय स्लाइड 'MS PowerPoint Interface' में, Title Bar पर कौन-सा डिफ़ॉल्ट प्रेजेंटेशन नाम दिखाई देता है?"
+                },
+                "options": [
+                        {
+                                "en": "Book1 - PowerPoint",
+                                "hi": "Book1 - PowerPoint"
+                        },
+                        {
+                                "en": "Slide1 - PowerPoint",
+                                "hi": "Slide1 - PowerPoint"
+                        },
+                        {
+                                "en": "Untitled - PowerPoint",
+                                "hi": "Untitled - PowerPoint"
+                        },
+                        {
+                                "en": "Presentation1 - PowerPoint",
+                                "hi": "Presentation1 - PowerPoint"
+                        }
+                ],
+                "answer": 3
+        }
+];
+
+    /* ========================================================
+       APPLICATION STATE & OPTION SHUFFLING
+       ======================================================== */
+    let examQuestions = [];
+    let currentQuestionIndex = 0;
+    let studentData = {};
+    let userAnswers = [];
+    let reviewFlags = [];
+    let visitedFlags = [];
+    let timeRemainingSeconds = CONFIG.timeLimitMinutes * 60;
+    let timerInterval = null;
+    let startTime = null;
+
+    function shuffleArray(array) {
+        const arr = array.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function prepareExamQuestions() {
+        const selected = shuffleArray(masterQuestionBank).slice(0, CONFIG.numberOfQuestions);
+
+        examQuestions = selected.map(q => {
+            const indexedOptions = q.options.map((opt, idx) => ({
+                en: opt.en,
+                hi: opt.hi,
+                isCorrect: idx === q.answer
+            }));
+            const shuffledOptions = shuffleArray(indexedOptions);
+            const newAnswerIndex = shuffledOptions.findIndex(o => o.isCorrect);
+            return {
+                question: q.question,
+                options: shuffledOptions.map(o => ({ en: o.en, hi: o.hi })),
+                answer: newAnswerIndex
+            };
+        });
+
+        userAnswers = new Array(examQuestions.length).fill(null);
+        reviewFlags = new Array(examQuestions.length).fill(false);
+        visitedFlags = new Array(examQuestions.length).fill(false);
+    }
+
+    /* ========================================================
+       DOM REFERENCES & EVENT LISTENERS
+       ======================================================== */
+    const loginScreen = document.getElementById('login-screen');
+    const instructionScreen = document.getElementById('instruction-screen');
+    const examScreen = document.getElementById('exam-screen');
+    const resultScreen = document.getElementById('result-screen');
+    const headerInfo = document.getElementById('header-info');
+
+    document.getElementById('inst-total-q').textContent = CONFIG.numberOfQuestions;
+    document.getElementById('inst-time-limit').textContent = CONFIG.timeLimitMinutes;
+    document.getElementById('timer-display').textContent = `${String(CONFIG.timeLimitMinutes).padStart(2, '0')}:00`;
+
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        studentData = {
+            name: document.getElementById('student-name').value.trim(),
+            course: document.getElementById('student-course').value,
+            email: document.getElementById('student-email').value
+        };
+        loginScreen.classList.add('hidden');
+        instructionScreen.classList.remove('hidden');
+    });
+
+    document.getElementById('begin-test-btn').addEventListener('click', function() {
+        prepareExamQuestions();
+        currentQuestionIndex = 0;
+        visitedFlags[0] = true;
+
+        document.getElementById('hdr-student').textContent = `Student: ${studentData.name}`;
+        document.getElementById('hdr-course').textContent = `Course: ${studentData.course}`;
+        headerInfo.classList.remove('hidden');
+
+        instructionScreen.classList.add('hidden');
+        examScreen.classList.remove('hidden');
+
+        startTime = Date.now();
+        startTimer();
+        renderQuestion();
+        renderPalette();
+    });
+
+    function startTimer() {
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+            timeRemainingSeconds--;
+            updateTimerDisplay();
+            if (timeRemainingSeconds <= 0) {
+                clearInterval(timerInterval);
+                submitExam(true);
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        const mins = Math.floor(timeRemainingSeconds / 60);
+        const secs = timeRemainingSeconds % 60;
+        document.getElementById('timer-display').textContent =
+            `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function renderQuestion() {
+        const q = examQuestions[currentQuestionIndex];
+        document.getElementById('q-counter').textContent = `Question ${currentQuestionIndex + 1} of ${examQuestions.length}`;
+        document.getElementById('q-en').textContent = q.question.en;
+        document.getElementById('q-hi').textContent = q.question.hi;
+
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+
+        q.options.forEach((opt, idx) => {
+            const label = document.createElement('label');
+            label.className = 'option-item';
+            const checked = userAnswers[currentQuestionIndex] === idx ? 'checked' : '';
+            label.innerHTML = `
+                <input type="radio" name="q-option" value="${idx}" ${checked}>
+                <div class="option-text">
+                    <div>${String.fromCharCode(65 + idx)}. ${opt.en}</div>
+                    <div class="hi-opt">${opt.hi}</div>
+                </div>
+            `;
+            label.querySelector('input').addEventListener('change', () => {
+                userAnswers[currentQuestionIndex] = idx;
+                renderPalette();
+            });
+            container.appendChild(label);
+        });
+
+        document.getElementById('prev-btn').disabled = currentQuestionIndex === 0;
+        document.getElementById('next-btn').disabled = currentQuestionIndex === examQuestions.length - 1;
+    }
+
+    function renderPalette() {
+        const grid = document.getElementById('palette-grid');
+        grid.innerHTML = '';
+
+        examQuestions.forEach((_, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'palette-btn';
+            btn.textContent = idx + 1;
+
+            if (reviewFlags[idx]) {
+                btn.classList.add('review');
+            } else if (userAnswers[idx] !== null) {
+                btn.classList.add('attempted');
+            } else if (visitedFlags[idx]) {
+                btn.classList.add('unattempted');
+            }
+
+            if (idx === currentQuestionIndex) {
+                btn.classList.add('current');
+            }
+
+            btn.addEventListener('click', () => {
+                currentQuestionIndex = idx;
+                visitedFlags[idx] = true;
+                renderQuestion();
+                renderPalette();
+            });
+            grid.appendChild(btn);
+        });
+    }
+
+    document.getElementById('prev-btn').addEventListener('click', () => {
+        if (currentQuestionIndex > 0) {
+            currentQuestionIndex--;
+            visitedFlags[currentQuestionIndex] = true;
+            renderQuestion();
+            renderPalette();
+        }
+    });
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+        if (currentQuestionIndex < examQuestions.length - 1) {
+            currentQuestionIndex++;
+            visitedFlags[currentQuestionIndex] = true;
+            renderQuestion();
+            renderPalette();
+        }
+    });
+
+    document.getElementById('clear-btn').addEventListener('click', () => {
+        userAnswers[currentQuestionIndex] = null;
+        renderQuestion();
+        renderPalette();
+    });
+
+    document.getElementById('review-btn').addEventListener('click', () => {
+        reviewFlags[currentQuestionIndex] = !reviewFlags[currentQuestionIndex];
+        renderPalette();
+    });
+
+    document.getElementById('submit-test-btn').addEventListener('click', () => {
+        if (confirm("Are you sure you want to submit the test?")) {
+            clearInterval(timerInterval);
+            submitExam(false);
+        }
+    });
+
+    function submitExam(autoSubmitted) {
+        const total = examQuestions.length;
+        let attempted = 0;
+        let correct = 0;
+        let incorrect = 0;
+
+        examQuestions.forEach((q, idx) => {
+            if (userAnswers[idx] !== null) {
+                attempted++;
+                if (userAnswers[idx] === q.answer) {
+                    correct++;
+                } else {
+                    incorrect++;
+                }
+            }
+        });
+
+        const unattempted = total - attempted;
+        const marks = correct;
+        const percentage = ((marks / total) * 100).toFixed(2);
+
+        const elapsedSec = Math.max(0, Math.floor((Date.now() - startTime) / 1000));
+        const timeTakenStr = `${String(Math.floor(elapsedSec / 60)).padStart(2, '0')}:${String(elapsedSec % 60).padStart(2, '0')}`;
+
+        examScreen.classList.add('hidden');
+        resultScreen.classList.remove('hidden');
+
+        document.getElementById('res-student-info').textContent =
+            `${studentData.name} | ${studentData.course} | ${studentData.email}${autoSubmitted ? ' (Auto-Submitted)' : ''}`;
+        document.getElementById('res-total').textContent = total;
+        document.getElementById('res-attempted').textContent = attempted;
+        document.getElementById('res-unattempted').textContent = unattempted;
+        document.getElementById('res-correct').textContent = correct;
+        document.getElementById('res-incorrect').textContent = incorrect;
+        document.getElementById('res-marks').textContent = marks;
+        document.getElementById('res-percentage').textContent = `${percentage}%`;
+        document.getElementById('res-time').textContent = timeTakenStr;
+
+        const badge = document.getElementById('performance-badge');
+        if (percentage >= 80) {
+            badge.textContent = "Excellent Performance!";
+            badge.style.background = "#d1fae5";
+            badge.style.color = "#065f46";
+        } else if (percentage >= 50) {
+            badge.textContent = "Good Performance!";
+            badge.style.background = "#dbeafe";
+            badge.style.color = "#1e40af";
+        } else {
+            badge.textContent = "Needs Improvement";
+            badge.style.background = "#fee2e2";
+            badge.style.color = "#991b1b";
+        }
+
+        sendResultEmail({
+            student_name: studentData.name,
+            student_course: studentData.course,
+            student_email: studentData.email,
+            admin_email: CONFIG.adminEmail,
+            institute_name: CONFIG.instituteName,
+            total_questions: total,
+            attempted: attempted,
+            unattempted: unattempted,
+            correct: correct,
+            incorrect: incorrect,
+            marks_obtained: marks,
+            percentage: `${percentage}%`,
+            time_taken: timeTakenStr
+        });
+    }
+
+    function sendResultEmail(payload) {
+        const banner = document.getElementById('email-status-banner');
+        if (!CONFIG.emailjsPublicKey || CONFIG.emailjsPublicKey === "YOUR_PUBLIC_KEY") {
+            banner.innerHTML = `<div class="error-banner">EmailJS not configured. Result saved locally only.</div>`;
+            return;
+        }
+        emailjs.send(CONFIG.emailjsServiceId, CONFIG.emailjsTemplateId, payload)
+            .then(() => {
+                banner.innerHTML = `<div style="background:#d1fae5;color:#065f46;padding:10px;border-radius:6px;margin-bottom:15px;font-size:0.9rem;">Result sent via EmailJS to ${studentData.email} and ${CONFIG.adminEmail}.</div>`;
+            })
+            .catch(() => {
+                banner.innerHTML = `<div class="error-banner">Could not send result email automatically. Please note your score above.</div>`;
+            });
+    }
+</script>
+
+</body>
+</html>
