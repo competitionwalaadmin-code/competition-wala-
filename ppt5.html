@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competition Wala Computer Classes - Online Examination (Transitions Tab)</title>
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #8b5cf6;
+            --neutral: #e5e7eb;
+            --bg-color: #f8fafc;
+            --text-color: #1f2937;
+            --card-bg: #ffffff;
+            --border-color: #d1d5db;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 1100px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            max-height: 92vh;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        header h1 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .header-info {
+            font-size: 0.9rem;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .timer-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .screen {
+            padding: 25px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .login-card {
+            max-width: 450px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .login-card h2 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .btn {
+            background: var(--primary-light);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background 0.2s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+        }
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+
+        .instructions-box {
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        .instructions-box ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        .instructions-box li {
+            margin-bottom: 8px;
+        }
+
+        .exam-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+            height: 100%;
+            min-height: 450px;
+        }
+
+        @media (max-width: 768px) {
+            .exam-layout {
+                grid-template-columns: 1fr;
+            }
+            .palette-sidebar {
+                order: -1;
+            }
+        }
+
+        .question-area {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .q-number {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .q-text-en {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .q-text-hi {
+            font-size: 1rem;
+            color: #4b5563;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-item:hover {
+            background: #f1f5f9;
+            border-color: var(--primary-light);
+        }
+
+        .option-item input {
+            margin-top: 3px;
+        }
+
+        .option-text div {
+            font-size: 0.95rem;
+        }
+        .option-text .hi-opt {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-top: 2px;
+        }
+
+        .exam-controls {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+
+        .exam-controls-left, .exam-controls-right {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .palette-sidebar {
+            background: #fdfdfd;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .palette-legend {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 0.8rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .dot-green { background: var(--success); }
+        .dot-red { background: var(--danger); }
+        .dot-purple { background: var(--warning); }
+        .dot-neutral { background: var(--border-color); }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            max-height: 220px;
+            overflow-y: auto;
+            padding: 4px;
+        }
+
+        .palette-btn {
+            aspect-ratio: 1;
+            border: 1px solid var(--border-color);
+            background: #fff;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .palette-btn.attempted { background: var(--success); color: white; border-color: var(--success); }
+        .palette-btn.unattempted { background: var(--danger); color: white; border-color: var(--danger); }
+        .palette-btn.review { background: var(--warning); color: white; border-color: var(--warning); }
+        .palette-btn.current { border: 2px solid var(--primary); box-shadow: 0 0 5px rgba(59, 130, 246, 0.5); }
+
+        .result-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .result-header h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .performance-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+            font-size: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .error-banner {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <h1 id="institute-title">Competition Wala Computer Classes</h1>
+        <div class="header-info hidden" id="header-info">
+            <span id="hdr-student"></span>
+            <span id="hdr-course"></span>
+            <div class="timer-badge" id="timer-display">40:00</div>
+        </div>
+    </header>
+
+    <!-- 1. STUDENT LOGIN SCREEN -->
+    <div id="login-screen" class="screen">
+        <div class="login-card">
+            <h2>Online Test Portal</h2>
+            <p style="text-align:center; color:#4b5563; margin-bottom:16px; font-size:0.95rem;"><strong>Series 05:</strong> Transitions Tab</p>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="student-name">Student Name *</label>
+                    <input type="text" id="student-name" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="student-course">Course *</label>
+                    <select id="student-course" required>
+                        <option value="">Select Course</option>
+                        <option value="DCA">DCA</option>
+                        <option value="ADCA">ADCA</option>
+                        <option value="DCTT">DCTT</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="student-email">Email Address *</label>
+                    <select id="student-email" required>
+                        <option value="">Select Demo Email</option>
+                        <option value="student1.adca@gmail.com">student1.adca@gmail.com</option>
+                        <option value="learner.competitionwala@gmail.com">learner.competitionwala@gmail.com</option>
+                        <option value="aspirant.shashisir@gmail.com">aspirant.shashisir@gmail.com</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Start Test</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. INSTRUCTIONS SCREEN -->
+    <div id="instruction-screen" class="screen hidden">
+        <div style="max-width: 700px; margin: 0 auto;">
+            <h2 style="color: var(--primary); margin-bottom: 15px;">Exam Instructions & Guidelines</h2>
+            <div class="instructions-box">
+                <ul>
+                    <li><strong>Total Questions:</strong> <span id="inst-total-q">40</span> MCQs strictly from <strong>Transitions Tab</strong> (POWERPOINT ABHI+SAURAV.pptx).</li>
+                    <li><strong>Time Limit:</strong> <span id="inst-time-limit">40</span> Minutes. Test auto-submits when time expires.</li>
+                    <li><strong>Correct Answer:</strong> +1 Mark for every correct answer.</li>
+                    <li><strong>Negative Marking:</strong> No</li>
+                    <li><strong>Navigation:</strong> Only one question is displayed at a time. Use Previous, Next, or the Question Palette to move around.</li>
+                    <li><strong>Question Palette States:</strong>
+                        <ul style="margin-top: 5px;">
+                            <li><span class="dot dot-green" style="display:inline-block;"></span> Green = Attempted</li>
+                            <li><span class="dot dot-red" style="display:inline-block;"></span> Red = Not Attempted</li>
+                            <li><span class="dot dot-purple" style="display:inline-block;"></span> Purple = Marked for Review</li>
+                            <li><span class="dot dot-neutral" style="display:inline-block;"></span> Neutral = Not Visited</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <button id="begin-test-btn" class="btn">Proceed to Test</button>
+        </div>
+    </div>
+
+    <!-- 3. EXAMINATION SCREEN -->
+    <div id="exam-screen" class="screen hidden">
+        <div class="exam-layout">
+            <div class="question-area">
+                <div>
+                    <div class="q-number" id="q-counter">Question 1 of 40</div>
+                    <div class="q-text-en" id="q-en">Loading question...</div>
+                    <div class="q-text-hi" id="q-hi">प्रश्न लोड हो रहा है...</div>
+
+                    <div class="options-list" id="options-container">
+                        <!-- Options injected dynamically -->
+                    </div>
+                </div>
+
+                <div class="exam-controls">
+                    <div class="exam-controls-left">
+                        <button class="btn btn-secondary" id="prev-btn">Previous</button>
+                        <button class="btn btn-secondary" id="next-btn">Next</button>
+                    </div>
+                    <div class="exam-controls-right">
+                        <button class="btn btn-secondary" id="clear-btn" style="background: #eab308;">Clear Response</button>
+                        <button class="btn btn-secondary" id="review-btn" style="background: var(--warning);">Mark for Review</button>
+                        <button class="btn" id="submit-test-btn" style="background: var(--success);">Submit Test</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="palette-sidebar">
+                <h3>Question Palette</h3>
+                <div class="palette-legend">
+                    <div class="legend-item"><span class="dot dot-green"></span> Attempted</div>
+                    <div class="legend-item"><span class="dot dot-red"></span> Not Attempted</div>
+                    <div class="legend-item"><span class="dot dot-purple"></span> Review</div>
+                    <div class="legend-item"><span class="dot dot-neutral"></span> Not Visited</div>
+                </div>
+                <div class="palette-grid" id="palette-grid">
+                    <!-- Palette buttons injected dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. RESULT SCREEN -->
+    <div id="result-screen" class="screen hidden">
+        <div class="result-card">
+            <div class="result-header">
+                <h2>ONLINE TEST RESULT</h2>
+                <p id="res-student-info" style="color: #4b5563; margin-top: 4px;"></p>
+                <div id="performance-badge" class="performance-badge">Good Performance!</div>
+            </div>
+
+            <div id="email-status-banner"></div>
+
+            <div class="stats-grid">
+                <div class="stat-item"><span>Total Questions:</span> <strong id="res-total">0</strong></div>
+                <div class="stat-item"><span>Attempted:</span> <strong id="res-attempted">0</strong></div>
+                <div class="stat-item"><span>Unattempted:</span> <strong id="res-unattempted">0</strong></div>
+                <div class="stat-item"><span>Correct Answers:</span> <strong id="res-correct" style="color:var(--success)">0</strong></div>
+                <div class="stat-item"><span>Incorrect Answers:</span> <strong id="res-incorrect" style="color:var(--danger)">0</strong></div>
+                <div class="stat-item"><span>Marks Obtained:</span> <strong id="res-marks">0</strong></div>
+                <div class="stat-item"><span>Percentage:</span> <strong id="res-percentage">0%</strong></div>
+                <div class="stat-item"><span>Time Taken:</span> <strong id="res-time">00:00</strong></div>
+            </div>
+
+            <button class="btn" onclick="location.reload()">Finish & Exit</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    /* ========================================================
+       ADMIN & SYSTEM CONFIGURATION
+       ======================================================== */
+    const CONFIG = {
+        instituteName: "Competition Wala Computer Classes",
+        examTitle: "Transitions Tab",
+        numberOfQuestions: 40,
+        timeLimitMinutes: 40,
+        adminEmail: "competitionwalaadmin@gmail.com",
+        emailjsServiceId: "service_d15114h",
+        emailjsTemplateId: "template_2yx0cwh",
+        emailjsPublicKey: "-7EDKicno-1aJnWPA"
+    };
+
+    try {
+        emailjs.init(CONFIG.emailjsPublicKey);
+    } catch (e) {
+        console.warn("EmailJS initialization skipped or failed.", e);
+    }
+
+    /* ========================================================
+       QUESTION BANK: 40 MCQs strictly from
+       Transitions Tab (POWERPOINT ABHI+SAURAV.pptx)
+       ======================================================== */
+    const masterQuestionBank = [
+        {
+                "question": {
+                        "en": "What is a Slide Transition in MS PowerPoint?",
+                        "hi": "MS PowerPoint में Slide Transition क्या होता है?"
+                },
+                "options": [
+                        {
+                                "en": "A visual effect applied when moving from one slide to another",
+                                "hi": "एक स्लाइड से दूसरी स्लाइड पर जाते समय लागू होने वाला विज़ुअल इफेक्ट"
+                        },
+                        {
+                                "en": "A tool used to check spelling mistakes",
+                                "hi": "स्पेलिंग की गलतियाँ जाँचने का टूल"
+                        },
+                        {
+                                "en": "A command to insert a table",
+                                "hi": "टेबल जोड़ने का कमांड"
+                        },
+                        {
+                                "en": "A setting to change slide size",
+                                "hi": "स्लाइड साइज़ बदलने की सेटिंग"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "Where are Slide Transitions applied?",
+                        "hi": "Slide Transitions कहाँ लागू किए जाते हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Only on text boxes",
+                                "hi": "केवल टेक्स्ट बॉक्स पर"
+                        },
+                        {
+                                "en": "Between slides (two slides)",
+                                "hi": "दो स्लाइड्स के बीच"
+                        },
+                        {
+                                "en": "Inside speaker notes",
+                                "hi": "स्पीकर नोट्स के अंदर"
+                        },
+                        {
+                                "en": "On the Status Bar",
+                                "hi": "स्टेटस बार पर"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "Which button allows you to test a transition immediately without running the full Slide Show?",
+                        "hi": "बिना पूरा Slide Show चलाए तुरंत ट्रांज़िशन का असर देखने के लिए किस बटन का उपयोग होता है?"
+                },
+                "options": [
+                        {
+                                "en": "Apply to All",
+                                "hi": "Apply to All"
+                        },
+                        {
+                                "en": "Duration",
+                                "hi": "Duration"
+                        },
+                        {
+                                "en": "Preview",
+                                "hi": "Preview"
+                        },
+                        {
+                                "en": "Advance Slide",
+                                "hi": "Advance Slide"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "Which command applies the same transition to all slides in the presentation?",
+                        "hi": "प्रेजेंटेशन की सभी स्लाइड्स पर एक ही ट्रांज़िशन लागू करने के लिए किस कमांड का उपयोग होता है?"
+                },
+                "options": [
+                        {
+                                "en": "Preview",
+                                "hi": "Preview"
+                        },
+                        {
+                                "en": "Effect Options",
+                                "hi": "Effect Options"
+                        },
+                        {
+                                "en": "Sound",
+                                "hi": "Sound"
+                        },
+                        {
+                                "en": "Apply to All",
+                                "hi": "Apply to All"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "Which group on the Transitions Tab contains Sound, Duration, Apply to All, and Advance Slide?",
+                        "hi": "Transitions Tab पर Sound, Duration, Apply to All और Advance Slide किस ग्रुप में होते हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Timing",
+                                "hi": "Timing"
+                        },
+                        {
+                                "en": "Preview",
+                                "hi": "Preview"
+                        },
+                        {
+                                "en": "Transition to This Slide",
+                                "hi": "Transition to This Slide"
+                        },
+                        {
+                                "en": "Customize",
+                                "hi": "Customize"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "Which option in the 'Advance Slide' setting waits for a mouse click before changing slides?",
+                        "hi": "'Advance Slide' सेटिंग में कौन-सा विकल्प स्लाइड बदलने से पहले माउस क्लिक का इंतज़ार करता है?"
+                },
+                "options": [
+                        {
+                                "en": "After",
+                                "hi": "After"
+                        },
+                        {
+                                "en": "On Mouse Click",
+                                "hi": "On Mouse Click"
+                        },
+                        {
+                                "en": "Duration",
+                                "hi": "Duration"
+                        },
+                        {
+                                "en": "Sound",
+                                "hi": "Sound"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "Which option controls the speed of a slide transition?",
+                        "hi": "कौन-सा विकल्प स्लाइड ट्रांज़िशन की स्पीड नियंत्रित करता है?"
+                },
+                "options": [
+                        {
+                                "en": "Sound",
+                                "hi": "Sound"
+                        },
+                        {
+                                "en": "Preview",
+                                "hi": "Preview"
+                        },
+                        {
+                                "en": "Duration",
+                                "hi": "Duration"
+                        },
+                        {
+                                "en": "Effect Options",
+                                "hi": "Effect Options"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "Which transition option adds a light audio effect along with the slide change?",
+                        "hi": "कौन-सा विकल्प स्लाइड ट्रांज़िशन के साथ हल्का साउंड इफेक्ट लगाता है?"
+                },
+                "options": [
+                        {
+                                "en": "Duration",
+                                "hi": "Duration"
+                        },
+                        {
+                                "en": "Apply to All",
+                                "hi": "Apply to All"
+                        },
+                        {
+                                "en": "Advance Slide",
+                                "hi": "Advance Slide"
+                        },
+                        {
+                                "en": "Sound",
+                                "hi": "Sound"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "What are the three main groups on the Transitions Tab Ribbon shown in the PPT?",
+                        "hi": "PPT में दिखाए गए Transitions Tab रिबन के तीन मुख्य ग्रुप कौन-से हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Preview, Transition to This Slide, Timing",
+                                "hi": "Preview, Transition to This Slide, Timing"
+                        },
+                        {
+                                "en": "Themes, Variants, Customize",
+                                "hi": "Themes, Variants, Customize"
+                        },
+                        {
+                                "en": "Animation, Advanced Animation, Timing",
+                                "hi": "Animation, Advanced Animation, Timing"
+                        },
+                        {
+                                "en": "Slides, Font, Paragraph",
+                                "hi": "Slides, Font, Paragraph"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "Why do we use slide transitions in a presentation?",
+                        "hi": "हम प्रेजेंटेशन में स्लाइड ट्रांज़िशन का उपयोग क्यों करते हैं?"
+                },
+                "options": [
+                        {
+                                "en": "To perform mathematical calculations",
+                                "hi": "गणितीय गणना करने के लिए"
+                        },
+                        {
+                                "en": "To make slide changes smooth, attractive, and professional",
+                                "hi": "स्लाइड बदलना स्मूथ, आकर्षक और प्रोफेशनल बनाने के लिए"
+                        },
+                        {
+                                "en": "To lock the file with a password",
+                                "hi": "फ़ाइल को पासवर्ड से लॉक करने के लिए"
+                        },
+                        {
+                                "en": "To draw tables and charts",
+                                "hi": "टेबल और चार्ट बनाने के लिए"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "Which four transition gallery examples are listed under 'Transition to This Slide' in the PPT?",
+                        "hi": "PPT में 'Transition to This Slide' के अंतर्गत कौन-से चार ट्रांज़िशन उदाहरण सूचीबद्ध हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Zoom, Flip, Rotate, Bounce",
+                                "hi": "Zoom, Flip, Rotate, Bounce"
+                        },
+                        {
+                                "en": "Appear, Pulse, Fly Out, Spin",
+                                "hi": "Appear, Pulse, Fly Out, Spin"
+                        },
+                        {
+                                "en": "None, Fade, Wipe, Split",
+                                "hi": "None, Fade, Wipe, Split"
+                        },
+                        {
+                                "en": "Solid, Gradient, Texture, Pattern",
+                                "hi": "Solid, Gradient, Texture, Pattern"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "What is the purpose of 'Effect Options' on the Transitions Tab?",
+                        "hi": "Transitions Tab पर 'Effect Options' का उद्देश्य क्या है?"
+                },
+                "options": [
+                        {
+                                "en": "To change the slide background color",
+                                "hi": "स्लाइड बैकग्राउंड का रंग बदलना"
+                        },
+                        {
+                                "en": "To record webcam narration",
+                                "hi": "वेबकैम नैरेशन रिकॉर्ड करना"
+                        },
+                        {
+                                "en": "To set font size across all slides",
+                                "hi": "सभी स्लाइड्स पर फ़ॉन्ट साइज़ सेट करना"
+                        },
+                        {
+                                "en": "To change the Direction or Variation of the selected transition",
+                                "hi": "चुने गए ट्रांज़िशन की Direction (दिशा) या Variation बदलना"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "Which transition example has NO Effect Options (direction or variation) available?",
+                        "hi": "किस ट्रांज़िशन में कोई Effect Options (दिशा या वेरिएशन) उपलब्ध नहीं होता?"
+                },
+                "options": [
+                        {
+                                "en": "None",
+                                "hi": "None"
+                        },
+                        {
+                                "en": "Wipe",
+                                "hi": "Wipe"
+                        },
+                        {
+                                "en": "Split",
+                                "hi": "Split"
+                        },
+                        {
+                                "en": "Fade",
+                                "hi": "Fade"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "Which Effect Options are available for the 'Fade' transition according to the PPT?",
+                        "hi": "PPT के अनुसार 'Fade' ट्रांज़िशन के लिए कौन-से Effect Options उपलब्ध हैं?"
+                },
+                "options": [
+                        {
+                                "en": "From Right, From Left, From Top, From Bottom",
+                                "hi": "From Right, From Left, From Top, From Bottom"
+                        },
+                        {
+                                "en": "Smoothly or Through Black",
+                                "hi": "Smoothly या Through Black"
+                        },
+                        {
+                                "en": "Vertical Out or Horizontal In",
+                                "hi": "Vertical Out या Horizontal In"
+                        },
+                        {
+                                "en": "Clockwise or Counterclockwise",
+                                "hi": "Clockwise या Counterclockwise"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "Which Effect Options are listed for the 'Split' transition in the PPT?",
+                        "hi": "PPT में 'Split' ट्रांज़िशन के लिए कौन-से Effect Options सूचीबद्ध हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Smoothly or Through Black",
+                                "hi": "Smoothly या Through Black"
+                        },
+                        {
+                                "en": "From Right or From Top",
+                                "hi": "From Right या From Top"
+                        },
+                        {
+                                "en": "Vertical Out, Horizontal In",
+                                "hi": "Vertical Out, Horizontal In"
+                        },
+                        {
+                                "en": "Fast or Slow",
+                                "hi": "Fast या Slow"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "According to the Duration example in the PPT, what does '0.50 sec' represent?",
+                        "hi": "PPT में Duration के उदाहरण के अनुसार '0.50 sec' क्या दर्शाता है?"
+                },
+                "options": [
+                        {
+                                "en": "No transition",
+                                "hi": "कोई ट्रांज़िशन नहीं"
+                        },
+                        {
+                                "en": "Slow transition",
+                                "hi": "धीमा (Slow) ट्रांज़िशन"
+                        },
+                        {
+                                "en": "Auto-advance disabled",
+                                "hi": "ऑटो-एडवांस बंद"
+                        },
+                        {
+                                "en": "Fast transition",
+                                "hi": "तेज़ (Fast) ट्रांज़िशन"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "According to the Duration example in the PPT, what does '2.00 sec' represent?",
+                        "hi": "PPT में Duration के उदाहरण के अनुसार '2.00 sec' क्या दर्शाता है?"
+                },
+                "options": [
+                        {
+                                "en": "Slow transition",
+                                "hi": "धीमा (Slow) ट्रांज़िशन"
+                        },
+                        {
+                                "en": "Fast transition",
+                                "hi": "तेज़ (Fast) ट्रांज़िशन"
+                        },
+                        {
+                                "en": "Sound volume level",
+                                "hi": "साउंड वॉल्यूम स्तर"
+                        },
+                        {
+                                "en": "Slide number count",
+                                "hi": "स्लाइड नंबर गिनती"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "Which 'Advance Slide' option automatically moves to the next slide after a set time?",
+                        "hi": "कौन-सा 'Advance Slide' विकल्प निर्धारित समय के बाद अपने आप अगली स्लाइड पर जाता है?"
+                },
+                "options": [
+                        {
+                                "en": "On Mouse Click",
+                                "hi": "On Mouse Click"
+                        },
+                        {
+                                "en": "After (Automatic Time)",
+                                "hi": "After (ऑटोमेटिक टाइम)"
+                        },
+                        {
+                                "en": "Preview",
+                                "hi": "Preview"
+                        },
+                        {
+                                "en": "None",
+                                "hi": "None"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "What is the key difference in where Transitions and Animations are applied?",
+                        "hi": "Transitions और Animations कहाँ लागू होते हैं, इसमें मुख्य अंतर क्या है?"
+                },
+                "options": [
+                        {
+                                "en": "Transitions are on text; Animations are between slides",
+                                "hi": "Transitions टेक्स्ट पर; Animations स्लाइड्स के बीच"
+                        },
+                        {
+                                "en": "Both are applied only on images",
+                                "hi": "दोनों केवल इमेज पर लागू होते हैं"
+                        },
+                        {
+                                "en": "Transitions are applied between slides; Animations are applied to objects on slides",
+                                "hi": "Transitions दो स्लाइड्स के बीच; Animations स्लाइड के ऑब्जेक्ट्स (टेक्स्ट/इमेज) पर"
+                        },
+                        {
+                                "en": "Both are applied only to Slide Master",
+                                "hi": "दोनों केवल Slide Master पर लागू होते हैं"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "Which group is the 'Preview' button located in?",
+                        "hi": "'Preview' बटन किस ग्रुप में स्थित होता है?"
+                },
+                "options": [
+                        {
+                                "en": "Timing Group",
+                                "hi": "Timing ग्रुप"
+                        },
+                        {
+                                "en": "Transition to This Slide Group",
+                                "hi": "Transition to This Slide ग्रुप"
+                        },
+                        {
+                                "en": "Sound Group",
+                                "hi": "Sound ग्रुप"
+                        },
+                        {
+                                "en": "Preview Group",
+                                "hi": "Preview ग्रुप"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "Which tab is located immediately to the LEFT of the Transitions Tab on the PowerPoint Ribbon?",
+                        "hi": "PowerPoint रिबन पर Transitions Tab के ठीक बाईं (LEFT) ओर कौन-सा टैब स्थित है?"
+                },
+                "options": [
+                        {
+                                "en": "Design Tab",
+                                "hi": "Design Tab"
+                        },
+                        {
+                                "en": "Animations Tab",
+                                "hi": "Animations Tab"
+                        },
+                        {
+                                "en": "Insert Tab",
+                                "hi": "Insert Tab"
+                        },
+                        {
+                                "en": "Slide Show Tab",
+                                "hi": "Slide Show Tab"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "Which tab is located immediately to the RIGHT of the Transitions Tab on the PowerPoint Ribbon?",
+                        "hi": "PowerPoint रिबन पर Transitions Tab के ठीक दाईं (RIGHT) ओर कौन-सा टैब स्थित है?"
+                },
+                "options": [
+                        {
+                                "en": "Design Tab",
+                                "hi": "Design Tab"
+                        },
+                        {
+                                "en": "Animations Tab",
+                                "hi": "Animations Tab"
+                        },
+                        {
+                                "en": "Slide Show Tab",
+                                "hi": "Slide Show Tab"
+                        },
+                        {
+                                "en": "Review Tab",
+                                "hi": "Review Tab"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "What do Transitions control compared to Animations?",
+                        "hi": "Animations की तुलना में Transitions क्या नियंत्रित करते हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Object movement or appearance",
+                                "hi": "ऑब्जेक्ट की मूवमेंट या उपस्थिति"
+                        },
+                        {
+                                "en": "Font color and style",
+                                "hi": "फ़ॉन्ट का रंग और स्टाइल"
+                        },
+                        {
+                                "en": "Slide changes",
+                                "hi": "स्लाइड बदलना (Slide changes)"
+                        },
+                        {
+                                "en": "Table borders",
+                                "hi": "टेबल बॉर्डर"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "Which four directions are listed under Effect Options for the 'Wipe' transition?",
+                        "hi": "'Wipe' ट्रांज़िशन के लिए Effect Options में कौन-सी चार दिशाएँ सूचीबद्ध हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Up, Down, In, Out",
+                                "hi": "Up, Down, In, Out"
+                        },
+                        {
+                                "en": "Vertical Out, Horizontal In, Smoothly, Black",
+                                "hi": "Vertical Out, Horizontal In, Smoothly, Black"
+                        },
+                        {
+                                "en": "North, South, East, West",
+                                "hi": "North, South, East, West"
+                        },
+                        {
+                                "en": "From Right, From Left, From Top, From Bottom",
+                                "hi": "From Right, From Left, From Top, From Bottom"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "In which tab are Animations found according to the Transitions vs Animations comparison table?",
+                        "hi": "Transitions vs Animations तुलना तालिका के अनुसार Animations किस टैब में पाए जाते हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Animations Tab",
+                                "hi": "Animations Tab"
+                        },
+                        {
+                                "en": "Transitions Tab",
+                                "hi": "Transitions Tab"
+                        },
+                        {
+                                "en": "Design Tab",
+                                "hi": "Design Tab"
+                        },
+                        {
+                                "en": "View Tab",
+                                "hi": "View Tab"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "Which statement correctly describes the scope of Transitions versus Animations?",
+                        "hi": "Transitions और Animations के दायरे (scope) का सही वर्णन कौन-सा कथन करता है?"
+                },
+                "options": [
+                        {
+                                "en": "Transitions affect selected text; Animations affect the whole slide",
+                                "hi": "Transitions चयनित टेक्स्ट को प्रभावित करते हैं; Animations पूरी स्लाइड को"
+                        },
+                        {
+                                "en": "Transitions affect the whole slide transition; Animations affect selected text, images, or objects",
+                                "hi": "Transitions पूरे स्लाइड ट्रांज़िशन को प्रभावित करते हैं; Animations चयनित टेक्स्ट, इमेज या ऑब्जेक्ट्स को"
+                        },
+                        {
+                                "en": "Both affect only the background image",
+                                "hi": "दोनों केवल बैकग्राउंड इमेज को प्रभावित करते हैं"
+                        },
+                        {
+                                "en": "Both affect only slide thumbnails",
+                                "hi": "दोनों केवल स्लाइड थंबनेल को प्रभावित करते हैं"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "If a presenter wants a transition to run faster, how should the Duration value be adjusted based on the PPT examples?",
+                        "hi": "PPT उदाहरणों के आधार पर यदि कोई प्रेजेंटर ट्रांज़िशन को तेज़ चलाना चाहता है, तो Duration मान कैसे सेट करना चाहिए?"
+                },
+                "options": [
+                        {
+                                "en": "Increase from 0.50 sec to 2.00 sec",
+                                "hi": "0.50 sec से बढ़ाकर 2.00 sec करें"
+                        },
+                        {
+                                "en": "Set Sound to None",
+                                "hi": "Sound को None सेट करें"
+                        },
+                        {
+                                "en": "Use a smaller time value (e.g., 0.50 sec instead of 2.00 sec)",
+                                "hi": "कम समय मान (जैसे 2.00 sec के बजाय 0.50 sec) का उपयोग करें"
+                        },
+                        {
+                                "en": "Enable On Mouse Click",
+                                "hi": "On Mouse Click चालू करें"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "Which command in the Timing group is best used when you want uniform slide-change effects across a 20-slide presentation without setting each slide manually?",
+                        "hi": "यदि आप 20-स्लाइड की प्रेजेंटेशन में हर स्लाइड को मैन्युअल रूप से सेट किए बिना समान ट्रांज़िशन चाहते हैं, तो Timing ग्रुप का कौन-सा कमांड सबसे उपयुक्त है?"
+                },
+                "options": [
+                        {
+                                "en": "Preview",
+                                "hi": "Preview"
+                        },
+                        {
+                                "en": "Effect Options",
+                                "hi": "Effect Options"
+                        },
+                        {
+                                "en": "On Mouse Click",
+                                "hi": "On Mouse Click"
+                        },
+                        {
+                                "en": "Apply to All",
+                                "hi": "Apply to All"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "How can you configure a slideshow to advance slides automatically without clicking the mouse?",
+                        "hi": "माउस क्लिक किए बिना स्लाइड्स को अपने आप आगे बढ़ाने के लिए आप क्या सेट करेंगे?"
+                },
+                "options": [
+                        {
+                                "en": "Use 'After' under Advance Slide with an automatic time",
+                                "hi": "Advance Slide के अंतर्गत 'After' (ऑटोमेटिक टाइम) सेट करें"
+                        },
+                        {
+                                "en": "Use 'Preview' button in the Preview group",
+                                "hi": "Preview ग्रुप में 'Preview' बटन दबाएँ"
+                        },
+                        {
+                                "en": "Set Effect Options to 'Through Black'",
+                                "hi": "Effect Options को 'Through Black' सेट करें"
+                        },
+                        {
+                                "en": "Click 'None' in Transition to This Slide",
+                                "hi": "Transition to This Slide में 'None' पर क्लिक करें"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "Which pairing of Transition and Effect Option is INCORRECT according to the PPT?",
+                        "hi": "PPT के अनुसार ट्रांज़िशन और Effect Option की कौन-सी जोड़ी गलत (INCORRECT) है?"
+                },
+                "options": [
+                        {
+                                "en": "Wipe — From Right",
+                                "hi": "Wipe — From Right"
+                        },
+                        {
+                                "en": "None — Vertical Out",
+                                "hi": "None — Vertical Out"
+                        },
+                        {
+                                "en": "Split — Horizontal In",
+                                "hi": "Split — Horizontal In"
+                        },
+                        {
+                                "en": "Fade — Through Black",
+                                "hi": "Fade — Through Black"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "Which pairing of Transition and Effect Option is CORRECT according to the PPT?",
+                        "hi": "PPT के अनुसार ट्रांज़िशन और Effect Option की कौन-सी जोड़ी सही (CORRECT) है?"
+                },
+                "options": [
+                        {
+                                "en": "Fade — From Bottom",
+                                "hi": "Fade — From Bottom"
+                        },
+                        {
+                                "en": "Wipe — Smoothly",
+                                "hi": "Wipe — Smoothly"
+                        },
+                        {
+                                "en": "Split — Vertical Out",
+                                "hi": "Split — Vertical Out"
+                        },
+                        {
+                                "en": "None — Through Black",
+                                "hi": "None — Through Black"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "What is the role of the 'Preview' button on the Transitions Tab?",
+                        "hi": "Transitions Tab पर 'Preview' बटन की भूमिका क्या है?"
+                },
+                "options": [
+                        {
+                                "en": "Applies the transition to all slides",
+                                "hi": "सभी स्लाइड्स पर ट्रांज़िशन लागू करता है"
+                        },
+                        {
+                                "en": "Adds sound to the transition",
+                                "hi": "ट्रांज़िशन में साउंड जोड़ता है"
+                        },
+                        {
+                                "en": "Opens the Slide Show from Beginning",
+                                "hi": "शुरुआत से Slide Show खोलता है"
+                        },
+                        {
+                                "en": "Tests and previews the transition effect immediately without starting Slide Show",
+                                "hi": "Slide Show शुरू किए बिना तुरंत ट्रांज़िशन इफेक्ट का प्रीव्यू और टेस्ट दिखाता है"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "In the Transitions vs Animations comparison table, which item is true ONLY for Transitions?",
+                        "hi": "Transitions vs Animations तुलना तालिका में कौन-सी बात केवल Transitions के लिए सही है?"
+                },
+                "options": [
+                        {
+                                "en": "Applied between slides and control slide changes",
+                                "hi": "दो स्लाइड्स के बीच लागू होते हैं और स्लाइड बदलना नियंत्रित करते हैं"
+                        },
+                        {
+                                "en": "Applied to text, images, or objects on slides",
+                                "hi": "स्लाइड के टेक्स्ट, इमेज या ऑब्जेक्ट्स पर लागू होते हैं"
+                        },
+                        {
+                                "en": "Found in the Animations Tab",
+                                "hi": "Animations Tab में पाए जाते हैं"
+                        },
+                        {
+                                "en": "Control object movement or appearance",
+                                "hi": "ऑब्जेक्ट की मूवमेंट या उपस्थिति नियंत्रित करते हैं"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "Which option in the 'Transition to This Slide' gallery is selected if you do NOT want any visual transition effect?",
+                        "hi": "यदि आप कोई विज़ुअल ट्रांज़िशन इफेक्ट नहीं चाहते हैं, तो 'Transition to This Slide' गैलरी में कौन-सा विकल्प चुना जाता है?"
+                },
+                "options": [
+                        {
+                                "en": "Fade",
+                                "hi": "Fade"
+                        },
+                        {
+                                "en": "None",
+                                "hi": "None"
+                        },
+                        {
+                                "en": "Wipe",
+                                "hi": "Wipe"
+                        },
+                        {
+                                "en": "Split",
+                                "hi": "Split"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "Which of the following is NOT inside the 'Timing' group on the Transitions Tab?",
+                        "hi": "निम्नलिखित में से कौन-सा Transitions Tab के 'Timing' ग्रुप के अंदर नहीं होता?"
+                },
+                "options": [
+                        {
+                                "en": "Sound",
+                                "hi": "Sound"
+                        },
+                        {
+                                "en": "Duration",
+                                "hi": "Duration"
+                        },
+                        {
+                                "en": "Effect Options",
+                                "hi": "Effect Options"
+                        },
+                        {
+                                "en": "Advance Slide",
+                                "hi": "Advance Slide"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "Which group holds the 'Effect Options' button on the Transitions Tab?",
+                        "hi": "Transitions Tab पर 'Effect Options' बटन किस ग्रुप में होता है?"
+                },
+                "options": [
+                        {
+                                "en": "Preview",
+                                "hi": "Preview"
+                        },
+                        {
+                                "en": "Timing",
+                                "hi": "Timing"
+                        },
+                        {
+                                "en": "Animation",
+                                "hi": "Animation"
+                        },
+                        {
+                                "en": "Transition to This Slide",
+                                "hi": "Transition to This Slide"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "If you want a Fade transition to briefly turn the screen dark before showing the next slide, which Effect Option should you pick?",
+                        "hi": "यदि आप चाहते हैं कि Fade ट्रांज़िशन अगली स्लाइड दिखाने से पहले स्क्रीन को संक्षेप में काला करे, तो कौन-सा Effect Option चुनना चाहिए?"
+                },
+                "options": [
+                        {
+                                "en": "Through Black",
+                                "hi": "Through Black"
+                        },
+                        {
+                                "en": "Smoothly",
+                                "hi": "Smoothly"
+                        },
+                        {
+                                "en": "Vertical Out",
+                                "hi": "Vertical Out"
+                        },
+                        {
+                                "en": "From Top",
+                                "hi": "From Top"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "What are the two Advance Slide choices listed in the Timing group slide?",
+                        "hi": "Timing ग्रुप स्लाइड में Advance Slide के कौन-से दो विकल्प सूचीबद्ध हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Fast or Slow",
+                                "hi": "Fast या Slow"
+                        },
+                        {
+                                "en": "On Mouse Click or After (Automatic Time)",
+                                "hi": "On Mouse Click या After (ऑटोमेटिक टाइम)"
+                        },
+                        {
+                                "en": "Smoothly or Through Black",
+                                "hi": "Smoothly या Through Black"
+                        },
+                        {
+                                "en": "Normal or Slide Sorter",
+                                "hi": "Normal या Slide Sorter"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "Which command in the Timing group is paired with the description 'एक ही ट्रांज़िशन सभी स्लाइड्स पर लागू करें'?",
+                        "hi": "Timing ग्रुप का कौन-सा कमांड 'एक ही ट्रांज़िशन सभी स्लाइड्स पर लागू करें' विवरण से जुड़ा है?"
+                },
+                "options": [
+                        {
+                                "en": "Preview",
+                                "hi": "Preview"
+                        },
+                        {
+                                "en": "Duration",
+                                "hi": "Duration"
+                        },
+                        {
+                                "en": "Apply to All",
+                                "hi": "Apply to All"
+                        },
+                        {
+                                "en": "Sound",
+                                "hi": "Sound"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "Which three adjectives describe how slide transitions make changing slides according to the PPT?",
+                        "hi": "PPT के अनुसार स्लाइड ट्रांज़िशन स्लाइड बदलने को किन तीन विशेषणों जैसा बनाते हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Fast, Loud, Dark",
+                                "hi": "Fast, Loud, Dark"
+                        },
+                        {
+                                "en": "Simple, Static, Plain",
+                                "hi": "Simple, Static, Plain"
+                        },
+                        {
+                                "en": "Bold, Italic, Underlined",
+                                "hi": "Bold, Italic, Underlined"
+                        },
+                        {
+                                "en": "Smooth, Attractive, and Professional",
+                                "hi": "Smooth, आकर्षक और प्रोफेशनल"
+                        }
+                ],
+                "answer": 3
+        }
+];
+
+    /* ========================================================
+       APPLICATION STATE & OPTION SHUFFLING
+       ======================================================== */
+    let examQuestions = [];
+    let currentQuestionIndex = 0;
+    let studentData = {};
+    let userAnswers = [];
+    let reviewFlags = [];
+    let visitedFlags = [];
+    let timeRemainingSeconds = CONFIG.timeLimitMinutes * 60;
+    let timerInterval = null;
+    let startTime = null;
+
+    function shuffleArray(array) {
+        const arr = array.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function prepareExamQuestions() {
+        const selected = shuffleArray(masterQuestionBank).slice(0, CONFIG.numberOfQuestions);
+
+        examQuestions = selected.map(q => {
+            const indexedOptions = q.options.map((opt, idx) => ({
+                en: opt.en,
+                hi: opt.hi,
+                isCorrect: idx === q.answer
+            }));
+            const shuffledOptions = shuffleArray(indexedOptions);
+            const newAnswerIndex = shuffledOptions.findIndex(o => o.isCorrect);
+            return {
+                question: q.question,
+                options: shuffledOptions.map(o => ({ en: o.en, hi: o.hi })),
+                answer: newAnswerIndex
+            };
+        });
+
+        userAnswers = new Array(examQuestions.length).fill(null);
+        reviewFlags = new Array(examQuestions.length).fill(false);
+        visitedFlags = new Array(examQuestions.length).fill(false);
+    }
+
+    /* ========================================================
+       DOM REFERENCES & EVENT LISTENERS
+       ======================================================== */
+    const loginScreen = document.getElementById('login-screen');
+    const instructionScreen = document.getElementById('instruction-screen');
+    const examScreen = document.getElementById('exam-screen');
+    const resultScreen = document.getElementById('result-screen');
+    const headerInfo = document.getElementById('header-info');
+
+    document.getElementById('inst-total-q').textContent = CONFIG.numberOfQuestions;
+    document.getElementById('inst-time-limit').textContent = CONFIG.timeLimitMinutes;
+    document.getElementById('timer-display').textContent = `${String(CONFIG.timeLimitMinutes).padStart(2, '0')}:00`;
+
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        studentData = {
+            name: document.getElementById('student-name').value.trim(),
+            course: document.getElementById('student-course').value,
+            email: document.getElementById('student-email').value
+        };
+        loginScreen.classList.add('hidden');
+        instructionScreen.classList.remove('hidden');
+    });
+
+    document.getElementById('begin-test-btn').addEventListener('click', function() {
+        prepareExamQuestions();
+        currentQuestionIndex = 0;
+        visitedFlags[0] = true;
+
+        document.getElementById('hdr-student').textContent = `Student: ${studentData.name}`;
+        document.getElementById('hdr-course').textContent = `Course: ${studentData.course}`;
+        headerInfo.classList.remove('hidden');
+
+        instructionScreen.classList.add('hidden');
+        examScreen.classList.remove('hidden');
+
+        startTime = Date.now();
+        startTimer();
+        renderQuestion();
+        renderPalette();
+    });
+
+    function startTimer() {
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+            timeRemainingSeconds--;
+            updateTimerDisplay();
+            if (timeRemainingSeconds <= 0) {
+                clearInterval(timerInterval);
+                submitExam(true);
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        const mins = Math.floor(timeRemainingSeconds / 60);
+        const secs = timeRemainingSeconds % 60;
+        document.getElementById('timer-display').textContent =
+            `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function renderQuestion() {
+        const q = examQuestions[currentQuestionIndex];
+        document.getElementById('q-counter').textContent = `Question ${currentQuestionIndex + 1} of ${examQuestions.length}`;
+        document.getElementById('q-en').textContent = q.question.en;
+        document.getElementById('q-hi').textContent = q.question.hi;
+
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+
+        q.options.forEach((opt, idx) => {
+            const label = document.createElement('label');
+            label.className = 'option-item';
+            const checked = userAnswers[currentQuestionIndex] === idx ? 'checked' : '';
+            label.innerHTML = `
+                <input type="radio" name="q-option" value="${idx}" ${checked}>
+                <div class="option-text">
+                    <div>${String.fromCharCode(65 + idx)}. ${opt.en}</div>
+                    <div class="hi-opt">${opt.hi}</div>
+                </div>
+            `;
+            label.querySelector('input').addEventListener('change', () => {
+                userAnswers[currentQuestionIndex] = idx;
+                renderPalette();
+            });
+            container.appendChild(label);
+        });
+
+        document.getElementById('prev-btn').disabled = currentQuestionIndex === 0;
+        document.getElementById('next-btn').disabled = currentQuestionIndex === examQuestions.length - 1;
+    }
+
+    function renderPalette() {
+        const grid = document.getElementById('palette-grid');
+        grid.innerHTML = '';
+
+        examQuestions.forEach((_, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'palette-btn';
+            btn.textContent = idx + 1;
+
+            if (reviewFlags[idx]) {
+                btn.classList.add('review');
+            } else if (userAnswers[idx] !== null) {
+                btn.classList.add('attempted');
+            } else if (visitedFlags[idx]) {
+                btn.classList.add('unattempted');
+            }
+
+            if (idx === currentQuestionIndex) {
+                btn.classList.add('current');
+            }
+
+            btn.addEventListener('click', () => {
+                currentQuestionIndex = idx;
+                visitedFlags[idx] = true;
+                renderQuestion();
+                renderPalette();
+            });
+            grid.appendChild(btn);
+        });
+    }
+
+    document.getElementById('prev-btn').addEventListener('click', () => {
+        if (currentQuestionIndex > 0) {
+            currentQuestionIndex--;
+            visitedFlags[currentQuestionIndex] = true;
+            renderQuestion();
+            renderPalette();
+        }
+    });
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+        if (currentQuestionIndex < examQuestions.length - 1) {
+            currentQuestionIndex++;
+            visitedFlags[currentQuestionIndex] = true;
+            renderQuestion();
+            renderPalette();
+        }
+    });
+
+    document.getElementById('clear-btn').addEventListener('click', () => {
+        userAnswers[currentQuestionIndex] = null;
+        renderQuestion();
+        renderPalette();
+    });
+
+    document.getElementById('review-btn').addEventListener('click', () => {
+        reviewFlags[currentQuestionIndex] = !reviewFlags[currentQuestionIndex];
+        renderPalette();
+    });
+
+    document.getElementById('submit-test-btn').addEventListener('click', () => {
+        if (confirm("Are you sure you want to submit the test?")) {
+            clearInterval(timerInterval);
+            submitExam(false);
+        }
+    });
+
+    function submitExam(autoSubmitted) {
+        const total = examQuestions.length;
+        let attempted = 0;
+        let correct = 0;
+        let incorrect = 0;
+
+        examQuestions.forEach((q, idx) => {
+            if (userAnswers[idx] !== null) {
+                attempted++;
+                if (userAnswers[idx] === q.answer) {
+                    correct++;
+                } else {
+                    incorrect++;
+                }
+            }
+        });
+
+        const unattempted = total - attempted;
+        const marks = correct;
+        const percentage = ((marks / total) * 100).toFixed(2);
+
+        const elapsedSec = Math.max(0, Math.floor((Date.now() - startTime) / 1000));
+        const timeTakenStr = `${String(Math.floor(elapsedSec / 60)).padStart(2, '0')}:${String(elapsedSec % 60).padStart(2, '0')}`;
+
+        examScreen.classList.add('hidden');
+        resultScreen.classList.remove('hidden');
+
+        document.getElementById('res-student-info').textContent =
+            `${studentData.name} | ${studentData.course} | ${studentData.email}${autoSubmitted ? ' (Auto-Submitted)' : ''}`;
+        document.getElementById('res-total').textContent = total;
+        document.getElementById('res-attempted').textContent = attempted;
+        document.getElementById('res-unattempted').textContent = unattempted;
+        document.getElementById('res-correct').textContent = correct;
+        document.getElementById('res-incorrect').textContent = incorrect;
+        document.getElementById('res-marks').textContent = marks;
+        document.getElementById('res-percentage').textContent = `${percentage}%`;
+        document.getElementById('res-time').textContent = timeTakenStr;
+
+        const badge = document.getElementById('performance-badge');
+        if (percentage >= 80) {
+            badge.textContent = "Excellent Performance!";
+            badge.style.background = "#d1fae5";
+            badge.style.color = "#065f46";
+        } else if (percentage >= 50) {
+            badge.textContent = "Good Performance!";
+            badge.style.background = "#dbeafe";
+            badge.style.color = "#1e40af";
+        } else {
+            badge.textContent = "Needs Improvement";
+            badge.style.background = "#fee2e2";
+            badge.style.color = "#991b1b";
+        }
+
+        sendResultEmail({
+            student_name: studentData.name,
+            student_course: studentData.course,
+            student_email: studentData.email,
+            admin_email: CONFIG.adminEmail,
+            institute_name: CONFIG.instituteName,
+            total_questions: total,
+            attempted: attempted,
+            unattempted: unattempted,
+            correct: correct,
+            incorrect: incorrect,
+            marks_obtained: marks,
+            percentage: `${percentage}%`,
+            time_taken: timeTakenStr
+        });
+    }
+
+    function sendResultEmail(payload) {
+        const banner = document.getElementById('email-status-banner');
+        if (!CONFIG.emailjsPublicKey || CONFIG.emailjsPublicKey === "YOUR_PUBLIC_KEY") {
+            banner.innerHTML = `<div class="error-banner">EmailJS not configured. Result saved locally only.</div>`;
+            return;
+        }
+        emailjs.send(CONFIG.emailjsServiceId, CONFIG.emailjsTemplateId, payload)
+            .then(() => {
+                banner.innerHTML = `<div style="background:#d1fae5;color:#065f46;padding:10px;border-radius:6px;margin-bottom:15px;font-size:0.9rem;">Result sent via EmailJS to ${studentData.email} and ${CONFIG.adminEmail}.</div>`;
+            })
+            .catch(() => {
+                banner.innerHTML = `<div class="error-banner">Could not send result email automatically. Please note your score above.</div>`;
+            });
+    }
+</script>
+
+</body>
+</html>
