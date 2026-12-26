@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competition Wala Computer Classes - Online Examination (Home Tab)</title>
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #8b5cf6;
+            --neutral: #e5e7eb;
+            --bg-color: #f8fafc;
+            --text-color: #1f2937;
+            --card-bg: #ffffff;
+            --border-color: #d1d5db;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 1100px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            max-height: 92vh;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        header h1 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .header-info {
+            font-size: 0.9rem;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .timer-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .screen {
+            padding: 25px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .login-card {
+            max-width: 450px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .login-card h2 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .btn {
+            background: var(--primary-light);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background 0.2s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+        }
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+
+        .instructions-box {
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        .instructions-box ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        .instructions-box li {
+            margin-bottom: 8px;
+        }
+
+        .exam-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+            height: 100%;
+            min-height: 450px;
+        }
+
+        @media (max-width: 768px) {
+            .exam-layout {
+                grid-template-columns: 1fr;
+            }
+            .palette-sidebar {
+                order: -1;
+            }
+        }
+
+        .question-area {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .q-number {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .q-text-en {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .q-text-hi {
+            font-size: 1rem;
+            color: #4b5563;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-item:hover {
+            background: #f1f5f9;
+            border-color: var(--primary-light);
+        }
+
+        .option-item input {
+            margin-top: 3px;
+        }
+
+        .option-text div {
+            font-size: 0.95rem;
+        }
+        .option-text .hi-opt {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-top: 2px;
+        }
+
+        .exam-controls {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+
+        .exam-controls-left, .exam-controls-right {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .palette-sidebar {
+            background: #fdfdfd;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .palette-legend {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 0.8rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .dot-green { background: var(--success); }
+        .dot-red { background: var(--danger); }
+        .dot-purple { background: var(--warning); }
+        .dot-neutral { background: var(--border-color); }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            max-height: 220px;
+            overflow-y: auto;
+            padding: 4px;
+        }
+
+        .palette-btn {
+            aspect-ratio: 1;
+            border: 1px solid var(--border-color);
+            background: #fff;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .palette-btn.attempted { background: var(--success); color: white; border-color: var(--success); }
+        .palette-btn.unattempted { background: var(--danger); color: white; border-color: var(--danger); }
+        .palette-btn.review { background: var(--warning); color: white; border-color: var(--warning); }
+        .palette-btn.current { border: 2px solid var(--primary); box-shadow: 0 0 5px rgba(59, 130, 246, 0.5); }
+
+        .result-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .result-header h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .performance-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+            font-size: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .error-banner {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <h1 id="institute-title">Competition Wala Computer Classes</h1>
+        <div class="header-info hidden" id="header-info">
+            <span id="hdr-student"></span>
+            <span id="hdr-course"></span>
+            <div class="timer-badge" id="timer-display">40:00</div>
+        </div>
+    </header>
+
+    <!-- 1. STUDENT LOGIN SCREEN -->
+    <div id="login-screen" class="screen">
+        <div class="login-card">
+            <h2>Online Test Portal</h2>
+            <p style="text-align:center; color:#4b5563; margin-bottom:16px; font-size:0.95rem;"><strong>Series 02:</strong> Home Tab</p>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="student-name">Student Name *</label>
+                    <input type="text" id="student-name" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="student-course">Course *</label>
+                    <select id="student-course" required>
+                        <option value="">Select Course</option>
+                        <option value="DCA">DCA</option>
+                        <option value="ADCA">ADCA</option>
+                        <option value="DCTT">DCTT</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="student-email">Email Address *</label>
+                    <select id="student-email" required>
+                        <option value="">Select Demo Email</option>
+                        <option value="student1.adca@gmail.com">student1.adca@gmail.com</option>
+                        <option value="learner.competitionwala@gmail.com">learner.competitionwala@gmail.com</option>
+                        <option value="aspirant.shashisir@gmail.com">aspirant.shashisir@gmail.com</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Start Test</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. INSTRUCTIONS SCREEN -->
+    <div id="instruction-screen" class="screen hidden">
+        <div style="max-width: 700px; margin: 0 auto;">
+            <h2 style="color: var(--primary); margin-bottom: 15px;">Exam Instructions & Guidelines</h2>
+            <div class="instructions-box">
+                <ul>
+                    <li><strong>Total Questions:</strong> <span id="inst-total-q">40</span> MCQs strictly from <strong>Home Tab</strong> (POWERPOINT ABHI+SAURAV.pptx).</li>
+                    <li><strong>Time Limit:</strong> <span id="inst-time-limit">40</span> Minutes. Test auto-submits when time expires.</li>
+                    <li><strong>Correct Answer:</strong> +1 Mark for every correct answer.</li>
+                    <li><strong>Negative Marking:</strong> No</li>
+                    <li><strong>Navigation:</strong> Only one question is displayed at a time. Use Previous, Next, or the Question Palette to move around.</li>
+                    <li><strong>Question Palette States:</strong>
+                        <ul style="margin-top: 5px;">
+                            <li><span class="dot dot-green" style="display:inline-block;"></span> Green = Attempted</li>
+                            <li><span class="dot dot-red" style="display:inline-block;"></span> Red = Not Attempted</li>
+                            <li><span class="dot dot-purple" style="display:inline-block;"></span> Purple = Marked for Review</li>
+                            <li><span class="dot dot-neutral" style="display:inline-block;"></span> Neutral = Not Visited</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <button id="begin-test-btn" class="btn">Proceed to Test</button>
+        </div>
+    </div>
+
+    <!-- 3. EXAMINATION SCREEN -->
+    <div id="exam-screen" class="screen hidden">
+        <div class="exam-layout">
+            <div class="question-area">
+                <div>
+                    <div class="q-number" id="q-counter">Question 1 of 40</div>
+                    <div class="q-text-en" id="q-en">Loading question...</div>
+                    <div class="q-text-hi" id="q-hi">प्रश्न लोड हो रहा है...</div>
+
+                    <div class="options-list" id="options-container">
+                        <!-- Options injected dynamically -->
+                    </div>
+                </div>
+
+                <div class="exam-controls">
+                    <div class="exam-controls-left">
+                        <button class="btn btn-secondary" id="prev-btn">Previous</button>
+                        <button class="btn btn-secondary" id="next-btn">Next</button>
+                    </div>
+                    <div class="exam-controls-right">
+                        <button class="btn btn-secondary" id="clear-btn" style="background: #eab308;">Clear Response</button>
+                        <button class="btn btn-secondary" id="review-btn" style="background: var(--warning);">Mark for Review</button>
+                        <button class="btn" id="submit-test-btn" style="background: var(--success);">Submit Test</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="palette-sidebar">
+                <h3>Question Palette</h3>
+                <div class="palette-legend">
+                    <div class="legend-item"><span class="dot dot-green"></span> Attempted</div>
+                    <div class="legend-item"><span class="dot dot-red"></span> Not Attempted</div>
+                    <div class="legend-item"><span class="dot dot-purple"></span> Review</div>
+                    <div class="legend-item"><span class="dot dot-neutral"></span> Not Visited</div>
+                </div>
+                <div class="palette-grid" id="palette-grid">
+                    <!-- Palette buttons injected dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. RESULT SCREEN -->
+    <div id="result-screen" class="screen hidden">
+        <div class="result-card">
+            <div class="result-header">
+                <h2>ONLINE TEST RESULT</h2>
+                <p id="res-student-info" style="color: #4b5563; margin-top: 4px;"></p>
+                <div id="performance-badge" class="performance-badge">Good Performance!</div>
+            </div>
+
+            <div id="email-status-banner"></div>
+
+            <div class="stats-grid">
+                <div class="stat-item"><span>Total Questions:</span> <strong id="res-total">0</strong></div>
+                <div class="stat-item"><span>Attempted:</span> <strong id="res-attempted">0</strong></div>
+                <div class="stat-item"><span>Unattempted:</span> <strong id="res-unattempted">0</strong></div>
+                <div class="stat-item"><span>Correct Answers:</span> <strong id="res-correct" style="color:var(--success)">0</strong></div>
+                <div class="stat-item"><span>Incorrect Answers:</span> <strong id="res-incorrect" style="color:var(--danger)">0</strong></div>
+                <div class="stat-item"><span>Marks Obtained:</span> <strong id="res-marks">0</strong></div>
+                <div class="stat-item"><span>Percentage:</span> <strong id="res-percentage">0%</strong></div>
+                <div class="stat-item"><span>Time Taken:</span> <strong id="res-time">00:00</strong></div>
+            </div>
+
+            <button class="btn" onclick="location.reload()">Finish & Exit</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    /* ========================================================
+       ADMIN & SYSTEM CONFIGURATION
+       ======================================================== */
+    const CONFIG = {
+        instituteName: "Competition Wala Computer Classes",
+        examTitle: "Home Tab",
+        numberOfQuestions: 40,
+        timeLimitMinutes: 40,
+        adminEmail: "competitionwalaadmin@gmail.com",
+        emailjsServiceId: "service_d15114h",
+        emailjsTemplateId: "template_2yx0cwh",
+        emailjsPublicKey: "-7EDKicno-1aJnWPA"
+    };
+
+    try {
+        emailjs.init(CONFIG.emailjsPublicKey);
+    } catch (e) {
+        console.warn("EmailJS initialization skipped or failed.", e);
+    }
+
+    /* ========================================================
+       QUESTION BANK: 40 MCQs strictly from
+       Home Tab (POWERPOINT ABHI+SAURAV.pptx)
+       ======================================================== */
+    const masterQuestionBank = [
+        {
+                "question": {
+                        "en": "Where is the Home Tab located on the MS PowerPoint Ribbon?",
+                        "hi": "MS PowerPoint रिबन पर Home Tab कहाँ स्थित होता है?"
+                },
+                "options": [
+                        {
+                                "en": "Right after the File Tab",
+                                "hi": "File Tab के ठीक बाद"
+                        },
+                        {
+                                "en": "Right after the Insert Tab",
+                                "hi": "Insert Tab के ठीक बाद"
+                        },
+                        {
+                                "en": "At the very end of the Ribbon",
+                                "hi": "रिबन के सबसे अंत में"
+                        },
+                        {
+                                "en": "Inside the View Tab",
+                                "hi": "View Tab के अंदर"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "How many command groups are shown on the Home Tab structure in the PPT?",
+                        "hi": "PPT में Home Tab की संरचना में कितने कमांड ग्रुप दिखाए गए हैं?"
+                },
+                "options": [
+                        {
+                                "en": "4 Groups",
+                                "hi": "4 ग्रुप"
+                        },
+                        {
+                                "en": "6 Groups",
+                                "hi": "6 ग्रुप"
+                        },
+                        {
+                                "en": "8 Groups",
+                                "hi": "8 ग्रुप"
+                        },
+                        {
+                                "en": "5 Groups",
+                                "hi": "5 ग्रुप"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "Which keyboard shortcut is used to insert a new slide in PowerPoint?",
+                        "hi": "PowerPoint में नई स्लाइड जोड़ने के लिए किस शॉर्टकट का उपयोग किया जाता है?"
+                },
+                "options": [
+                        {
+                                "en": "Ctrl + N",
+                                "hi": "Ctrl + N"
+                        },
+                        {
+                                "en": "Ctrl + D",
+                                "hi": "Ctrl + D"
+                        },
+                        {
+                                "en": "Ctrl + M",
+                                "hi": "Ctrl + M"
+                        },
+                        {
+                                "en": "Ctrl + Shift + M",
+                                "hi": "Ctrl + Shift + M"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "Which keyboard shortcut is used to copy selected text or objects?",
+                        "hi": "चयनित टेक्स्ट या ऑब्जेक्ट को कॉपी करने के लिए किस शॉर्टकट का उपयोग होता है?"
+                },
+                "options": [
+                        {
+                                "en": "Ctrl + X",
+                                "hi": "Ctrl + X"
+                        },
+                        {
+                                "en": "Ctrl + V",
+                                "hi": "Ctrl + V"
+                        },
+                        {
+                                "en": "Ctrl + Z",
+                                "hi": "Ctrl + Z"
+                        },
+                        {
+                                "en": "Ctrl + C",
+                                "hi": "Ctrl + C"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "Which keyboard shortcut is used to cut selected text or objects?",
+                        "hi": "चयनित टेक्स्ट या ऑब्जेक्ट को कट करने के लिए किस शॉर्टकट का उपयोग होता है?"
+                },
+                "options": [
+                        {
+                                "en": "Ctrl + X",
+                                "hi": "Ctrl + X"
+                        },
+                        {
+                                "en": "Ctrl + C",
+                                "hi": "Ctrl + C"
+                        },
+                        {
+                                "en": "Ctrl + V",
+                                "hi": "Ctrl + V"
+                        },
+                        {
+                                "en": "Ctrl + D",
+                                "hi": "Ctrl + D"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "Which keyboard shortcut is used to paste cut or copied content?",
+                        "hi": "कट या कॉपी किए गए कंटेंट को पेस्ट करने के लिए किस शॉर्टकट का उपयोग होता है?"
+                },
+                "options": [
+                        {
+                                "en": "Ctrl + P",
+                                "hi": "Ctrl + P"
+                        },
+                        {
+                                "en": "Ctrl + V",
+                                "hi": "Ctrl + V"
+                        },
+                        {
+                                "en": "Ctrl + X",
+                                "hi": "Ctrl + X"
+                        },
+                        {
+                                "en": "Ctrl + C",
+                                "hi": "Ctrl + C"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "Which keyboard shortcut is used to make selected text Bold?",
+                        "hi": "चयनित टेक्स्ट को Bold करने के लिए किस शॉर्टकट का उपयोग किया जाता है?"
+                },
+                "options": [
+                        {
+                                "en": "Ctrl + I",
+                                "hi": "Ctrl + I"
+                        },
+                        {
+                                "en": "Ctrl + U",
+                                "hi": "Ctrl + U"
+                        },
+                        {
+                                "en": "Ctrl + B",
+                                "hi": "Ctrl + B"
+                        },
+                        {
+                                "en": "Ctrl + T",
+                                "hi": "Ctrl + T"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "Which keyboard shortcut is used to duplicate a selected slide or object?",
+                        "hi": "चयनित स्लाइड या ऑब्जेक्ट को डुप्लिकेट करने के लिए किस शॉर्टकट का उपयोग होता है?"
+                },
+                "options": [
+                        {
+                                "en": "Ctrl + M",
+                                "hi": "Ctrl + M"
+                        },
+                        {
+                                "en": "Ctrl + C",
+                                "hi": "Ctrl + C"
+                        },
+                        {
+                                "en": "Ctrl + G",
+                                "hi": "Ctrl + G"
+                        },
+                        {
+                                "en": "Ctrl + D",
+                                "hi": "Ctrl + D"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "Which shortcut is used to find text in a presentation?",
+                        "hi": "प्रेजेंटेशन में टेक्स्ट खोजने (Find) के लिए किस शॉर्टकट का उपयोग होता है?"
+                },
+                "options": [
+                        {
+                                "en": "Ctrl + F",
+                                "hi": "Ctrl + F"
+                        },
+                        {
+                                "en": "Ctrl + H",
+                                "hi": "Ctrl + H"
+                        },
+                        {
+                                "en": "Ctrl + A",
+                                "hi": "Ctrl + A"
+                        },
+                        {
+                                "en": "Ctrl + G",
+                                "hi": "Ctrl + G"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "Which shortcut is used for Find and Replace in PowerPoint?",
+                        "hi": "PowerPoint में Find and Replace के लिए किस शॉर्टकट का उपयोग किया जाता है?"
+                },
+                "options": [
+                        {
+                                "en": "Ctrl + F",
+                                "hi": "Ctrl + F"
+                        },
+                        {
+                                "en": "Ctrl + H",
+                                "hi": "Ctrl + H"
+                        },
+                        {
+                                "en": "Ctrl + R",
+                                "hi": "Ctrl + R"
+                        },
+                        {
+                                "en": "Ctrl + Z",
+                                "hi": "Ctrl + Z"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "Which are the 6 command groups of the Home Tab in exact order?",
+                        "hi": "Home Tab के 6 कमांड ग्रुप सही क्रम में कौन-से हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Slides, Clipboard, Font, Paragraph, Editing, Drawing",
+                                "hi": "Slides, Clipboard, Font, Paragraph, Editing, Drawing"
+                        },
+                        {
+                                "en": "Clipboard, Font, Slides, Paragraph, Drawing, Editing",
+                                "hi": "Clipboard, Font, Slides, Paragraph, Drawing, Editing"
+                        },
+                        {
+                                "en": "Clipboard, Slides, Font, Paragraph, Drawing, Editing",
+                                "hi": "Clipboard, Slides, Font, Paragraph, Drawing, Editing"
+                        },
+                        {
+                                "en": "Clipboard, Slides, Paragraph, Font, Drawing, Editing",
+                                "hi": "Clipboard, Slides, Paragraph, Font, Drawing, Editing"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "What happens when you double-click the Format Painter icon?",
+                        "hi": "Format Painter आइकन पर डबल-क्लिक करने पर क्या होता है?"
+                },
+                "options": [
+                        {
+                                "en": "It clears all formatting",
+                                "hi": "यह सभी फ़ॉर्मेटिंग हटा देता है"
+                        },
+                        {
+                                "en": "It opens the Font dialog box",
+                                "hi": "यह Font डायलॉग बॉक्स खोलता है"
+                        },
+                        {
+                                "en": "It copies only text content",
+                                "hi": "यह केवल टेक्स्ट कंटेंट कॉपी करता है"
+                        },
+                        {
+                                "en": "It allows multiple use of the copied formatting",
+                                "hi": "यह कॉपी की गई फ़ॉर्मेटिंग का बार-बार (Multiple) उपयोग करने देता है"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "Which group contains New Slide, Layout, Reset, and Section commands?",
+                        "hi": "New Slide, Layout, Reset और Section कमांड किस ग्रुप में होते हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Slides",
+                                "hi": "Slides"
+                        },
+                        {
+                                "en": "Clipboard",
+                                "hi": "Clipboard"
+                        },
+                        {
+                                "en": "Paragraph",
+                                "hi": "Paragraph"
+                        },
+                        {
+                                "en": "Editing",
+                                "hi": "Editing"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "In which version of PowerPoint was the 'Section' command introduced according to the PPT?",
+                        "hi": "PPT के अनुसार 'Section' कमांड PowerPoint के किस संस्करण में पेश किया गया था?"
+                },
+                "options": [
+                        {
+                                "en": "PowerPoint 2007+",
+                                "hi": "PowerPoint 2007+"
+                        },
+                        {
+                                "en": "PowerPoint 2010+",
+                                "hi": "PowerPoint 2010+"
+                        },
+                        {
+                                "en": "PowerPoint 2019/365 only",
+                                "hi": "केवल PowerPoint 2019/365"
+                        },
+                        {
+                                "en": "PowerPoint 97–2003",
+                                "hi": "PowerPoint 97–2003"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "How many built-in Slide Layouts are available in the Office Theme gallery on the Home Tab?",
+                        "hi": "Home Tab पर Office Theme गैलरी में कितने बिल्ट-इन स्लाइड लेआउट उपलब्ध हैं?"
+                },
+                "options": [
+                        {
+                                "en": "6",
+                                "hi": "6"
+                        },
+                        {
+                                "en": "7",
+                                "hi": "7"
+                        },
+                        {
+                                "en": "9",
+                                "hi": "9"
+                        },
+                        {
+                                "en": "12",
+                                "hi": "12"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "Which shortcut opens the Font Dialog Box in MS PowerPoint?",
+                        "hi": "MS PowerPoint में Font डायलॉग बॉक्स खोलने के लिए किस शॉर्टकट का उपयोग होता है?"
+                },
+                "options": [
+                        {
+                                "en": "Ctrl + D",
+                                "hi": "Ctrl + D"
+                        },
+                        {
+                                "en": "Ctrl + F",
+                                "hi": "Ctrl + F"
+                        },
+                        {
+                                "en": "Ctrl + Shift + P",
+                                "hi": "Ctrl + Shift + P"
+                        },
+                        {
+                                "en": "Ctrl + T",
+                                "hi": "Ctrl + T"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "Which command removes all font styles and returns text back to normal?",
+                        "hi": "कौन-सा कमांड सभी फ़ॉन्ट स्टाइल हटाकर टेक्स्ट को सामान्य बनाता है?"
+                },
+                "options": [
+                        {
+                                "en": "Clear All Formatting",
+                                "hi": "Clear All Formatting"
+                        },
+                        {
+                                "en": "Reset",
+                                "hi": "Reset"
+                        },
+                        {
+                                "en": "Format Painter",
+                                "hi": "Format Painter"
+                        },
+                        {
+                                "en": "Change Case",
+                                "hi": "Change Case"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "Which version note applies to 'Text Highlight Color' in the Font group?",
+                        "hi": "Font ग्रुप में 'Text Highlight Color' पर कौन-सा संस्करण नोट लागू होता है?"
+                },
+                "options": [
+                        {
+                                "en": "2010+ only",
+                                "hi": "केवल 2010+"
+                        },
+                        {
+                                "en": "2019/365 only",
+                                "hi": "केवल 2019/365"
+                        },
+                        {
+                                "en": "2007+ only",
+                                "hi": "केवल 2007+"
+                        },
+                        {
+                                "en": "97–2003 only",
+                                "hi": "केवल 97–2003"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "Which icon represents 'Character Spacing' in the Font group?",
+                        "hi": "Font ग्रुप में 'Character Spacing' को कौन-सा आइकन दर्शाता है?"
+                },
+                "options": [
+                        {
+                                "en": "Aa",
+                                "hi": "Aa"
+                        },
+                        {
+                                "en": "S",
+                                "hi": "S"
+                        },
+                        {
+                                "en": "AV",
+                                "hi": "AV"
+                        },
+                        {
+                                "en": "A^",
+                                "hi": "A^"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "Which pair of shortcuts is used to Undo and Redo actions in PowerPoint?",
+                        "hi": "PowerPoint में Undo और Redo करने के लिए शॉर्टकट की कौन-सी जोड़ी सही है?"
+                },
+                "options": [
+                        {
+                                "en": "Ctrl + Y / Ctrl + Z",
+                                "hi": "Ctrl + Y / Ctrl + Z"
+                        },
+                        {
+                                "en": "Ctrl + X / Ctrl + Y",
+                                "hi": "Ctrl + X / Ctrl + Y"
+                        },
+                        {
+                                "en": "Ctrl + Z / Ctrl + R",
+                                "hi": "Ctrl + Z / Ctrl + R"
+                        },
+                        {
+                                "en": "Ctrl + Z / Ctrl + Y",
+                                "hi": "Ctrl + Z / Ctrl + Y"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "Which keys are used to Increase and Decrease List Level in Bullets & Numbering?",
+                        "hi": "Bullets और Numbering में List Level बढ़ाने और घटाने के लिए किन कुंजियों का उपयोग होता है?"
+                },
+                "options": [
+                        {
+                                "en": "Tab / Shift + Tab",
+                                "hi": "Tab / Shift + Tab"
+                        },
+                        {
+                                "en": "Ctrl + M / Ctrl + D",
+                                "hi": "Ctrl + M / Ctrl + D"
+                        },
+                        {
+                                "en": "Enter / Backspace",
+                                "hi": "Enter / Backspace"
+                        },
+                        {
+                                "en": "Home / End",
+                                "hi": "Home / End"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "Which Line Spacing values are given as examples in the Paragraph group slide?",
+                        "hi": "Paragraph ग्रुप स्लाइड में Line Spacing के उदाहरण के रूप में कौन-से मान दिए गए हैं?"
+                },
+                "options": [
+                        {
+                                "en": "1.0, 1.15, 2.5",
+                                "hi": "1.0, 1.15, 2.5"
+                        },
+                        {
+                                "en": "1.0, 1.5, 2.0",
+                                "hi": "1.0, 1.5, 2.0"
+                        },
+                        {
+                                "en": "0.5, 1.0, 3.0",
+                                "hi": "0.5, 1.0, 3.0"
+                        },
+                        {
+                                "en": "1.2, 1.8, 2.4",
+                                "hi": "1.2, 1.8, 2.4"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "What are the options available under 'Align Text' in the Paragraph group?",
+                        "hi": "Paragraph ग्रुप में 'Align Text' के अंतर्गत कौन-से विकल्प उपलब्ध होते हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Left, Center, Right",
+                                "hi": "Left, Center, Right"
+                        },
+                        {
+                                "en": "Rotate 90°, Rotate 270°",
+                                "hi": "Rotate 90°, Rotate 270°"
+                        },
+                        {
+                                "en": "Top, Middle, Bottom",
+                                "hi": "Top, Middle, Bottom"
+                        },
+                        {
+                                "en": "Justify, Distributed",
+                                "hi": "Justify, Distributed"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "What is the keyboard shortcut to Group selected shapes/objects?",
+                        "hi": "चयनित शेप्स/ऑब्जेक्ट्स को Group करने के लिए कीबोर्ड शॉर्टकट क्या है?"
+                },
+                "options": [
+                        {
+                                "en": "Ctrl + A",
+                                "hi": "Ctrl + A"
+                        },
+                        {
+                                "en": "Ctrl + D",
+                                "hi": "Ctrl + D"
+                        },
+                        {
+                                "en": "Ctrl + M",
+                                "hi": "Ctrl + M"
+                        },
+                        {
+                                "en": "Ctrl + G",
+                                "hi": "Ctrl + G"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "Which group contains Find, Replace, and Select commands?",
+                        "hi": "Find, Replace और Select कमांड किस ग्रुप में स्थित होते हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Editing",
+                                "hi": "Editing"
+                        },
+                        {
+                                "en": "Drawing",
+                                "hi": "Drawing"
+                        },
+                        {
+                                "en": "Clipboard",
+                                "hi": "Clipboard"
+                        },
+                        {
+                                "en": "Font",
+                                "hi": "Font"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "Which of the following is NOT one of the five Change Case (Aa) options listed in the Home Tab?",
+                        "hi": "निम्नलिखित में से कौन-सा Home Tab में सूचीबद्ध Change Case (Aa) के पाँच विकल्पों में से नहीं है?"
+                },
+                "options": [
+                        {
+                                "en": "Sentence case",
+                                "hi": "Sentence case"
+                        },
+                        {
+                                "en": "Small Caps",
+                                "hi": "Small Caps"
+                        },
+                        {
+                                "en": "Capitalize Each Word",
+                                "hi": "Capitalize Each Word"
+                        },
+                        {
+                                "en": "tOGGLE cASE",
+                                "hi": "tOGGLE cASE"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "Which shortcut difference distinguishes 'New Slide' from 'Duplicate Selected Slide/Object'?",
+                        "hi": "'New Slide' और 'Duplicate Selected Slide/Object' के शॉर्टकट में क्या अंतर है?"
+                },
+                "options": [
+                        {
+                                "en": "New Slide: Ctrl + N | Duplicate: Ctrl + D",
+                                "hi": "New Slide: Ctrl + N | Duplicate: Ctrl + D"
+                        },
+                        {
+                                "en": "New Slide: Ctrl + D | Duplicate: Ctrl + M",
+                                "hi": "New Slide: Ctrl + D | Duplicate: Ctrl + M"
+                        },
+                        {
+                                "en": "New Slide: Ctrl + M | Duplicate: Ctrl + D",
+                                "hi": "New Slide: Ctrl + M | Duplicate: Ctrl + D"
+                        },
+                        {
+                                "en": "New Slide: Ctrl + M | Duplicate: Ctrl + C",
+                                "hi": "New Slide: Ctrl + M | Duplicate: Ctrl + C"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "In which PowerPoint version was 'Convert to SmartArt' added inside the Paragraph group?",
+                        "hi": "Paragraph ग्रुप के अंदर 'Convert to SmartArt' किस PowerPoint संस्करण में जोड़ा गया था?"
+                },
+                "options": [
+                        {
+                                "en": "2003+",
+                                "hi": "2003+"
+                        },
+                        {
+                                "en": "2007+",
+                                "hi": "2007+"
+                        },
+                        {
+                                "en": "2019/365 only",
+                                "hi": "केवल 2019/365"
+                        },
+                        {
+                                "en": "2010+",
+                                "hi": "2010+"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "Which commands belong specifically to the 'Arrange' menu inside the Drawing group?",
+                        "hi": "Drawing ग्रुप के अंदर 'Arrange' मेनू में विशेष रूप से कौन-से कमांड आते हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Bring Forward, Send Backward, Selection Pane",
+                                "hi": "Bring Forward, Send Backward, Selection Pane"
+                        },
+                        {
+                                "en": "Cut, Copy, Format Painter",
+                                "hi": "Cut, Copy, Format Painter"
+                        },
+                        {
+                                "en": "Text Direction, Align Text, Convert to SmartArt",
+                                "hi": "Text Direction, Align Text, Convert to SmartArt"
+                        },
+                        {
+                                "en": "Find, Replace, Select",
+                                "hi": "Find, Replace, Select"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "What is the exact sequence shown in the Practical Flowchart Example on the Shapes slide?",
+                        "hi": "Shapes स्लाइड पर Practical Flowchart Example में दिखाया गया सही क्रम क्या है?"
+                },
+                "options": [
+                        {
+                                "en": "Start → Create Slide → Save Slide → End",
+                                "hi": "Start → Create Slide → Save Slide → End"
+                        },
+                        {
+                                "en": "Start → Open PowerPoint → Create & Save Slide → End",
+                                "hi": "Start → Open PowerPoint → Create & Save Slide → End"
+                        },
+                        {
+                                "en": "Open PowerPoint → Start → Edit Slide → End",
+                                "hi": "Open PowerPoint → Start → Edit Slide → End"
+                        },
+                        {
+                                "en": "Start → Insert Shape → Format → End",
+                                "hi": "Start → Insert Shape → Format → End"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "Which rotation angles are mentioned under 'Text Direction' in the Paragraph group?",
+                        "hi": "Paragraph ग्रुप में 'Text Direction' के अंतर्गत किन रोटेशन कोणों का उल्लेख है?"
+                },
+                "options": [
+                        {
+                                "en": "Rotate 45° / 180°",
+                                "hi": "Rotate 45° / 180°"
+                        },
+                        {
+                                "en": "Rotate 30° / 60°",
+                                "hi": "Rotate 30° / 60°"
+                        },
+                        {
+                                "en": "Rotate 90° / 270°",
+                                "hi": "Rotate 90° / 270°"
+                        },
+                        {
+                                "en": "Rotate 180° / 360°",
+                                "hi": "Rotate 180° / 360°"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "What does 'Ctrl + A' select according to the Essential Home Tab Shortcuts slide?",
+                        "hi": "Essential Home Tab Shortcuts स्लाइड के अनुसार 'Ctrl + A' क्या सेलेक्ट करता है?"
+                },
+                "options": [
+                        {
+                                "en": "Only the current word",
+                                "hi": "केवल वर्तमान शब्द"
+                        },
+                        {
+                                "en": "Only shapes on the slide",
+                                "hi": "केवल स्लाइड पर बने शेप्स"
+                        },
+                        {
+                                "en": "Only notes pane text",
+                                "hi": "केवल नोट्स पेन टेक्स्ट"
+                        },
+                        {
+                                "en": "Select All (Text or Slides)",
+                                "hi": "Select All (टेक्स्ट या स्लाइड्स)"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "Which three commands are listed under 'Shape Fill, Outline & Effects' for shapes?",
+                        "hi": "शेप्स के लिए 'Shape Fill, Outline & Effects' के अंतर्गत कौन-सी तीन चीजें बताई गई हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Color, Border, and Shadow/Glow",
+                                "hi": "रंग, बॉर्डर और Shadow/Glow"
+                        },
+                        {
+                                "en": "Bold, Italic, and Underline",
+                                "hi": "Bold, Italic और Underline"
+                        },
+                        {
+                                "en": "Cut, Copy, and Paste",
+                                "hi": "Cut, Copy और Paste"
+                        },
+                        {
+                                "en": "Top, Middle, and Bottom",
+                                "hi": "Top, Middle और Bottom"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "Which pair of formatting effects is placed under 'Special Effects' in the Font group slide?",
+                        "hi": "Font ग्रुप स्लाइड में 'Special Effects' के अंतर्गत कौन-सी जोड़ी रखी गई है?"
+                },
+                "options": [
+                        {
+                                "en": "Bold and Italic",
+                                "hi": "Bold और Italic"
+                        },
+                        {
+                                "en": "Text Shadow (S), Strikethrough, Character Spacing (AV)",
+                                "hi": "Text Shadow (S), Strikethrough, Character Spacing (AV)"
+                        },
+                        {
+                                "en": "Font Color and Highlight",
+                                "hi": "Font Color और Highlight"
+                        },
+                        {
+                                "en": "Increase and Decrease Size",
+                                "hi": "Increase और Decrease Size"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "What are the four horizontal text alignment options listed in the Paragraph group?",
+                        "hi": "Paragraph ग्रुप में सूचीबद्ध चार क्षैतिज टेक्स्ट अलाइनमेंट विकल्प कौन-से हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Top, Middle, Bottom, Justify",
+                                "hi": "Top, Middle, Bottom, Justify"
+                        },
+                        {
+                                "en": "Left, Middle, Right, Fit",
+                                "hi": "Left, Middle, Right, Fit"
+                        },
+                        {
+                                "en": "Left, Center, Right, Justify",
+                                "hi": "Left, Center, Right, Justify"
+                        },
+                        {
+                                "en": "Indent, Outdent, Center, Split",
+                                "hi": "Indent, Outdent, Center, Split"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "Which button icons represent Increase and Decrease Font Size in the PPT?",
+                        "hi": "PPT में Font Size बढ़ाने (Increase) और घटाने (Decrease) के लिए किन आइकनों का उपयोग दिखाया गया है?"
+                },
+                "options": [
+                        {
+                                "en": "A+ / A-",
+                                "hi": "A+ / A-"
+                        },
+                        {
+                                "en": "B / I",
+                                "hi": "B / I"
+                        },
+                        {
+                                "en": "Aa / AV",
+                                "hi": "Aa / AV"
+                        },
+                        {
+                                "en": "A^ / Av",
+                                "hi": "A^ / Av"
+                        }
+                ],
+                "answer": 3
+        },
+        {
+                "question": {
+                        "en": "What is the primary purpose of 'Format Painter' in the Clipboard group?",
+                        "hi": "Clipboard ग्रुप में 'Format Painter' का मुख्य उद्देश्य क्या है?"
+                },
+                "options": [
+                        {
+                                "en": "Copying formatting (Font, Color, Size)",
+                                "hi": "फ़ॉर्मेटिंग (Font, Color, Size) कॉपी करना"
+                        },
+                        {
+                                "en": "Drawing flowchart shapes",
+                                "hi": "फ़्लोचार्ट शेप्स बनाना"
+                        },
+                        {
+                                "en": "Adding speaker notes",
+                                "hi": "स्पीकर नोट्स जोड़ना"
+                        },
+                        {
+                                "en": "Replacing misspelled words",
+                                "hi": "गलत शब्दों को बदलना"
+                        }
+                ],
+                "answer": 0
+        },
+        {
+                "question": {
+                        "en": "Which group contains 'Shapes, Fill, and Arrange' commands according to the Home Tab overview?",
+                        "hi": "Home Tab ओवरव्यू के अनुसार 'Shapes, Fill और Arrange' कमांड किस ग्रुप में होते हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Slides",
+                                "hi": "Slides"
+                        },
+                        {
+                                "en": "Drawing",
+                                "hi": "Drawing"
+                        },
+                        {
+                                "en": "Paragraph",
+                                "hi": "Paragraph"
+                        },
+                        {
+                                "en": "Editing",
+                                "hi": "Editing"
+                        }
+                ],
+                "answer": 1
+        },
+        {
+                "question": {
+                        "en": "Which options are listed under 'Position & Group' on the Shapes & Arrange slide?",
+                        "hi": "Shapes और Arrange स्लाइड पर 'Position & Group' के अंतर्गत कौन-से विकल्प सूचीबद्ध हैं?"
+                },
+                "options": [
+                        {
+                                "en": "Bullets, Numbering, Spacing",
+                                "hi": "Bullets, Numbering, Spacing"
+                        },
+                        {
+                                "en": "Find, Replace, Select",
+                                "hi": "Find, Replace, Select"
+                        },
+                        {
+                                "en": "Align, Group (Ctrl+G), Ungroup, Rotate",
+                                "hi": "Align, Group (Ctrl+G), Ungroup, Rotate"
+                        },
+                        {
+                                "en": "Reset, Layout, Section",
+                                "hi": "Reset, Layout, Section"
+                        }
+                ],
+                "answer": 2
+        },
+        {
+                "question": {
+                        "en": "Which keyboard shortcut trio correctly matches Bold, Italic, and Underline?",
+                        "hi": "Bold, Italic और Underline के लिए कीबोर्ड शॉर्टकट की कौन-सी तिकड़ी सही है?"
+                },
+                "options": [
+                        {
+                                "en": "Ctrl + B / Ctrl + T / Ctrl + U",
+                                "hi": "Ctrl + B / Ctrl + T / Ctrl + U"
+                        },
+                        {
+                                "en": "Ctrl + B / Ctrl + I / Ctrl + S",
+                                "hi": "Ctrl + B / Ctrl + I / Ctrl + S"
+                        },
+                        {
+                                "en": "Ctrl + D / Ctrl + I / Ctrl + U",
+                                "hi": "Ctrl + D / Ctrl + I / Ctrl + U"
+                        },
+                        {
+                                "en": "Ctrl + B / Ctrl + I / Ctrl + U",
+                                "hi": "Ctrl + B / Ctrl + I / Ctrl + U"
+                        }
+                ],
+                "answer": 3
+        }
+];
+
+    /* ========================================================
+       APPLICATION STATE & OPTION SHUFFLING
+       ======================================================== */
+    let examQuestions = [];
+    let currentQuestionIndex = 0;
+    let studentData = {};
+    let userAnswers = [];
+    let reviewFlags = [];
+    let visitedFlags = [];
+    let timeRemainingSeconds = CONFIG.timeLimitMinutes * 60;
+    let timerInterval = null;
+    let startTime = null;
+
+    function shuffleArray(array) {
+        const arr = array.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function prepareExamQuestions() {
+        const selected = shuffleArray(masterQuestionBank).slice(0, CONFIG.numberOfQuestions);
+
+        examQuestions = selected.map(q => {
+            const indexedOptions = q.options.map((opt, idx) => ({
+                en: opt.en,
+                hi: opt.hi,
+                isCorrect: idx === q.answer
+            }));
+            const shuffledOptions = shuffleArray(indexedOptions);
+            const newAnswerIndex = shuffledOptions.findIndex(o => o.isCorrect);
+            return {
+                question: q.question,
+                options: shuffledOptions.map(o => ({ en: o.en, hi: o.hi })),
+                answer: newAnswerIndex
+            };
+        });
+
+        userAnswers = new Array(examQuestions.length).fill(null);
+        reviewFlags = new Array(examQuestions.length).fill(false);
+        visitedFlags = new Array(examQuestions.length).fill(false);
+    }
+
+    /* ========================================================
+       DOM REFERENCES & EVENT LISTENERS
+       ======================================================== */
+    const loginScreen = document.getElementById('login-screen');
+    const instructionScreen = document.getElementById('instruction-screen');
+    const examScreen = document.getElementById('exam-screen');
+    const resultScreen = document.getElementById('result-screen');
+    const headerInfo = document.getElementById('header-info');
+
+    document.getElementById('inst-total-q').textContent = CONFIG.numberOfQuestions;
+    document.getElementById('inst-time-limit').textContent = CONFIG.timeLimitMinutes;
+    document.getElementById('timer-display').textContent = `${String(CONFIG.timeLimitMinutes).padStart(2, '0')}:00`;
+
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        studentData = {
+            name: document.getElementById('student-name').value.trim(),
+            course: document.getElementById('student-course').value,
+            email: document.getElementById('student-email').value
+        };
+        loginScreen.classList.add('hidden');
+        instructionScreen.classList.remove('hidden');
+    });
+
+    document.getElementById('begin-test-btn').addEventListener('click', function() {
+        prepareExamQuestions();
+        currentQuestionIndex = 0;
+        visitedFlags[0] = true;
+
+        document.getElementById('hdr-student').textContent = `Student: ${studentData.name}`;
+        document.getElementById('hdr-course').textContent = `Course: ${studentData.course}`;
+        headerInfo.classList.remove('hidden');
+
+        instructionScreen.classList.add('hidden');
+        examScreen.classList.remove('hidden');
+
+        startTime = Date.now();
+        startTimer();
+        renderQuestion();
+        renderPalette();
+    });
+
+    function startTimer() {
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+            timeRemainingSeconds--;
+            updateTimerDisplay();
+            if (timeRemainingSeconds <= 0) {
+                clearInterval(timerInterval);
+                submitExam(true);
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        const mins = Math.floor(timeRemainingSeconds / 60);
+        const secs = timeRemainingSeconds % 60;
+        document.getElementById('timer-display').textContent =
+            `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function renderQuestion() {
+        const q = examQuestions[currentQuestionIndex];
+        document.getElementById('q-counter').textContent = `Question ${currentQuestionIndex + 1} of ${examQuestions.length}`;
+        document.getElementById('q-en').textContent = q.question.en;
+        document.getElementById('q-hi').textContent = q.question.hi;
+
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+
+        q.options.forEach((opt, idx) => {
+            const label = document.createElement('label');
+            label.className = 'option-item';
+            const checked = userAnswers[currentQuestionIndex] === idx ? 'checked' : '';
+            label.innerHTML = `
+                <input type="radio" name="q-option" value="${idx}" ${checked}>
+                <div class="option-text">
+                    <div>${String.fromCharCode(65 + idx)}. ${opt.en}</div>
+                    <div class="hi-opt">${opt.hi}</div>
+                </div>
+            `;
+            label.querySelector('input').addEventListener('change', () => {
+                userAnswers[currentQuestionIndex] = idx;
+                renderPalette();
+            });
+            container.appendChild(label);
+        });
+
+        document.getElementById('prev-btn').disabled = currentQuestionIndex === 0;
+        document.getElementById('next-btn').disabled = currentQuestionIndex === examQuestions.length - 1;
+    }
+
+    function renderPalette() {
+        const grid = document.getElementById('palette-grid');
+        grid.innerHTML = '';
+
+        examQuestions.forEach((_, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'palette-btn';
+            btn.textContent = idx + 1;
+
+            if (reviewFlags[idx]) {
+                btn.classList.add('review');
+            } else if (userAnswers[idx] !== null) {
+                btn.classList.add('attempted');
+            } else if (visitedFlags[idx]) {
+                btn.classList.add('unattempted');
+            }
+
+            if (idx === currentQuestionIndex) {
+                btn.classList.add('current');
+            }
+
+            btn.addEventListener('click', () => {
+                currentQuestionIndex = idx;
+                visitedFlags[idx] = true;
+                renderQuestion();
+                renderPalette();
+            });
+            grid.appendChild(btn);
+        });
+    }
+
+    document.getElementById('prev-btn').addEventListener('click', () => {
+        if (currentQuestionIndex > 0) {
+            currentQuestionIndex--;
+            visitedFlags[currentQuestionIndex] = true;
+            renderQuestion();
+            renderPalette();
+        }
+    });
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+        if (currentQuestionIndex < examQuestions.length - 1) {
+            currentQuestionIndex++;
+            visitedFlags[currentQuestionIndex] = true;
+            renderQuestion();
+            renderPalette();
+        }
+    });
+
+    document.getElementById('clear-btn').addEventListener('click', () => {
+        userAnswers[currentQuestionIndex] = null;
+        renderQuestion();
+        renderPalette();
+    });
+
+    document.getElementById('review-btn').addEventListener('click', () => {
+        reviewFlags[currentQuestionIndex] = !reviewFlags[currentQuestionIndex];
+        renderPalette();
+    });
+
+    document.getElementById('submit-test-btn').addEventListener('click', () => {
+        if (confirm("Are you sure you want to submit the test?")) {
+            clearInterval(timerInterval);
+            submitExam(false);
+        }
+    });
+
+    function submitExam(autoSubmitted) {
+        const total = examQuestions.length;
+        let attempted = 0;
+        let correct = 0;
+        let incorrect = 0;
+
+        examQuestions.forEach((q, idx) => {
+            if (userAnswers[idx] !== null) {
+                attempted++;
+                if (userAnswers[idx] === q.answer) {
+                    correct++;
+                } else {
+                    incorrect++;
+                }
+            }
+        });
+
+        const unattempted = total - attempted;
+        const marks = correct;
+        const percentage = ((marks / total) * 100).toFixed(2);
+
+        const elapsedSec = Math.max(0, Math.floor((Date.now() - startTime) / 1000));
+        const timeTakenStr = `${String(Math.floor(elapsedSec / 60)).padStart(2, '0')}:${String(elapsedSec % 60).padStart(2, '0')}`;
+
+        examScreen.classList.add('hidden');
+        resultScreen.classList.remove('hidden');
+
+        document.getElementById('res-student-info').textContent =
+            `${studentData.name} | ${studentData.course} | ${studentData.email}${autoSubmitted ? ' (Auto-Submitted)' : ''}`;
+        document.getElementById('res-total').textContent = total;
+        document.getElementById('res-attempted').textContent = attempted;
+        document.getElementById('res-unattempted').textContent = unattempted;
+        document.getElementById('res-correct').textContent = correct;
+        document.getElementById('res-incorrect').textContent = incorrect;
+        document.getElementById('res-marks').textContent = marks;
+        document.getElementById('res-percentage').textContent = `${percentage}%`;
+        document.getElementById('res-time').textContent = timeTakenStr;
+
+        const badge = document.getElementById('performance-badge');
+        if (percentage >= 80) {
+            badge.textContent = "Excellent Performance!";
+            badge.style.background = "#d1fae5";
+            badge.style.color = "#065f46";
+        } else if (percentage >= 50) {
+            badge.textContent = "Good Performance!";
+            badge.style.background = "#dbeafe";
+            badge.style.color = "#1e40af";
+        } else {
+            badge.textContent = "Needs Improvement";
+            badge.style.background = "#fee2e2";
+            badge.style.color = "#991b1b";
+        }
+
+        sendResultEmail({
+            student_name: studentData.name,
+            student_course: studentData.course,
+            student_email: studentData.email,
+            admin_email: CONFIG.adminEmail,
+            institute_name: CONFIG.instituteName,
+            total_questions: total,
+            attempted: attempted,
+            unattempted: unattempted,
+            correct: correct,
+            incorrect: incorrect,
+            marks_obtained: marks,
+            percentage: `${percentage}%`,
+            time_taken: timeTakenStr
+        });
+    }
+
+    function sendResultEmail(payload) {
+        const banner = document.getElementById('email-status-banner');
+        if (!CONFIG.emailjsPublicKey || CONFIG.emailjsPublicKey === "YOUR_PUBLIC_KEY") {
+            banner.innerHTML = `<div class="error-banner">EmailJS not configured. Result saved locally only.</div>`;
+            return;
+        }
+        emailjs.send(CONFIG.emailjsServiceId, CONFIG.emailjsTemplateId, payload)
+            .then(() => {
+                banner.innerHTML = `<div style="background:#d1fae5;color:#065f46;padding:10px;border-radius:6px;margin-bottom:15px;font-size:0.9rem;">Result sent via EmailJS to ${studentData.email} and ${CONFIG.adminEmail}.</div>`;
+            })
+            .catch(() => {
+                banner.innerHTML = `<div class="error-banner">Could not send result email automatically. Please note your score above.</div>`;
+            });
+    }
+</script>
+
+</body>
+</html>
